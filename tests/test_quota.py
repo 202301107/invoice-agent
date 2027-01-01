@@ -140,6 +140,18 @@ def test_retries_provider_errors_with_growing_waits_then_gives_up(quota, clock):
     assert clock.waits == [5, 20, 60]
 
 
+def test_rejected_json_is_a_bad_reply_and_its_tokens_are_estimated(quota, clock):
+    error = failure(BadRequestError, 400)
+    error.body = {"failed_generation": '{"total": '}
+    reply = llm_with(quota, error).chat("m", [], schema={})
+    assert reply.rejected
+    assert reply.text == '{"total": '
+    requests, tokens, _ = quota.used("m", DAY)
+    assert requests == 1
+    assert tokens > 1500
+    assert clock.waits == []
+
+
 def test_does_not_retry_a_request_that_is_wrong(quota, clock):
     with pytest.raises(BadRequestError):
         llm_with(quota, failure(BadRequestError, 400)).chat("m", [])

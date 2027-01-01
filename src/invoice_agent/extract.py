@@ -20,13 +20,14 @@ Copy what is printed, even when it looks wrong:
 - Never correct a spelling, a number, a total or an order number.
 - Never calculate a figure. If the printed sums do not add up, copy them as they are.
 - Use null for anything the invoice does not show. Never guess.
+- Copy each value without its label, which is the printed wording that says what the value is.
+  Labels differ from one invoice to the next. The note field is the exception: see below.
 
 Fields:
 - vendor_name: the company that sent the invoice, exactly as printed. It is not the customer.
 - tax_id: the vendor's tax or GST registration number.
 - bank_account: the account to pay into.
-- invoice_number: exactly as printed, with its spaces and punctuation. Leave out the words in
-  front of it that say what it is, such as "Invoice No".
+- invoice_number: exactly as printed, with its spaces and punctuation.
 - invoice_date: written as YYYY-MM-DD. A date with numbers only has the day first.
 - po_number: the customer's order number, exactly as printed.
 - lines: one entry for each item, in the printed order.
@@ -99,6 +100,9 @@ def extract_invoice(llm: LLM, model: str, text: str) -> Extraction:
     for _ in range(2):
         reply = llm.chat(model, messages, schema=SCHEMA)
         replies.append(reply)
+        if reply.rejected:
+            error = "- reply: the provider rejected it as invalid JSON"
+            continue  # ask the same question again, because there is no usable reply to correct
         try:
             return Extraction(Invoice.model_validate_json(reply.text or ""), None, replies)
         except ValidationError as exc:

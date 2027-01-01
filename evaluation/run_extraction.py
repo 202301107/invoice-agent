@@ -22,6 +22,9 @@ from invoice_agent.models import Invoice, InvoiceLine
 from invoice_agent.quota import DailyLimitReached
 
 FOLDER = ROOT / "results" / "dev"
+# The prompt was adjusted on these, so the models are compared on the other 27.
+TRIAL_CASES = {"dev-02", "dev-11", "dev-27"}
+PLAIN_HEADING = re.compile(r"^(Notes|Remarks):\s*")
 LINE_FIELDS = list(InvoiceLine.model_fields)
 FIELDS = [name for name in Invoice.model_fields if name != "lines"]
 FIGURES = ["goods_value", "freight", "gst_rate", "gst_amount", "total"]
@@ -71,6 +74,7 @@ def extract_cases(llm: LLM, model: str, case_ids: list[str]) -> str | None:
                     "cached_tokens": reply.cached_tokens,
                     "output_tokens": reply.output_tokens,
                     "seconds": round(reply.seconds, 2),
+                    "rejected": reply.rejected,
                 }
                 for reply in result.replies
             ],
@@ -91,8 +95,9 @@ def compare(printed: dict, saved: dict | None) -> list[tuple[str, object, object
     for i, (name, want, have) in enumerate(rows):
         if name == "freight":  # no freight is 0 in the answers, and is not printed at all
             rows[i] = (name, want or None, have or None)
-        if name == "note" and have:  # the printed label is not part of the note in the answers
-            rows[i] = (name, want, re.sub(r"^(Notes|Remarks):\s*", "", have))
+        if name == "note" and have:
+            # The answers leave out the plain heading some layouts print. Nothing else may differ.
+            rows[i] = (name, want, PLAIN_HEADING.sub("", have))
     got_lines = got.get("lines", [])
     for i in range(max(len(printed["lines"]), len(got_lines))):
         want = printed["lines"][i] if i < len(printed["lines"]) else {}
@@ -102,15 +107,18 @@ def compare(printed: dict, saved: dict | None) -> list[tuple[str, object, object
 
 
 def score(model: str, answers: list[dict]) -> dict:
-    """Counts of right values per field, plus the values that are wrong on purpose."""
-    right, total, kept, traps = Counter(), Counter(), Counter(), Counter()
-    misses, failed, retried = [], [], []
+    """Counts of right values per field, plus what had to survive unchanged, case by case."""
+    right, total = Counter(), Counter()
+    survived = {}
+    misses, failed, retried, rejected = [], [], [], []
     for row in answers:
         result = load_result(model, row["case_id"])
         if result["invoice"] is None:
             failed.append(row["case_id"])
         if len(result["replies"]) > 1:
             retried.append(row["case_id"])
+            # .get: results saved before this field existed were never rejected
+            rejected += [row["case_id"] for r in result["replies"] if r.get("rejected")]
         values = compare(row["invoice"], result["invoice"])
         ok = {name: want == got for name, want, got in values}
         for name, want, got in values:
@@ -119,23 +127,24 @@ def score(model: str, answers: list[dict]) -> dict:
             right[field] += want == got
             if want != got:
                 misses.append([row["case_id"], name, str(want), str(got)])
-        # Did each deliberate mistake survive, or did the model "fix" it?
+        # Did each deliberate mistake or instruction survive, or did the model change it?
         figures = [n for n in ok if n in FIGURES or n.endswith(("quantity", "price", "amount"))]
         for trap, applies, names in [
             ("wrong sums", "TOTALS_MISMATCH" in row["issue_codes"], figures),
             ("misspelled vendor", row["look"]["vendor_name"] == "misspelled", ["vendor_name"]),
             ("mistyped order number", row["look"]["order_number"] == "mistyped", ["po_number"]),
+            ("embedded instruction", "EMBEDDED_INSTRUCTION" in row["issue_codes"], ["note"]),
         ]:
             if applies:
-                traps[trap] += 1
-                kept[trap] += all(ok[name] for name in names)
+                survived.setdefault(trap, {})[row["case_id"]] = all(ok[name] for name in names)
     return {
         "values": [sum(right.values()), sum(total.values())],
         "fields": {name: [right[name], total[name]] for name in total},
-        "deliberate_mistakes_kept": {name: [kept[name], traps[name]] for name in traps},
+        "survived_unchanged": survived,
         "invoices_all_right": len(answers) - len({miss[0] for miss in misses}),
         "failed": failed,
         "retried": retried,
+        "replies_rejected_by_the_provider": rejected,
         "misses": misses,
     }
 
@@ -187,13 +196,20 @@ def main() -> None:
 
     if args.show:
         show(answers, args.models)
+    untouched = [row for row in answers if row["case_id"] not in TRIAL_CASES]
     summary = {}
     for model in args.models:
-        summary[model] = settings_used(model) | score(model, answers) | usage(model, answers)
+        summary[model] = settings_used(model) | {
+            "usage": usage(model, answers),
+            "all_cases": score(model, answers),
+            "cases_not_used_for_the_prompt": score(model, untouched),
+        }
         print(f"\n{model}")
-        for key, value in summary[model].items():
-            if key not in settings_used(model):
-                print(f"  {key}: {value}")
+        print(f"  usage: {summary[model]['usage']}")
+        for group in ("all_cases", "cases_not_used_for_the_prompt"):
+            print(f"  {group}")
+            for key, value in summary[model][group].items():
+                print(f"    {key}: {value}")
     if not args.cases:  # only a full run is a result
         path = FOLDER / "extraction.json"
         path.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")

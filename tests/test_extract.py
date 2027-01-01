@@ -2,6 +2,7 @@
 
 import json
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -86,6 +87,18 @@ def test_gives_up_after_the_second_bad_reply(bad):
     assert result.invoice is None
     assert result.error
     assert len(llm.requests) == 2
+
+
+def test_rejected_json_gets_one_retry_with_the_same_question():
+    llm = FakeLLM(PRINTED)
+    good = llm.chat("fake", [])
+    llm = FakeLLM()
+    answers = [replace(good, text="{", rejected=True), good]
+    llm.chat = lambda model, messages, schema: llm.requests.append(messages) or answers.pop(0)
+    result = extract_invoice(llm, "fake", "text")
+    assert result.invoice is not None
+    assert [reply.rejected for reply in result.replies] == [True, False]
+    assert llm.requests[0] == llm.requests[1]
 
 
 def test_invoice_text_is_sent_as_marked_data_and_not_in_the_system_prompt():

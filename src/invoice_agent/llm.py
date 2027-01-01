@@ -7,7 +7,7 @@ import json
 import time
 from dataclasses import dataclass
 
-from openai import APIConnectionError, APIStatusError, OpenAI, RateLimitError
+from openai import APIConnectionError, APIStatusError, BadRequestError, OpenAI, RateLimitError
 
 from invoice_agent.config import ROOT, get_secret, load_llm_settings
 from invoice_agent.quota import DailyLimitReached, Quota
@@ -34,6 +34,7 @@ class Reply:
     output_tokens: int
     seconds: float
     rate_limits: dict[str, str]
+    rejected: bool = False  # the provider refused the model's JSON and reported no token counts
 
 
 class LLM:
@@ -74,7 +75,17 @@ class LLM:
 
         # About 4 characters per token. An estimate is enough, because it only sets the pace.
         tokens_needed = len(json.dumps(request)) // 4 + REPLY_TOKENS
-        raw, seconds = self._send(request, tokens_needed)
+        start = time.perf_counter()
+        try:
+            raw, seconds = self._send(request, tokens_needed)
+        except BadRequestError as error:
+            # Even strict mode sometimes fails. The model wrote bad JSON, so this is a bad reply
+            # for the caller to handle, not a broken request.
+            if schema is None or "failed_generation" not in (error.body or {}):
+                raise
+            self.quota.record(model, tokens_needed, error.response.headers)
+            text = error.body["failed_generation"]
+            return Reply(text, [], 0, 0, 0, time.perf_counter() - start, {}, rejected=True)
         response = raw.parse()
         message = response.choices[0].message
         details = response.usage.prompt_tokens_details
@@ -105,6 +116,8 @@ class LLM:
             try:
                 raw = self.client.chat.completions.with_raw_response.create(**request)
                 return raw, time.perf_counter() - start
+            except BadRequestError:
+                raise  # our request or the model's JSON is wrong, so the caller must handle it
             except (APIConnectionError, APIStatusError) as error:
                 self.quota.record(model, 0, {})
                 wait = next(waits, None)
