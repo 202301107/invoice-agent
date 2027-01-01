@@ -1,4 +1,7 @@
-"""Create the five tables and fill them from data/seed. Replaces those five tables only."""
+"""Create the five tables and fill them from data/seed. Replaces those five tables only.
+
+Replacing a table removes the permissions on it, so the read-only login gets them again.
+"""
 
 from psycopg import sql
 
@@ -25,6 +28,12 @@ def main() -> None:
                 cursor.executemany(insert, rows)
                 cursor.execute(sql.SQL("SELECT count(*) FROM {}").format(sql.Identifier(table)))
                 print(f"{table}: {cursor.fetchone()[0]} rows")
+
+        if conn.execute("SELECT 1 FROM pg_roles WHERE rolname = 'invoice_reader'").fetchone():
+            conn.execute((ROOT / "db" / "readonly_role.sql").read_text(encoding="utf-8"))
+            print("The read-only login can read these tables.")
+        else:
+            print("There is no read-only login yet. Run scripts/create_readonly_role.py.")
 
 
 if __name__ == "__main__":
