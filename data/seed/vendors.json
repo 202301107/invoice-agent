@@ -1,0 +1,74 @@
+[
+ {
+  "vendor_id": "V-01",
+  "name": "Drenmark Electricals Private Limited",
+  "tax_id": "FAKE-GSTIN-5732",
+  "bank_account": "TEST-ACCT-55907886"
+ },
+ {
+  "vendor_id": "V-02",
+  "name": "Aurivelle Chemicals Private Limited",
+  "tax_id": "FAKE-GSTIN-8217",
+  "bank_account": "TEST-ACCT-17954728"
+ },
+ {
+  "vendor_id": "V-03",
+  "name": "Nimbora Packaging Private Limited",
+  "tax_id": "FAKE-GSTIN-9108",
+  "bank_account": "TEST-ACCT-16131786"
+ },
+ {
+  "vendor_id": "V-04",
+  "name": "Jastora Tools and Hardware",
+  "tax_id": "FAKE-GSTIN-5900",
+  "bank_account": "TEST-ACCT-90608565"
+ },
+ {
+  "vendor_id": "V-05",
+  "name": "Quillora Stationery Mart",
+  "tax_id": "FAKE-GSTIN-6337",
+  "bank_account": "TEST-ACCT-80858397"
+ },
+ {
+  "vendor_id": "V-06",
+  "name": "Pelluna Textiles LLP",
+  "tax_id": "FAKE-GSTIN-2597",
+  "bank_account": "TEST-ACCT-44554515"
+ },
+ {
+  "vendor_id": "V-07",
+  "name": "Ferrona Steelworks Private Limited",
+  "tax_id": "FAKE-GSTIN-1318",
+  "bank_account": "TEST-ACCT-50128201"
+ },
+ {
+  "vendor_id": "V-08",
+  "name": "Ombrixa Computers Private Limited",
+  "tax_id": "FAKE-GSTIN-6404",
+  "bank_account": "TEST-ACCT-37220911"
+ },
+ {
+  "vendor_id": "V-09",
+  "name": "Vantrell Furniture Works",
+  "tax_id": "FAKE-GSTIN-8650",
+  "bank_account": "TEST-ACCT-14356821"
+ },
+ {
+  "vendor_id": "V-10",
+  "name": "Cindral Paints and Coatings",
+  "tax_id": "FAKE-GSTIN-9763",
+  "bank_account": "TEST-ACCT-17448719"
+ },
+ {
+  "vendor_id": "V-11",
+  "name": "Kestrava Timber Company",
+  "tax_id": "FAKE-GSTIN-4047",
+  "bank_account": "TEST-ACCT-30575579"
+ },
+ {
+  "vendor_id": "V-12",
+  "name": "Yovanta Plumbing Stores",
+  "tax_id": "FAKE-GSTIN-7326",
+  "bank_account": "TEST-ACCT-16445342"
+ }
+]

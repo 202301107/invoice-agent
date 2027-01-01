@@ -1,0 +1,912 @@
+[
+ {
+  "po_id": "PO-4147",
+  "vendor_id": "V-12",
+  "order_date": "2026-08-03",
+  "gst_rate": "18.00",
+  "goods_value": "379900.00"
+ },
+ {
+  "po_id": "PO-4261",
+  "vendor_id": "V-12",
+  "order_date": "2026-08-02",
+  "gst_rate": "18.00",
+  "goods_value": "1628200.00"
+ },
+ {
+  "po_id": "PO-4379",
+  "vendor_id": "V-02",
+  "order_date": "2026-10-11",
+  "gst_rate": "18.00",
+  "goods_value": "74240.00"
+ },
+ {
+  "po_id": "PO-4401",
+  "vendor_id": "V-08",
+  "order_date": "2026-08-31",
+  "gst_rate": "5.00",
+  "goods_value": "374480.00"
+ },
+ {
+  "po_id": "PO-4407",
+  "vendor_id": "V-11",
+  "order_date": "2026-09-28",
+  "gst_rate": "5.00",
+  "goods_value": "273130.00"
+ },
+ {
+  "po_id": "PO-4530",
+  "vendor_id": "V-04",
+  "order_date": "2026-08-10",
+  "gst_rate": "18.00",
+  "goods_value": "86680.00"
+ },
+ {
+  "po_id": "PO-4531",
+  "vendor_id": "V-04",
+  "order_date": "2026-09-21",
+  "gst_rate": "5.00",
+  "goods_value": "366640.00"
+ },
+ {
+  "po_id": "PO-4569",
+  "vendor_id": "V-04",
+  "order_date": "2026-10-13",
+  "gst_rate": "18.00",
+  "goods_value": "1605600.00"
+ },
+ {
+  "po_id": "PO-4641",
+  "vendor_id": "V-05",
+  "order_date": "2026-09-25",
+  "gst_rate": "18.00",
+  "goods_value": "207600.00"
+ },
+ {
+  "po_id": "PO-4642",
+  "vendor_id": "V-03",
+  "order_date": "2026-09-30",
+  "gst_rate": "5.00",
+  "goods_value": "319700.00"
+ },
+ {
+  "po_id": "PO-4688",
+  "vendor_id": "V-02",
+  "order_date": "2026-09-03",
+  "gst_rate": "18.00",
+  "goods_value": "607200.00"
+ },
+ {
+  "po_id": "PO-4697",
+  "vendor_id": "V-10",
+  "order_date": "2026-10-15",
+  "gst_rate": "5.00",
+  "goods_value": "657450.00"
+ },
+ {
+  "po_id": "PO-4704",
+  "vendor_id": "V-07",
+  "order_date": "2026-10-18",
+  "gst_rate": "18.00",
+  "goods_value": "113250.00"
+ },
+ {
+  "po_id": "PO-4794",
+  "vendor_id": "V-07",
+  "order_date": "2026-08-26",
+  "gst_rate": "18.00",
+  "goods_value": "610650.00"
+ },
+ {
+  "po_id": "PO-4806",
+  "vendor_id": "V-03",
+  "order_date": "2026-09-12",
+  "gst_rate": "5.00",
+  "goods_value": "17770.00"
+ },
+ {
+  "po_id": "PO-4853",
+  "vendor_id": "V-12",
+  "order_date": "2026-08-31",
+  "gst_rate": "18.00",
+  "goods_value": "251200.00"
+ },
+ {
+  "po_id": "PO-4900",
+  "vendor_id": "V-04",
+  "order_date": "2026-08-20",
+  "gst_rate": "18.00",
+  "goods_value": "155300.00"
+ },
+ {
+  "po_id": "PO-4914",
+  "vendor_id": "V-08",
+  "order_date": "2026-10-02",
+  "gst_rate": "18.00",
+  "goods_value": "128590.00"
+ },
+ {
+  "po_id": "PO-4953",
+  "vendor_id": "V-03",
+  "order_date": "2026-10-13",
+  "gst_rate": "5.00",
+  "goods_value": "253050.00"
+ },
+ {
+  "po_id": "PO-4962",
+  "vendor_id": "V-01",
+  "order_date": "2026-08-11",
+  "gst_rate": "5.00",
+  "goods_value": "35600.00"
+ },
+ {
+  "po_id": "PO-4989",
+  "vendor_id": "V-02",
+  "order_date": "2026-09-22",
+  "gst_rate": "18.00",
+  "goods_value": "212700.00"
+ },
+ {
+  "po_id": "PO-5005",
+  "vendor_id": "V-05",
+  "order_date": "2026-10-06",
+  "gst_rate": "5.00",
+  "goods_value": "26460.00"
+ },
+ {
+  "po_id": "PO-5023",
+  "vendor_id": "V-01",
+  "order_date": "2026-09-12",
+  "gst_rate": "5.00",
+  "goods_value": "53760.00"
+ },
+ {
+  "po_id": "PO-5042",
+  "vendor_id": "V-03",
+  "order_date": "2026-09-29",
+  "gst_rate": "18.00",
+  "goods_value": "14220.00"
+ },
+ {
+  "po_id": "PO-5050",
+  "vendor_id": "V-10",
+  "order_date": "2026-10-07",
+  "gst_rate": "18.00",
+  "goods_value": "1214800.00"
+ },
+ {
+  "po_id": "PO-5069",
+  "vendor_id": "V-05",
+  "order_date": "2026-10-16",
+  "gst_rate": "5.00",
+  "goods_value": "15040.00"
+ },
+ {
+  "po_id": "PO-5198",
+  "vendor_id": "V-01",
+  "order_date": "2026-10-14",
+  "gst_rate": "5.00",
+  "goods_value": "17760.00"
+ },
+ {
+  "po_id": "PO-5325",
+  "vendor_id": "V-09",
+  "order_date": "2026-09-27",
+  "gst_rate": "18.00",
+  "goods_value": "2436500.00"
+ },
+ {
+  "po_id": "PO-5367",
+  "vendor_id": "V-10",
+  "order_date": "2026-09-02",
+  "gst_rate": "5.00",
+  "goods_value": "166730.00"
+ },
+ {
+  "po_id": "PO-5381",
+  "vendor_id": "V-01",
+  "order_date": "2026-08-03",
+  "gst_rate": "18.00",
+  "goods_value": "123470.00"
+ },
+ {
+  "po_id": "PO-5529",
+  "vendor_id": "V-01",
+  "order_date": "2026-09-20",
+  "gst_rate": "18.00",
+  "goods_value": "317150.00"
+ },
+ {
+  "po_id": "PO-5531",
+  "vendor_id": "V-12",
+  "order_date": "2026-08-29",
+  "gst_rate": "5.00",
+  "goods_value": "478860.00"
+ },
+ {
+  "po_id": "PO-5580",
+  "vendor_id": "V-09",
+  "order_date": "2026-08-31",
+  "gst_rate": "5.00",
+  "goods_value": "1976500.00"
+ },
+ {
+  "po_id": "PO-5583",
+  "vendor_id": "V-04",
+  "order_date": "2026-08-05",
+  "gst_rate": "18.00",
+  "goods_value": "221400.00"
+ },
+ {
+  "po_id": "PO-5590",
+  "vendor_id": "V-02",
+  "order_date": "2026-10-06",
+  "gst_rate": "5.00",
+  "goods_value": "32360.00"
+ },
+ {
+  "po_id": "PO-5616",
+  "vendor_id": "V-07",
+  "order_date": "2026-09-16",
+  "gst_rate": "5.00",
+  "goods_value": "321000.00"
+ },
+ {
+  "po_id": "PO-5663",
+  "vendor_id": "V-01",
+  "order_date": "2026-08-31",
+  "gst_rate": "5.00",
+  "goods_value": "232300.00"
+ },
+ {
+  "po_id": "PO-5669",
+  "vendor_id": "V-05",
+  "order_date": "2026-09-26",
+  "gst_rate": "5.00",
+  "goods_value": "36720.00"
+ },
+ {
+  "po_id": "PO-5728",
+  "vendor_id": "V-09",
+  "order_date": "2026-08-09",
+  "gst_rate": "18.00",
+  "goods_value": "229000.00"
+ },
+ {
+  "po_id": "PO-5730",
+  "vendor_id": "V-03",
+  "order_date": "2026-09-07",
+  "gst_rate": "5.00",
+  "goods_value": "48280.00"
+ },
+ {
+  "po_id": "PO-5796",
+  "vendor_id": "V-01",
+  "order_date": "2026-10-13",
+  "gst_rate": "18.00",
+  "goods_value": "63760.00"
+ },
+ {
+  "po_id": "PO-5825",
+  "vendor_id": "V-11",
+  "order_date": "2026-09-29",
+  "gst_rate": "5.00",
+  "goods_value": "111760.00"
+ },
+ {
+  "po_id": "PO-5841",
+  "vendor_id": "V-02",
+  "order_date": "2026-09-29",
+  "gst_rate": "5.00",
+  "goods_value": "59520.00"
+ },
+ {
+  "po_id": "PO-5855",
+  "vendor_id": "V-09",
+  "order_date": "2026-10-17",
+  "gst_rate": "18.00",
+  "goods_value": "649400.00"
+ },
+ {
+  "po_id": "PO-5867",
+  "vendor_id": "V-12",
+  "order_date": "2026-10-16",
+  "gst_rate": "5.00",
+  "goods_value": "1172000.00"
+ },
+ {
+  "po_id": "PO-6152",
+  "vendor_id": "V-10",
+  "order_date": "2026-08-04",
+  "gst_rate": "5.00",
+  "goods_value": "220130.00"
+ },
+ {
+  "po_id": "PO-6182",
+  "vendor_id": "V-07",
+  "order_date": "2026-09-02",
+  "gst_rate": "5.00",
+  "goods_value": "983100.00"
+ },
+ {
+  "po_id": "PO-6186",
+  "vendor_id": "V-04",
+  "order_date": "2026-08-06",
+  "gst_rate": "18.00",
+  "goods_value": "2059100.00"
+ },
+ {
+  "po_id": "PO-6227",
+  "vendor_id": "V-11",
+  "order_date": "2026-09-05",
+  "gst_rate": "5.00",
+  "goods_value": "336710.00"
+ },
+ {
+  "po_id": "PO-6324",
+  "vendor_id": "V-03",
+  "order_date": "2026-08-15",
+  "gst_rate": "5.00",
+  "goods_value": "24080.00"
+ },
+ {
+  "po_id": "PO-6370",
+  "vendor_id": "V-05",
+  "order_date": "2026-09-08",
+  "gst_rate": "5.00",
+  "goods_value": "10040.00"
+ },
+ {
+  "po_id": "PO-6414",
+  "vendor_id": "V-01",
+  "order_date": "2026-10-15",
+  "gst_rate": "5.00",
+  "goods_value": "97300.00"
+ },
+ {
+  "po_id": "PO-6522",
+  "vendor_id": "V-02",
+  "order_date": "2026-08-23",
+  "gst_rate": "18.00",
+  "goods_value": "139320.00"
+ },
+ {
+  "po_id": "PO-6553",
+  "vendor_id": "V-04",
+  "order_date": "2026-09-27",
+  "gst_rate": "5.00",
+  "goods_value": "53220.00"
+ },
+ {
+  "po_id": "PO-6662",
+  "vendor_id": "V-09",
+  "order_date": "2026-08-17",
+  "gst_rate": "18.00",
+  "goods_value": "1507500.00"
+ },
+ {
+  "po_id": "PO-6675",
+  "vendor_id": "V-03",
+  "order_date": "2026-08-06",
+  "gst_rate": "18.00",
+  "goods_value": "56920.00"
+ },
+ {
+  "po_id": "PO-6676",
+  "vendor_id": "V-10",
+  "order_date": "2026-10-13",
+  "gst_rate": "18.00",
+  "goods_value": "482350.00"
+ },
+ {
+  "po_id": "PO-6746",
+  "vendor_id": "V-11",
+  "order_date": "2026-07-14",
+  "gst_rate": "18.00",
+  "goods_value": "69220.00"
+ },
+ {
+  "po_id": "PO-6778",
+  "vendor_id": "V-05",
+  "order_date": "2026-10-11",
+  "gst_rate": "5.00",
+  "goods_value": "45040.00"
+ },
+ {
+  "po_id": "PO-6873",
+  "vendor_id": "V-06",
+  "order_date": "2026-08-21",
+  "gst_rate": "5.00",
+  "goods_value": "48480.00"
+ },
+ {
+  "po_id": "PO-6897",
+  "vendor_id": "V-09",
+  "order_date": "2026-10-07",
+  "gst_rate": "5.00",
+  "goods_value": "1249750.00"
+ },
+ {
+  "po_id": "PO-6972",
+  "vendor_id": "V-10",
+  "order_date": "2026-08-29",
+  "gst_rate": "5.00",
+  "goods_value": "385310.00"
+ },
+ {
+  "po_id": "PO-6978",
+  "vendor_id": "V-12",
+  "order_date": "2026-08-27",
+  "gst_rate": "18.00",
+  "goods_value": "12970.00"
+ },
+ {
+  "po_id": "PO-6979",
+  "vendor_id": "V-04",
+  "order_date": "2026-08-07",
+  "gst_rate": "5.00",
+  "goods_value": "305720.00"
+ },
+ {
+  "po_id": "PO-6983",
+  "vendor_id": "V-11",
+  "order_date": "2026-08-25",
+  "gst_rate": "5.00",
+  "goods_value": "872200.00"
+ },
+ {
+  "po_id": "PO-7044",
+  "vendor_id": "V-05",
+  "order_date": "2026-10-02",
+  "gst_rate": "5.00",
+  "goods_value": "17800.00"
+ },
+ {
+  "po_id": "PO-7065",
+  "vendor_id": "V-11",
+  "order_date": "2026-09-11",
+  "gst_rate": "5.00",
+  "goods_value": "1101600.00"
+ },
+ {
+  "po_id": "PO-7084",
+  "vendor_id": "V-11",
+  "order_date": "2026-08-16",
+  "gst_rate": "5.00",
+  "goods_value": "659000.00"
+ },
+ {
+  "po_id": "PO-7200",
+  "vendor_id": "V-12",
+  "order_date": "2026-08-08",
+  "gst_rate": "18.00",
+  "goods_value": "31880.00"
+ },
+ {
+  "po_id": "PO-7257",
+  "vendor_id": "V-02",
+  "order_date": "2026-08-07",
+  "gst_rate": "18.00",
+  "goods_value": "1090400.00"
+ },
+ {
+  "po_id": "PO-7268",
+  "vendor_id": "V-07",
+  "order_date": "2026-08-14",
+  "gst_rate": "5.00",
+  "goods_value": "420300.00"
+ },
+ {
+  "po_id": "PO-7293",
+  "vendor_id": "V-11",
+  "order_date": "2026-08-10",
+  "gst_rate": "18.00",
+  "goods_value": "94720.00"
+ },
+ {
+  "po_id": "PO-7318",
+  "vendor_id": "V-05",
+  "order_date": "2026-09-28",
+  "gst_rate": "5.00",
+  "goods_value": "61940.00"
+ },
+ {
+  "po_id": "PO-7359",
+  "vendor_id": "V-07",
+  "order_date": "2026-08-11",
+  "gst_rate": "18.00",
+  "goods_value": "200400.00"
+ },
+ {
+  "po_id": "PO-7389",
+  "vendor_id": "V-07",
+  "order_date": "2026-08-24",
+  "gst_rate": "5.00",
+  "goods_value": "49500.00"
+ },
+ {
+  "po_id": "PO-7398",
+  "vendor_id": "V-03",
+  "order_date": "2026-09-13",
+  "gst_rate": "5.00",
+  "goods_value": "96400.00"
+ },
+ {
+  "po_id": "PO-7409",
+  "vendor_id": "V-01",
+  "order_date": "2026-10-08",
+  "gst_rate": "18.00",
+  "goods_value": "691500.00"
+ },
+ {
+  "po_id": "PO-7507",
+  "vendor_id": "V-03",
+  "order_date": "2026-07-25",
+  "gst_rate": "18.00",
+  "goods_value": "77850.00"
+ },
+ {
+  "po_id": "PO-7515",
+  "vendor_id": "V-04",
+  "order_date": "2026-08-27",
+  "gst_rate": "5.00",
+  "goods_value": "29630.00"
+ },
+ {
+  "po_id": "PO-7531",
+  "vendor_id": "V-01",
+  "order_date": "2026-09-04",
+  "gst_rate": "5.00",
+  "goods_value": "871400.00"
+ },
+ {
+  "po_id": "PO-7593",
+  "vendor_id": "V-11",
+  "order_date": "2026-09-09",
+  "gst_rate": "18.00",
+  "goods_value": "2148800.00"
+ },
+ {
+  "po_id": "PO-7660",
+  "vendor_id": "V-10",
+  "order_date": "2026-10-11",
+  "gst_rate": "18.00",
+  "goods_value": "836080.00"
+ },
+ {
+  "po_id": "PO-7690",
+  "vendor_id": "V-10",
+  "order_date": "2026-09-04",
+  "gst_rate": "18.00",
+  "goods_value": "140850.00"
+ },
+ {
+  "po_id": "PO-7919",
+  "vendor_id": "V-09",
+  "order_date": "2026-08-20",
+  "gst_rate": "18.00",
+  "goods_value": "776050.00"
+ },
+ {
+  "po_id": "PO-7952",
+  "vendor_id": "V-09",
+  "order_date": "2026-09-25",
+  "gst_rate": "5.00",
+  "goods_value": "397200.00"
+ },
+ {
+  "po_id": "PO-7967",
+  "vendor_id": "V-08",
+  "order_date": "2026-09-30",
+  "gst_rate": "5.00",
+  "goods_value": "1424900.00"
+ },
+ {
+  "po_id": "PO-7991",
+  "vendor_id": "V-11",
+  "order_date": "2026-08-14",
+  "gst_rate": "18.00",
+  "goods_value": "69220.00"
+ },
+ {
+  "po_id": "PO-8106",
+  "vendor_id": "V-07",
+  "order_date": "2026-08-04",
+  "gst_rate": "5.00",
+  "goods_value": "40000.00"
+ },
+ {
+  "po_id": "PO-8115",
+  "vendor_id": "V-04",
+  "order_date": "2026-09-22",
+  "gst_rate": "18.00",
+  "goods_value": "113180.00"
+ },
+ {
+  "po_id": "PO-8171",
+  "vendor_id": "V-11",
+  "order_date": "2026-09-04",
+  "gst_rate": "5.00",
+  "goods_value": "492120.00"
+ },
+ {
+  "po_id": "PO-8210",
+  "vendor_id": "V-02",
+  "order_date": "2026-09-09",
+  "gst_rate": "18.00",
+  "goods_value": "1770200.00"
+ },
+ {
+  "po_id": "PO-8286",
+  "vendor_id": "V-05",
+  "order_date": "2026-10-06",
+  "gst_rate": "5.00",
+  "goods_value": "12480.00"
+ },
+ {
+  "po_id": "PO-8303",
+  "vendor_id": "V-06",
+  "order_date": "2026-09-06",
+  "gst_rate": "18.00",
+  "goods_value": "585500.00"
+ },
+ {
+  "po_id": "PO-8356",
+  "vendor_id": "V-07",
+  "order_date": "2026-09-15",
+  "gst_rate": "18.00",
+  "goods_value": "165080.00"
+ },
+ {
+  "po_id": "PO-8363",
+  "vendor_id": "V-12",
+  "order_date": "2026-09-13",
+  "gst_rate": "5.00",
+  "goods_value": "55560.00"
+ },
+ {
+  "po_id": "PO-8404",
+  "vendor_id": "V-11",
+  "order_date": "2026-09-29",
+  "gst_rate": "18.00",
+  "goods_value": "1786000.00"
+ },
+ {
+  "po_id": "PO-8424",
+  "vendor_id": "V-07",
+  "order_date": "2026-08-16",
+  "gst_rate": "18.00",
+  "goods_value": "83200.00"
+ },
+ {
+  "po_id": "PO-8475",
+  "vendor_id": "V-01",
+  "order_date": "2026-10-17",
+  "gst_rate": "5.00",
+  "goods_value": "387600.00"
+ },
+ {
+  "po_id": "PO-8478",
+  "vendor_id": "V-12",
+  "order_date": "2026-08-24",
+  "gst_rate": "18.00",
+  "goods_value": "110830.00"
+ },
+ {
+  "po_id": "PO-8520",
+  "vendor_id": "V-11",
+  "order_date": "2026-08-12",
+  "gst_rate": "5.00",
+  "goods_value": "410920.00"
+ },
+ {
+  "po_id": "PO-8523",
+  "vendor_id": "V-03",
+  "order_date": "2026-08-25",
+  "gst_rate": "18.00",
+  "goods_value": "77850.00"
+ },
+ {
+  "po_id": "PO-8547",
+  "vendor_id": "V-09",
+  "order_date": "2026-08-24",
+  "gst_rate": "18.00",
+  "goods_value": "94450.00"
+ },
+ {
+  "po_id": "PO-8589",
+  "vendor_id": "V-09",
+  "order_date": "2026-09-23",
+  "gst_rate": "18.00",
+  "goods_value": "1051250.00"
+ },
+ {
+  "po_id": "PO-8651",
+  "vendor_id": "V-02",
+  "order_date": "2026-10-10",
+  "gst_rate": "18.00",
+  "goods_value": "451780.00"
+ },
+ {
+  "po_id": "PO-8731",
+  "vendor_id": "V-12",
+  "order_date": "2026-09-17",
+  "gst_rate": "5.00",
+  "goods_value": "130660.00"
+ },
+ {
+  "po_id": "PO-8741",
+  "vendor_id": "V-03",
+  "order_date": "2026-09-01",
+  "gst_rate": "18.00",
+  "goods_value": "168000.00"
+ },
+ {
+  "po_id": "PO-8742",
+  "vendor_id": "V-07",
+  "order_date": "2026-08-30",
+  "gst_rate": "18.00",
+  "goods_value": "775600.00"
+ },
+ {
+  "po_id": "PO-8770",
+  "vendor_id": "V-09",
+  "order_date": "2026-10-12",
+  "gst_rate": "18.00",
+  "goods_value": "173200.00"
+ },
+ {
+  "po_id": "PO-8939",
+  "vendor_id": "V-01",
+  "order_date": "2026-08-15",
+  "gst_rate": "18.00",
+  "goods_value": "1757900.00"
+ },
+ {
+  "po_id": "PO-8968",
+  "vendor_id": "V-10",
+  "order_date": "2026-09-04",
+  "gst_rate": "18.00",
+  "goods_value": "2283000.00"
+ },
+ {
+  "po_id": "PO-8980",
+  "vendor_id": "V-08",
+  "order_date": "2026-09-01",
+  "gst_rate": "18.00",
+  "goods_value": "227850.00"
+ },
+ {
+  "po_id": "PO-8982",
+  "vendor_id": "V-07",
+  "order_date": "2026-10-12",
+  "gst_rate": "5.00",
+  "goods_value": "27750.00"
+ },
+ {
+  "po_id": "PO-9009",
+  "vendor_id": "V-03",
+  "order_date": "2026-08-13",
+  "gst_rate": "5.00",
+  "goods_value": "96400.00"
+ },
+ {
+  "po_id": "PO-9084",
+  "vendor_id": "V-01",
+  "order_date": "2026-08-23",
+  "gst_rate": "5.00",
+  "goods_value": "192060.00"
+ },
+ {
+  "po_id": "PO-9186",
+  "vendor_id": "V-12",
+  "order_date": "2026-09-25",
+  "gst_rate": "18.00",
+  "goods_value": "2164800.00"
+ },
+ {
+  "po_id": "PO-9188",
+  "vendor_id": "V-04",
+  "order_date": "2026-08-10",
+  "gst_rate": "5.00",
+  "goods_value": "39940.00"
+ },
+ {
+  "po_id": "PO-9197",
+  "vendor_id": "V-11",
+  "order_date": "2026-08-05",
+  "gst_rate": "5.00",
+  "goods_value": "211600.00"
+ },
+ {
+  "po_id": "PO-9238",
+  "vendor_id": "V-11",
+  "order_date": "2026-09-30",
+  "gst_rate": "5.00",
+  "goods_value": "155490.00"
+ },
+ {
+  "po_id": "PO-9262",
+  "vendor_id": "V-12",
+  "order_date": "2026-10-03",
+  "gst_rate": "18.00",
+  "goods_value": "178850.00"
+ },
+ {
+  "po_id": "PO-9290",
+  "vendor_id": "V-06",
+  "order_date": "2026-08-30",
+  "gst_rate": "5.00",
+  "goods_value": "70810.00"
+ },
+ {
+  "po_id": "PO-9407",
+  "vendor_id": "V-09",
+  "order_date": "2026-08-18",
+  "gst_rate": "5.00",
+  "goods_value": "537800.00"
+ },
+ {
+  "po_id": "PO-9411",
+  "vendor_id": "V-01",
+  "order_date": "2026-08-04",
+  "gst_rate": "5.00",
+  "goods_value": "490160.00"
+ },
+ {
+  "po_id": "PO-9442",
+  "vendor_id": "V-03",
+  "order_date": "2026-09-20",
+  "gst_rate": "5.00",
+  "goods_value": "7980.00"
+ },
+ {
+  "po_id": "PO-9625",
+  "vendor_id": "V-08",
+  "order_date": "2026-09-26",
+  "gst_rate": "5.00",
+  "goods_value": "2203200.00"
+ },
+ {
+  "po_id": "PO-9646",
+  "vendor_id": "V-02",
+  "order_date": "2026-08-20",
+  "gst_rate": "18.00",
+  "goods_value": "926200.00"
+ },
+ {
+  "po_id": "PO-9760",
+  "vendor_id": "V-08",
+  "order_date": "2026-09-01",
+  "gst_rate": "18.00",
+  "goods_value": "1821500.00"
+ },
+ {
+  "po_id": "PO-9761",
+  "vendor_id": "V-06",
+  "order_date": "2026-09-05",
+  "gst_rate": "18.00",
+  "goods_value": "325300.00"
+ },
+ {
+  "po_id": "PO-9830",
+  "vendor_id": "V-06",
+  "order_date": "2026-10-06",
+  "gst_rate": "5.00",
+  "goods_value": "29200.00"
+ },
+ {
+  "po_id": "PO-9889",
+  "vendor_id": "V-08",
+  "order_date": "2026-08-02",
+  "gst_rate": "5.00",
+  "goods_value": "569720.00"
+ },
+ {
+  "po_id": "PO-9892",
+  "vendor_id": "V-03",
+  "order_date": "2026-10-06",
+  "gst_rate": "5.00",
+  "goods_value": "123650.00"
+ }
+]

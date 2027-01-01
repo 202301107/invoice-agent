@@ -1,0 +1,3782 @@
+[
+ {
+  "receipt_id": "GR-10173",
+  "po_id": "PO-8356",
+  "line_no": 1,
+  "quantity": 32,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-10173",
+  "po_id": "PO-8356",
+  "line_no": 2,
+  "quantity": 42,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-10173",
+  "po_id": "PO-8356",
+  "line_no": 3,
+  "quantity": 46,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-10173",
+  "po_id": "PO-8356",
+  "line_no": 4,
+  "quantity": 10,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-10327",
+  "po_id": "PO-9442",
+  "line_no": 1,
+  "quantity": 21,
+  "received_date": "2026-10-01"
+ },
+ {
+  "receipt_id": "GR-10327",
+  "po_id": "PO-9442",
+  "line_no": 2,
+  "quantity": 39,
+  "received_date": "2026-10-01"
+ },
+ {
+  "receipt_id": "GR-10654",
+  "po_id": "PO-6675",
+  "line_no": 1,
+  "quantity": 6,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-10654",
+  "po_id": "PO-6675",
+  "line_no": 2,
+  "quantity": 58,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-10654",
+  "po_id": "PO-6675",
+  "line_no": 3,
+  "quantity": 50,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-10654",
+  "po_id": "PO-6675",
+  "line_no": 4,
+  "quantity": 56,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-11354",
+  "po_id": "PO-4989",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-10-02"
+ },
+ {
+  "receipt_id": "GR-11354",
+  "po_id": "PO-4989",
+  "line_no": 2,
+  "quantity": 127,
+  "received_date": "2026-10-02"
+ },
+ {
+  "receipt_id": "GR-11591",
+  "po_id": "PO-4407",
+  "line_no": 1,
+  "quantity": 21,
+  "received_date": "2026-10-10"
+ },
+ {
+  "receipt_id": "GR-11591",
+  "po_id": "PO-4407",
+  "line_no": 2,
+  "quantity": 18,
+  "received_date": "2026-10-10"
+ },
+ {
+  "receipt_id": "GR-11591",
+  "po_id": "PO-4407",
+  "line_no": 3,
+  "quantity": 4,
+  "received_date": "2026-10-10"
+ },
+ {
+  "receipt_id": "GR-11591",
+  "po_id": "PO-4407",
+  "line_no": 4,
+  "quantity": 16,
+  "received_date": "2026-10-10"
+ },
+ {
+  "receipt_id": "GR-11679",
+  "po_id": "PO-7967",
+  "line_no": 1,
+  "quantity": 75,
+  "received_date": "2026-10-04"
+ },
+ {
+  "receipt_id": "GR-11679",
+  "po_id": "PO-7967",
+  "line_no": 2,
+  "quantity": 45,
+  "received_date": "2026-10-04"
+ },
+ {
+  "receipt_id": "GR-11679",
+  "po_id": "PO-7967",
+  "line_no": 3,
+  "quantity": 140,
+  "received_date": "2026-10-04"
+ },
+ {
+  "receipt_id": "GR-11848",
+  "po_id": "PO-8741",
+  "line_no": 1,
+  "quantity": 83,
+  "received_date": "2026-09-15"
+ },
+ {
+  "receipt_id": "GR-11848",
+  "po_id": "PO-8741",
+  "line_no": 2,
+  "quantity": 65,
+  "received_date": "2026-09-15"
+ },
+ {
+  "receipt_id": "GR-11848",
+  "po_id": "PO-8741",
+  "line_no": 3,
+  "quantity": 143,
+  "received_date": "2026-09-15"
+ },
+ {
+  "receipt_id": "GR-12041",
+  "po_id": "PO-8982",
+  "line_no": 1,
+  "quantity": 15,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-12041",
+  "po_id": "PO-8982",
+  "line_no": 2,
+  "quantity": 13,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-12459",
+  "po_id": "PO-9411",
+  "line_no": 1,
+  "quantity": 49,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-12459",
+  "po_id": "PO-9411",
+  "line_no": 2,
+  "quantity": 22,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-12459",
+  "po_id": "PO-9411",
+  "line_no": 3,
+  "quantity": 28,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-12722",
+  "po_id": "PO-4989",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-12722",
+  "po_id": "PO-4989",
+  "line_no": 2,
+  "quantity": 128,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-13597",
+  "po_id": "PO-5198",
+  "line_no": 1,
+  "quantity": 16,
+  "received_date": "2026-10-30"
+ },
+ {
+  "receipt_id": "GR-13597",
+  "po_id": "PO-5198",
+  "line_no": 2,
+  "quantity": 4,
+  "received_date": "2026-10-30"
+ },
+ {
+  "receipt_id": "GR-15265",
+  "po_id": "PO-4900",
+  "line_no": 1,
+  "quantity": 290,
+  "received_date": "2026-08-28"
+ },
+ {
+  "receipt_id": "GR-15265",
+  "po_id": "PO-4900",
+  "line_no": 2,
+  "quantity": 50,
+  "received_date": "2026-08-28"
+ },
+ {
+  "receipt_id": "GR-16017",
+  "po_id": "PO-5381",
+  "line_no": 1,
+  "quantity": 7,
+  "received_date": "2026-08-10"
+ },
+ {
+  "receipt_id": "GR-16017",
+  "po_id": "PO-5381",
+  "line_no": 2,
+  "quantity": 10,
+  "received_date": "2026-08-10"
+ },
+ {
+  "receipt_id": "GR-16017",
+  "po_id": "PO-5381",
+  "line_no": 3,
+  "quantity": 14,
+  "received_date": "2026-08-10"
+ },
+ {
+  "receipt_id": "GR-16017",
+  "po_id": "PO-5381",
+  "line_no": 4,
+  "quantity": 12,
+  "received_date": "2026-08-10"
+ },
+ {
+  "receipt_id": "GR-16800",
+  "po_id": "PO-4530",
+  "line_no": 1,
+  "quantity": 11,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-16800",
+  "po_id": "PO-4530",
+  "line_no": 2,
+  "quantity": 21,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-16800",
+  "po_id": "PO-4530",
+  "line_no": 3,
+  "quantity": 24,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-16800",
+  "po_id": "PO-4530",
+  "line_no": 4,
+  "quantity": 18,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-17095",
+  "po_id": "PO-5867",
+  "line_no": 2,
+  "quantity": 70,
+  "received_date": "2026-10-21"
+ },
+ {
+  "receipt_id": "GR-17095",
+  "po_id": "PO-5867",
+  "line_no": 3,
+  "quantity": 130,
+  "received_date": "2026-10-21"
+ },
+ {
+  "receipt_id": "GR-17095",
+  "po_id": "PO-5867",
+  "line_no": 4,
+  "quantity": 105,
+  "received_date": "2026-10-21"
+ },
+ {
+  "receipt_id": "GR-17210",
+  "po_id": "PO-9186",
+  "line_no": 1,
+  "quantity": 160,
+  "received_date": "2026-10-06"
+ },
+ {
+  "receipt_id": "GR-17210",
+  "po_id": "PO-9186",
+  "line_no": 2,
+  "quantity": 200,
+  "received_date": "2026-10-06"
+ },
+ {
+  "receipt_id": "GR-17237",
+  "po_id": "PO-6983",
+  "line_no": 1,
+  "quantity": 130,
+  "received_date": "2026-09-01"
+ },
+ {
+  "receipt_id": "GR-17237",
+  "po_id": "PO-6983",
+  "line_no": 2,
+  "quantity": 115,
+  "received_date": "2026-09-01"
+ },
+ {
+  "receipt_id": "GR-18095",
+  "po_id": "PO-9625",
+  "line_no": 1,
+  "quantity": 13,
+  "received_date": "2026-10-09"
+ },
+ {
+  "receipt_id": "GR-18095",
+  "po_id": "PO-9625",
+  "line_no": 2,
+  "quantity": 108,
+  "received_date": "2026-10-09"
+ },
+ {
+  "receipt_id": "GR-18095",
+  "po_id": "PO-9625",
+  "line_no": 3,
+  "quantity": 108,
+  "received_date": "2026-10-09"
+ },
+ {
+  "receipt_id": "GR-18095",
+  "po_id": "PO-9625",
+  "line_no": 4,
+  "quantity": 53,
+  "received_date": "2026-10-09"
+ },
+ {
+  "receipt_id": "GR-18570",
+  "po_id": "PO-5580",
+  "line_no": 1,
+  "quantity": 75,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-18570",
+  "po_id": "PO-5580",
+  "line_no": 2,
+  "quantity": 295,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-18570",
+  "po_id": "PO-5580",
+  "line_no": 3,
+  "quantity": 105,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-19053",
+  "po_id": "PO-6370",
+  "line_no": 1,
+  "quantity": 14,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-19053",
+  "po_id": "PO-6370",
+  "line_no": 2,
+  "quantity": 29,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-19053",
+  "po_id": "PO-6370",
+  "line_no": 3,
+  "quantity": 5,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-19357",
+  "po_id": "PO-4914",
+  "line_no": 1,
+  "quantity": 51,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-19357",
+  "po_id": "PO-4914",
+  "line_no": 2,
+  "quantity": 49,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-19357",
+  "po_id": "PO-4914",
+  "line_no": 3,
+  "quantity": 49,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-19357",
+  "po_id": "PO-4914",
+  "line_no": 4,
+  "quantity": 50,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-19491",
+  "po_id": "PO-8478",
+  "line_no": 1,
+  "quantity": 10,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-19491",
+  "po_id": "PO-8478",
+  "line_no": 2,
+  "quantity": 8,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-19491",
+  "po_id": "PO-8478",
+  "line_no": 3,
+  "quantity": 25,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-19491",
+  "po_id": "PO-8478",
+  "line_no": 4,
+  "quantity": 28,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-19698",
+  "po_id": "PO-8968",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-19698",
+  "po_id": "PO-8968",
+  "line_no": 2,
+  "quantity": 280,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-20478",
+  "po_id": "PO-7084",
+  "line_no": 1,
+  "quantity": 145,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-20478",
+  "po_id": "PO-7084",
+  "line_no": 2,
+  "quantity": 133,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-21673",
+  "po_id": "PO-8980",
+  "line_no": 1,
+  "quantity": 10,
+  "received_date": "2026-09-10"
+ },
+ {
+  "receipt_id": "GR-21673",
+  "po_id": "PO-8980",
+  "line_no": 2,
+  "quantity": 23,
+  "received_date": "2026-09-10"
+ },
+ {
+  "receipt_id": "GR-21673",
+  "po_id": "PO-8980",
+  "line_no": 3,
+  "quantity": 7,
+  "received_date": "2026-09-10"
+ },
+ {
+  "receipt_id": "GR-21673",
+  "po_id": "PO-8980",
+  "line_no": 4,
+  "quantity": 25,
+  "received_date": "2026-09-10"
+ },
+ {
+  "receipt_id": "GR-21915",
+  "po_id": "PO-9188",
+  "line_no": 1,
+  "quantity": 7,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-21915",
+  "po_id": "PO-9188",
+  "line_no": 2,
+  "quantity": 60,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-21915",
+  "po_id": "PO-9188",
+  "line_no": 3,
+  "quantity": 18,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-21988",
+  "po_id": "PO-9892",
+  "line_no": 1,
+  "quantity": 160,
+  "received_date": "2026-10-15"
+ },
+ {
+  "receipt_id": "GR-21988",
+  "po_id": "PO-9892",
+  "line_no": 2,
+  "quantity": 25,
+  "received_date": "2026-10-15"
+ },
+ {
+  "receipt_id": "GR-22038",
+  "po_id": "PO-5825",
+  "line_no": 1,
+  "quantity": 28,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-22038",
+  "po_id": "PO-5825",
+  "line_no": 2,
+  "quantity": 16,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-22434",
+  "po_id": "PO-9646",
+  "line_no": 1,
+  "quantity": 55,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-22434",
+  "po_id": "PO-9646",
+  "line_no": 2,
+  "quantity": 20,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-22434",
+  "po_id": "PO-9646",
+  "line_no": 3,
+  "quantity": 100,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-22623",
+  "po_id": "PO-6979",
+  "line_no": 1,
+  "quantity": 58,
+  "received_date": "2026-08-17"
+ },
+ {
+  "receipt_id": "GR-22623",
+  "po_id": "PO-6979",
+  "line_no": 2,
+  "quantity": 60,
+  "received_date": "2026-08-17"
+ },
+ {
+  "receipt_id": "GR-22623",
+  "po_id": "PO-6979",
+  "line_no": 3,
+  "quantity": 14,
+  "received_date": "2026-08-17"
+ },
+ {
+  "receipt_id": "GR-22623",
+  "po_id": "PO-6979",
+  "line_no": 4,
+  "quantity": 84,
+  "received_date": "2026-08-17"
+ },
+ {
+  "receipt_id": "GR-23023",
+  "po_id": "PO-9238",
+  "line_no": 1,
+  "quantity": 6,
+  "received_date": "2026-10-11"
+ },
+ {
+  "receipt_id": "GR-23023",
+  "po_id": "PO-9238",
+  "line_no": 2,
+  "quantity": 29,
+  "received_date": "2026-10-11"
+ },
+ {
+  "receipt_id": "GR-23023",
+  "po_id": "PO-9238",
+  "line_no": 3,
+  "quantity": 7,
+  "received_date": "2026-10-11"
+ },
+ {
+  "receipt_id": "GR-23023",
+  "po_id": "PO-9238",
+  "line_no": 4,
+  "quantity": 14,
+  "received_date": "2026-10-11"
+ },
+ {
+  "receipt_id": "GR-24053",
+  "po_id": "PO-8171",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-24053",
+  "po_id": "PO-8171",
+  "line_no": 2,
+  "quantity": 36,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-24053",
+  "po_id": "PO-8171",
+  "line_no": 3,
+  "quantity": 27,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-24339",
+  "po_id": "PO-7952",
+  "line_no": 1,
+  "quantity": 15,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-24339",
+  "po_id": "PO-7952",
+  "line_no": 2,
+  "quantity": 14,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-24433",
+  "po_id": "PO-4704",
+  "line_no": 1,
+  "quantity": 21,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-24433",
+  "po_id": "PO-4704",
+  "line_no": 2,
+  "quantity": 49,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-24433",
+  "po_id": "PO-4704",
+  "line_no": 3,
+  "quantity": 37,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-24433",
+  "po_id": "PO-4704",
+  "line_no": 4,
+  "quantity": 49,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-24531",
+  "po_id": "PO-6897",
+  "line_no": 1,
+  "quantity": 117,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-24531",
+  "po_id": "PO-6897",
+  "line_no": 2,
+  "quantity": 75,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-25074",
+  "po_id": "PO-4641",
+  "line_no": 1,
+  "quantity": 210,
+  "received_date": "2026-10-04"
+ },
+ {
+  "receipt_id": "GR-25074",
+  "po_id": "PO-4641",
+  "line_no": 2,
+  "quantity": 400,
+  "received_date": "2026-10-04"
+ },
+ {
+  "receipt_id": "GR-25074",
+  "po_id": "PO-4641",
+  "line_no": 3,
+  "quantity": 540,
+  "received_date": "2026-10-04"
+ },
+ {
+  "receipt_id": "GR-25425",
+  "po_id": "PO-5531",
+  "line_no": 1,
+  "quantity": 78,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-25425",
+  "po_id": "PO-5531",
+  "line_no": 2,
+  "quantity": 54,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-25425",
+  "po_id": "PO-5531",
+  "line_no": 3,
+  "quantity": 92,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-25425",
+  "po_id": "PO-5531",
+  "line_no": 4,
+  "quantity": 70,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-25560",
+  "po_id": "PO-4806",
+  "line_no": 1,
+  "quantity": 11,
+  "received_date": "2026-09-19"
+ },
+ {
+  "receipt_id": "GR-25560",
+  "po_id": "PO-4806",
+  "line_no": 2,
+  "quantity": 20,
+  "received_date": "2026-09-19"
+ },
+ {
+  "receipt_id": "GR-26319",
+  "po_id": "PO-5728",
+  "line_no": 1,
+  "quantity": 29,
+  "received_date": "2026-08-20"
+ },
+ {
+  "receipt_id": "GR-26319",
+  "po_id": "PO-5728",
+  "line_no": 2,
+  "quantity": 9,
+  "received_date": "2026-08-20"
+ },
+ {
+  "receipt_id": "GR-26479",
+  "po_id": "PO-6414",
+  "line_no": 1,
+  "quantity": 70,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-26479",
+  "po_id": "PO-6414",
+  "line_no": 2,
+  "quantity": 35,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-27307",
+  "po_id": "PO-7531",
+  "line_no": 1,
+  "quantity": 165,
+  "received_date": "2026-09-21"
+ },
+ {
+  "receipt_id": "GR-27307",
+  "po_id": "PO-7531",
+  "line_no": 2,
+  "quantity": 160,
+  "received_date": "2026-09-21"
+ },
+ {
+  "receipt_id": "GR-27737",
+  "po_id": "PO-8115",
+  "line_no": 1,
+  "quantity": 22,
+  "received_date": "2026-09-30"
+ },
+ {
+  "receipt_id": "GR-27737",
+  "po_id": "PO-8115",
+  "line_no": 2,
+  "quantity": 34,
+  "received_date": "2026-09-30"
+ },
+ {
+  "receipt_id": "GR-27737",
+  "po_id": "PO-8115",
+  "line_no": 3,
+  "quantity": 5,
+  "received_date": "2026-09-30"
+ },
+ {
+  "receipt_id": "GR-27969",
+  "po_id": "PO-8651",
+  "line_no": 1,
+  "quantity": 14,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-27969",
+  "po_id": "PO-8651",
+  "line_no": 2,
+  "quantity": 94,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-27969",
+  "po_id": "PO-8651",
+  "line_no": 3,
+  "quantity": 80,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-27969",
+  "po_id": "PO-8651",
+  "line_no": 4,
+  "quantity": 84,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-28098",
+  "po_id": "PO-5616",
+  "line_no": 1,
+  "quantity": 250,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-28098",
+  "po_id": "PO-5616",
+  "line_no": 2,
+  "quantity": 180,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-29154",
+  "po_id": "PO-8939",
+  "line_no": 1,
+  "quantity": 33,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-29154",
+  "po_id": "PO-8939",
+  "line_no": 2,
+  "quantity": 135,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-29154",
+  "po_id": "PO-8939",
+  "line_no": 3,
+  "quantity": 125,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-29154",
+  "po_id": "PO-8939",
+  "line_no": 4,
+  "quantity": 115,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-29880",
+  "po_id": "PO-7268",
+  "line_no": 1,
+  "quantity": 220,
+  "received_date": "2026-08-24"
+ },
+ {
+  "receipt_id": "GR-29880",
+  "po_id": "PO-7268",
+  "line_no": 2,
+  "quantity": 65,
+  "received_date": "2026-08-24"
+ },
+ {
+  "receipt_id": "GR-29898",
+  "po_id": "PO-7690",
+  "line_no": 1,
+  "quantity": 22,
+  "received_date": "2026-09-10"
+ },
+ {
+  "receipt_id": "GR-29898",
+  "po_id": "PO-7690",
+  "line_no": 2,
+  "quantity": 5,
+  "received_date": "2026-09-10"
+ },
+ {
+  "receipt_id": "GR-29945",
+  "po_id": "PO-8106",
+  "line_no": 1,
+  "quantity": 15,
+  "received_date": "2026-08-08"
+ },
+ {
+  "receipt_id": "GR-29945",
+  "po_id": "PO-8106",
+  "line_no": 2,
+  "quantity": 16,
+  "received_date": "2026-08-08"
+ },
+ {
+  "receipt_id": "GR-30365",
+  "po_id": "PO-5728",
+  "line_no": 1,
+  "quantity": 29,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-30365",
+  "po_id": "PO-5728",
+  "line_no": 2,
+  "quantity": 9,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-31430",
+  "po_id": "PO-5867",
+  "line_no": 2,
+  "quantity": 70,
+  "received_date": "2026-10-26"
+ },
+ {
+  "receipt_id": "GR-31430",
+  "po_id": "PO-5867",
+  "line_no": 3,
+  "quantity": 130,
+  "received_date": "2026-10-26"
+ },
+ {
+  "receipt_id": "GR-31430",
+  "po_id": "PO-5867",
+  "line_no": 4,
+  "quantity": 105,
+  "received_date": "2026-10-26"
+ },
+ {
+  "receipt_id": "GR-32127",
+  "po_id": "PO-4530",
+  "line_no": 1,
+  "quantity": 10,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-32127",
+  "po_id": "PO-4530",
+  "line_no": 2,
+  "quantity": 21,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-32127",
+  "po_id": "PO-4530",
+  "line_no": 3,
+  "quantity": 23,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-32127",
+  "po_id": "PO-4530",
+  "line_no": 4,
+  "quantity": 18,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-32281",
+  "po_id": "PO-4642",
+  "line_no": 1,
+  "quantity": 110,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-32281",
+  "po_id": "PO-4642",
+  "line_no": 2,
+  "quantity": 25,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-32281",
+  "po_id": "PO-4642",
+  "line_no": 3,
+  "quantity": 230,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-32281",
+  "po_id": "PO-4642",
+  "line_no": 4,
+  "quantity": 25,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-33091",
+  "po_id": "PO-7200",
+  "line_no": 1,
+  "quantity": 15,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-33091",
+  "po_id": "PO-7200",
+  "line_no": 2,
+  "quantity": 28,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-33513",
+  "po_id": "PO-4379",
+  "line_no": 1,
+  "quantity": 14,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-33513",
+  "po_id": "PO-4379",
+  "line_no": 2,
+  "quantity": 21,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-33513",
+  "po_id": "PO-4379",
+  "line_no": 3,
+  "quantity": 5,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-33513",
+  "po_id": "PO-4379",
+  "line_no": 4,
+  "quantity": 11,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-33795",
+  "po_id": "PO-6662",
+  "line_no": 1,
+  "quantity": 23,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-33795",
+  "po_id": "PO-6662",
+  "line_no": 2,
+  "quantity": 49,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-33795",
+  "po_id": "PO-6662",
+  "line_no": 3,
+  "quantity": 29,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-33795",
+  "po_id": "PO-6662",
+  "line_no": 4,
+  "quantity": 30,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-34653",
+  "po_id": "PO-7660",
+  "line_no": 1,
+  "quantity": 8,
+  "received_date": "2026-10-27"
+ },
+ {
+  "receipt_id": "GR-34653",
+  "po_id": "PO-7660",
+  "line_no": 2,
+  "quantity": 51,
+  "received_date": "2026-10-27"
+ },
+ {
+  "receipt_id": "GR-34653",
+  "po_id": "PO-7660",
+  "line_no": 3,
+  "quantity": 9,
+  "received_date": "2026-10-27"
+ },
+ {
+  "receipt_id": "GR-34653",
+  "po_id": "PO-7660",
+  "line_no": 4,
+  "quantity": 49,
+  "received_date": "2026-10-27"
+ },
+ {
+  "receipt_id": "GR-34954",
+  "po_id": "PO-8731",
+  "line_no": 1,
+  "quantity": 26,
+  "received_date": "2026-09-27"
+ },
+ {
+  "receipt_id": "GR-34954",
+  "po_id": "PO-8731",
+  "line_no": 2,
+  "quantity": 25,
+  "received_date": "2026-09-27"
+ },
+ {
+  "receipt_id": "GR-34954",
+  "po_id": "PO-8731",
+  "line_no": 3,
+  "quantity": 26,
+  "received_date": "2026-09-27"
+ },
+ {
+  "receipt_id": "GR-34954",
+  "po_id": "PO-8731",
+  "line_no": 4,
+  "quantity": 10,
+  "received_date": "2026-09-27"
+ },
+ {
+  "receipt_id": "GR-35088",
+  "po_id": "PO-7268",
+  "line_no": 1,
+  "quantity": 220,
+  "received_date": "2026-08-21"
+ },
+ {
+  "receipt_id": "GR-35088",
+  "po_id": "PO-7268",
+  "line_no": 2,
+  "quantity": 65,
+  "received_date": "2026-08-21"
+ },
+ {
+  "receipt_id": "GR-35460",
+  "po_id": "PO-5796",
+  "line_no": 1,
+  "quantity": 13,
+  "received_date": "2026-10-23"
+ },
+ {
+  "receipt_id": "GR-35460",
+  "po_id": "PO-5796",
+  "line_no": 2,
+  "quantity": 5,
+  "received_date": "2026-10-23"
+ },
+ {
+  "receipt_id": "GR-35460",
+  "po_id": "PO-5796",
+  "line_no": 3,
+  "quantity": 20,
+  "received_date": "2026-10-23"
+ },
+ {
+  "receipt_id": "GR-35460",
+  "po_id": "PO-5796",
+  "line_no": 4,
+  "quantity": 18,
+  "received_date": "2026-10-23"
+ },
+ {
+  "receipt_id": "GR-35875",
+  "po_id": "PO-9761",
+  "line_no": 1,
+  "quantity": 35,
+  "received_date": "2026-09-12"
+ },
+ {
+  "receipt_id": "GR-35875",
+  "po_id": "PO-9761",
+  "line_no": 2,
+  "quantity": 245,
+  "received_date": "2026-09-12"
+ },
+ {
+  "receipt_id": "GR-35875",
+  "po_id": "PO-9761",
+  "line_no": 3,
+  "quantity": 255,
+  "received_date": "2026-09-12"
+ },
+ {
+  "receipt_id": "GR-36623",
+  "po_id": "PO-4401",
+  "line_no": 1,
+  "quantity": 19,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-36623",
+  "po_id": "PO-4401",
+  "line_no": 2,
+  "quantity": 32,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-37911",
+  "po_id": "PO-6972",
+  "line_no": 1,
+  "quantity": 26,
+  "received_date": "2026-09-03"
+ },
+ {
+  "receipt_id": "GR-37911",
+  "po_id": "PO-6972",
+  "line_no": 2,
+  "quantity": 10,
+  "received_date": "2026-09-03"
+ },
+ {
+  "receipt_id": "GR-37911",
+  "po_id": "PO-6972",
+  "line_no": 3,
+  "quantity": 24,
+  "received_date": "2026-09-03"
+ },
+ {
+  "receipt_id": "GR-37911",
+  "po_id": "PO-6972",
+  "line_no": 4,
+  "quantity": 16,
+  "received_date": "2026-09-03"
+ },
+ {
+  "receipt_id": "GR-38006",
+  "po_id": "PO-7531",
+  "line_no": 1,
+  "quantity": 165,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-38006",
+  "po_id": "PO-7531",
+  "line_no": 2,
+  "quantity": 160,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-38211",
+  "po_id": "PO-7359",
+  "line_no": 1,
+  "quantity": 173,
+  "received_date": "2026-08-25"
+ },
+ {
+  "receipt_id": "GR-38211",
+  "po_id": "PO-7359",
+  "line_no": 2,
+  "quantity": 240,
+  "received_date": "2026-08-25"
+ },
+ {
+  "receipt_id": "GR-38237",
+  "po_id": "PO-6182",
+  "line_no": 1,
+  "quantity": 140,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-38237",
+  "po_id": "PO-6182",
+  "line_no": 2,
+  "quantity": 85,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-38237",
+  "po_id": "PO-6182",
+  "line_no": 3,
+  "quantity": 190,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-38379",
+  "po_id": "PO-5825",
+  "line_no": 1,
+  "quantity": 28,
+  "received_date": "2026-10-06"
+ },
+ {
+  "receipt_id": "GR-38379",
+  "po_id": "PO-5825",
+  "line_no": 2,
+  "quantity": 16,
+  "received_date": "2026-10-06"
+ },
+ {
+  "receipt_id": "GR-38684",
+  "po_id": "PO-6182",
+  "line_no": 1,
+  "quantity": 140,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-38684",
+  "po_id": "PO-6182",
+  "line_no": 2,
+  "quantity": 85,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-38684",
+  "po_id": "PO-6182",
+  "line_no": 3,
+  "quantity": 190,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-39243",
+  "po_id": "PO-9889",
+  "line_no": 1,
+  "quantity": 28,
+  "received_date": "2026-08-12"
+ },
+ {
+  "receipt_id": "GR-39243",
+  "po_id": "PO-9889",
+  "line_no": 2,
+  "quantity": 34,
+  "received_date": "2026-08-12"
+ },
+ {
+  "receipt_id": "GR-39764",
+  "po_id": "PO-9760",
+  "line_no": 1,
+  "quantity": 480,
+  "received_date": "2026-09-12"
+ },
+ {
+  "receipt_id": "GR-39764",
+  "po_id": "PO-9760",
+  "line_no": 2,
+  "quantity": 150,
+  "received_date": "2026-09-12"
+ },
+ {
+  "receipt_id": "GR-39764",
+  "po_id": "PO-9760",
+  "line_no": 3,
+  "quantity": 140,
+  "received_date": "2026-09-12"
+ },
+ {
+  "receipt_id": "GR-39828",
+  "po_id": "PO-5855",
+  "line_no": 1,
+  "quantity": 44,
+  "received_date": "2026-10-21"
+ },
+ {
+  "receipt_id": "GR-39828",
+  "po_id": "PO-5855",
+  "line_no": 2,
+  "quantity": 42,
+  "received_date": "2026-10-21"
+ },
+ {
+  "receipt_id": "GR-40107",
+  "po_id": "PO-4953",
+  "line_no": 1,
+  "quantity": 155,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-40107",
+  "po_id": "PO-4953",
+  "line_no": 2,
+  "quantity": 30,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-40107",
+  "po_id": "PO-4953",
+  "line_no": 3,
+  "quantity": 135,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-40107",
+  "po_id": "PO-4953",
+  "line_no": 4,
+  "quantity": 175,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-40380",
+  "po_id": "PO-8475",
+  "line_no": 1,
+  "quantity": 25,
+  "received_date": "2026-10-25"
+ },
+ {
+  "receipt_id": "GR-40380",
+  "po_id": "PO-8475",
+  "line_no": 2,
+  "quantity": 33,
+  "received_date": "2026-10-25"
+ },
+ {
+  "receipt_id": "GR-40380",
+  "po_id": "PO-8475",
+  "line_no": 3,
+  "quantity": 26,
+  "received_date": "2026-10-25"
+ },
+ {
+  "receipt_id": "GR-40380",
+  "po_id": "PO-8475",
+  "line_no": 4,
+  "quantity": 25,
+  "received_date": "2026-10-25"
+ },
+ {
+  "receipt_id": "GR-40832",
+  "po_id": "PO-6186",
+  "line_no": 1,
+  "quantity": 210,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-40832",
+  "po_id": "PO-6186",
+  "line_no": 2,
+  "quantity": 260,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-40832",
+  "po_id": "PO-6186",
+  "line_no": 3,
+  "quantity": 520,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-41099",
+  "po_id": "PO-8520",
+  "line_no": 1,
+  "quantity": 9,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-41099",
+  "po_id": "PO-8520",
+  "line_no": 2,
+  "quantity": 30,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-41099",
+  "po_id": "PO-8520",
+  "line_no": 3,
+  "quantity": 24,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-41100",
+  "po_id": "PO-8171",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-41100",
+  "po_id": "PO-8171",
+  "line_no": 2,
+  "quantity": 36,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-41100",
+  "po_id": "PO-8171",
+  "line_no": 3,
+  "quantity": 27,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-41361",
+  "po_id": "PO-7991",
+  "line_no": 1,
+  "quantity": 4,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-41361",
+  "po_id": "PO-7991",
+  "line_no": 2,
+  "quantity": 5,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-41361",
+  "po_id": "PO-7991",
+  "line_no": 3,
+  "quantity": 17,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-41423",
+  "po_id": "PO-6662",
+  "line_no": 1,
+  "quantity": 23,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-41423",
+  "po_id": "PO-6662",
+  "line_no": 2,
+  "quantity": 49,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-41423",
+  "po_id": "PO-6662",
+  "line_no": 3,
+  "quantity": 29,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-41423",
+  "po_id": "PO-6662",
+  "line_no": 4,
+  "quantity": 30,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-41677",
+  "po_id": "PO-6746",
+  "line_no": 1,
+  "quantity": 8,
+  "received_date": "2026-07-23"
+ },
+ {
+  "receipt_id": "GR-41677",
+  "po_id": "PO-6746",
+  "line_no": 2,
+  "quantity": 10,
+  "received_date": "2026-07-23"
+ },
+ {
+  "receipt_id": "GR-41677",
+  "po_id": "PO-6746",
+  "line_no": 3,
+  "quantity": 33,
+  "received_date": "2026-07-23"
+ },
+ {
+  "receipt_id": "GR-41708",
+  "po_id": "PO-8547",
+  "line_no": 1,
+  "quantity": 4,
+  "received_date": "2026-09-04"
+ },
+ {
+  "receipt_id": "GR-41708",
+  "po_id": "PO-8547",
+  "line_no": 2,
+  "quantity": 5,
+  "received_date": "2026-09-04"
+ },
+ {
+  "receipt_id": "GR-43026",
+  "po_id": "PO-7065",
+  "line_no": 1,
+  "quantity": 65,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-43026",
+  "po_id": "PO-7065",
+  "line_no": 2,
+  "quantity": 135,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-43171",
+  "po_id": "PO-7593",
+  "line_no": 1,
+  "quantity": 107,
+  "received_date": "2026-09-21"
+ },
+ {
+  "receipt_id": "GR-43171",
+  "po_id": "PO-7593",
+  "line_no": 2,
+  "quantity": 75,
+  "received_date": "2026-09-21"
+ },
+ {
+  "receipt_id": "GR-43171",
+  "po_id": "PO-7593",
+  "line_no": 3,
+  "quantity": 210,
+  "received_date": "2026-09-21"
+ },
+ {
+  "receipt_id": "GR-44326",
+  "po_id": "PO-4147",
+  "line_no": 1,
+  "quantity": 115,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-44326",
+  "po_id": "PO-4147",
+  "line_no": 2,
+  "quantity": 65,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-44326",
+  "po_id": "PO-4147",
+  "line_no": 3,
+  "quantity": 165,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-44357",
+  "po_id": "PO-5529",
+  "line_no": 1,
+  "quantity": 77,
+  "received_date": "2026-09-28"
+ },
+ {
+  "receipt_id": "GR-44357",
+  "po_id": "PO-5529",
+  "line_no": 2,
+  "quantity": 57,
+  "received_date": "2026-09-28"
+ },
+ {
+  "receipt_id": "GR-44565",
+  "po_id": "PO-8424",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-08-28"
+ },
+ {
+  "receipt_id": "GR-44565",
+  "po_id": "PO-8424",
+  "line_no": 2,
+  "quantity": 140,
+  "received_date": "2026-08-28"
+ },
+ {
+  "receipt_id": "GR-44565",
+  "po_id": "PO-8424",
+  "line_no": 3,
+  "quantity": 17,
+  "received_date": "2026-08-28"
+ },
+ {
+  "receipt_id": "GR-44574",
+  "po_id": "PO-6553",
+  "line_no": 1,
+  "quantity": 23,
+  "received_date": "2026-10-03"
+ },
+ {
+  "receipt_id": "GR-44574",
+  "po_id": "PO-6553",
+  "line_no": 2,
+  "quantity": 34,
+  "received_date": "2026-10-03"
+ },
+ {
+  "receipt_id": "GR-44574",
+  "po_id": "PO-6553",
+  "line_no": 3,
+  "quantity": 48,
+  "received_date": "2026-10-03"
+ },
+ {
+  "receipt_id": "GR-45194",
+  "po_id": "PO-9407",
+  "line_no": 1,
+  "quantity": 17,
+  "received_date": "2026-08-26"
+ },
+ {
+  "receipt_id": "GR-45194",
+  "po_id": "PO-9407",
+  "line_no": 2,
+  "quantity": 39,
+  "received_date": "2026-08-26"
+ },
+ {
+  "receipt_id": "GR-45494",
+  "po_id": "PO-7991",
+  "line_no": 1,
+  "quantity": 4,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-45494",
+  "po_id": "PO-7991",
+  "line_no": 2,
+  "quantity": 5,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-45494",
+  "po_id": "PO-7991",
+  "line_no": 3,
+  "quantity": 16,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-45707",
+  "po_id": "PO-7293",
+  "line_no": 1,
+  "quantity": 36,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-45707",
+  "po_id": "PO-7293",
+  "line_no": 2,
+  "quantity": 20,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-45707",
+  "po_id": "PO-7293",
+  "line_no": 3,
+  "quantity": 28,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-47179",
+  "po_id": "PO-9238",
+  "line_no": 1,
+  "quantity": 7,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-47179",
+  "po_id": "PO-9238",
+  "line_no": 2,
+  "quantity": 30,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-47179",
+  "po_id": "PO-9238",
+  "line_no": 3,
+  "quantity": 8,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-47179",
+  "po_id": "PO-9238",
+  "line_no": 4,
+  "quantity": 14,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-47636",
+  "po_id": "PO-8303",
+  "line_no": 1,
+  "quantity": 320,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-47636",
+  "po_id": "PO-8303",
+  "line_no": 2,
+  "quantity": 150,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-47636",
+  "po_id": "PO-8303",
+  "line_no": 3,
+  "quantity": 370,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-47636",
+  "po_id": "PO-8303",
+  "line_no": 4,
+  "quantity": 600,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-48387",
+  "po_id": "PO-7318",
+  "line_no": 1,
+  "quantity": 44,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-48387",
+  "po_id": "PO-7318",
+  "line_no": 2,
+  "quantity": 110,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-48387",
+  "po_id": "PO-7318",
+  "line_no": 3,
+  "quantity": 120,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-48387",
+  "po_id": "PO-7318",
+  "line_no": 4,
+  "quantity": 14,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-48406",
+  "po_id": "PO-8968",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-48406",
+  "po_id": "PO-8968",
+  "line_no": 2,
+  "quantity": 280,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-49045",
+  "po_id": "PO-4261",
+  "line_no": 1,
+  "quantity": 210,
+  "received_date": "2026-08-12"
+ },
+ {
+  "receipt_id": "GR-49045",
+  "po_id": "PO-4261",
+  "line_no": 2,
+  "quantity": 510,
+  "received_date": "2026-08-12"
+ },
+ {
+  "receipt_id": "GR-49045",
+  "po_id": "PO-4261",
+  "line_no": 3,
+  "quantity": 260,
+  "received_date": "2026-08-12"
+ },
+ {
+  "receipt_id": "GR-49614",
+  "po_id": "PO-8589",
+  "line_no": 1,
+  "quantity": 27,
+  "received_date": "2026-10-05"
+ },
+ {
+  "receipt_id": "GR-49614",
+  "po_id": "PO-8589",
+  "line_no": 2,
+  "quantity": 54,
+  "received_date": "2026-10-05"
+ },
+ {
+  "receipt_id": "GR-49614",
+  "po_id": "PO-8589",
+  "line_no": 3,
+  "quantity": 54,
+  "received_date": "2026-10-05"
+ },
+ {
+  "receipt_id": "GR-49614",
+  "po_id": "PO-8589",
+  "line_no": 4,
+  "quantity": 48,
+  "received_date": "2026-10-05"
+ },
+ {
+  "receipt_id": "GR-50699",
+  "po_id": "PO-5367",
+  "line_no": 1,
+  "quantity": 8,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-50699",
+  "po_id": "PO-5367",
+  "line_no": 2,
+  "quantity": 39,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-50699",
+  "po_id": "PO-5367",
+  "line_no": 3,
+  "quantity": 14,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-50899",
+  "po_id": "PO-8424",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-09-01"
+ },
+ {
+  "receipt_id": "GR-50899",
+  "po_id": "PO-8424",
+  "line_no": 2,
+  "quantity": 140,
+  "received_date": "2026-09-01"
+ },
+ {
+  "receipt_id": "GR-50899",
+  "po_id": "PO-8424",
+  "line_no": 3,
+  "quantity": 18,
+  "received_date": "2026-09-01"
+ },
+ {
+  "receipt_id": "GR-51006",
+  "po_id": "PO-6227",
+  "line_no": 1,
+  "quantity": 8,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-51006",
+  "po_id": "PO-6227",
+  "line_no": 2,
+  "quantity": 17,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-51006",
+  "po_id": "PO-6227",
+  "line_no": 3,
+  "quantity": 25,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-51006",
+  "po_id": "PO-6227",
+  "line_no": 4,
+  "quantity": 8,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-51105",
+  "po_id": "PO-9830",
+  "line_no": 1,
+  "quantity": 18,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-51105",
+  "po_id": "PO-9830",
+  "line_no": 2,
+  "quantity": 29,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-51789",
+  "po_id": "PO-5042",
+  "line_no": 1,
+  "quantity": 14,
+  "received_date": "2026-10-03"
+ },
+ {
+  "receipt_id": "GR-51789",
+  "po_id": "PO-5042",
+  "line_no": 2,
+  "quantity": 58,
+  "received_date": "2026-10-03"
+ },
+ {
+  "receipt_id": "GR-52322",
+  "po_id": "PO-5590",
+  "line_no": 1,
+  "quantity": 8,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-52322",
+  "po_id": "PO-5590",
+  "line_no": 2,
+  "quantity": 54,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-52322",
+  "po_id": "PO-5590",
+  "line_no": 3,
+  "quantity": 16,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-52745",
+  "po_id": "PO-4688",
+  "line_no": 1,
+  "quantity": 440,
+  "received_date": "2026-09-08"
+ },
+ {
+  "receipt_id": "GR-52745",
+  "po_id": "PO-4688",
+  "line_no": 2,
+  "quantity": 240,
+  "received_date": "2026-09-08"
+ },
+ {
+  "receipt_id": "GR-53118",
+  "po_id": "PO-4697",
+  "line_no": 1,
+  "quantity": 85,
+  "received_date": "2026-10-19"
+ },
+ {
+  "receipt_id": "GR-53118",
+  "po_id": "PO-4697",
+  "line_no": 2,
+  "quantity": 25,
+  "received_date": "2026-10-19"
+ },
+ {
+  "receipt_id": "GR-53118",
+  "po_id": "PO-4697",
+  "line_no": 3,
+  "quantity": 245,
+  "received_date": "2026-10-19"
+ },
+ {
+  "receipt_id": "GR-53118",
+  "po_id": "PO-4697",
+  "line_no": 4,
+  "quantity": 105,
+  "received_date": "2026-10-19"
+ },
+ {
+  "receipt_id": "GR-56009",
+  "po_id": "PO-5730",
+  "line_no": 1,
+  "quantity": 41,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-56009",
+  "po_id": "PO-5730",
+  "line_no": 2,
+  "quantity": 40,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-56009",
+  "po_id": "PO-5730",
+  "line_no": 3,
+  "quantity": 20,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-56009",
+  "po_id": "PO-5730",
+  "line_no": 4,
+  "quantity": 46,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-56526",
+  "po_id": "PO-9290",
+  "line_no": 1,
+  "quantity": 11,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-56526",
+  "po_id": "PO-9290",
+  "line_no": 2,
+  "quantity": 49,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-56526",
+  "po_id": "PO-9290",
+  "line_no": 3,
+  "quantity": 48,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-56526",
+  "po_id": "PO-9290",
+  "line_no": 4,
+  "quantity": 8,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-56647",
+  "po_id": "PO-5841",
+  "line_no": 1,
+  "quantity": 38,
+  "received_date": "2026-10-11"
+ },
+ {
+  "receipt_id": "GR-56647",
+  "po_id": "PO-5841",
+  "line_no": 2,
+  "quantity": 20,
+  "received_date": "2026-10-11"
+ },
+ {
+  "receipt_id": "GR-57252",
+  "po_id": "PO-8363",
+  "line_no": 1,
+  "quantity": 68,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-57252",
+  "po_id": "PO-8363",
+  "line_no": 2,
+  "quantity": 66,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-57252",
+  "po_id": "PO-8363",
+  "line_no": 3,
+  "quantity": 22,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-57293",
+  "po_id": "PO-7409",
+  "line_no": 1,
+  "quantity": 450,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-57293",
+  "po_id": "PO-7409",
+  "line_no": 2,
+  "quantity": 150,
+  "received_date": "2026-10-16"
+ },
+ {
+  "receipt_id": "GR-58227",
+  "po_id": "PO-8547",
+  "line_no": 1,
+  "quantity": 3,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-58227",
+  "po_id": "PO-8547",
+  "line_no": 2,
+  "quantity": 5,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-58480",
+  "po_id": "PO-5529",
+  "line_no": 1,
+  "quantity": 78,
+  "received_date": "2026-09-30"
+ },
+ {
+  "receipt_id": "GR-58480",
+  "po_id": "PO-5529",
+  "line_no": 2,
+  "quantity": 58,
+  "received_date": "2026-09-30"
+ },
+ {
+  "receipt_id": "GR-58518",
+  "po_id": "PO-9407",
+  "line_no": 1,
+  "quantity": 17,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-58518",
+  "po_id": "PO-9407",
+  "line_no": 2,
+  "quantity": 39,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-58925",
+  "po_id": "PO-5669",
+  "line_no": 1,
+  "quantity": 17,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-58925",
+  "po_id": "PO-5669",
+  "line_no": 2,
+  "quantity": 56,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-58925",
+  "po_id": "PO-5669",
+  "line_no": 3,
+  "quantity": 25,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-58925",
+  "po_id": "PO-5669",
+  "line_no": 4,
+  "quantity": 18,
+  "received_date": "2026-10-13"
+ },
+ {
+  "receipt_id": "GR-59318",
+  "po_id": "PO-4569",
+  "line_no": 1,
+  "quantity": 350,
+  "received_date": "2026-10-21"
+ },
+ {
+  "receipt_id": "GR-59318",
+  "po_id": "PO-4569",
+  "line_no": 2,
+  "quantity": 449,
+  "received_date": "2026-10-21"
+ },
+ {
+  "receipt_id": "GR-59318",
+  "po_id": "PO-4569",
+  "line_no": 3,
+  "quantity": 320,
+  "received_date": "2026-10-21"
+ },
+ {
+  "receipt_id": "GR-59461",
+  "po_id": "PO-8478",
+  "line_no": 1,
+  "quantity": 9,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-59461",
+  "po_id": "PO-8478",
+  "line_no": 2,
+  "quantity": 8,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-59461",
+  "po_id": "PO-8478",
+  "line_no": 3,
+  "quantity": 25,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-59461",
+  "po_id": "PO-8478",
+  "line_no": 4,
+  "quantity": 27,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-59921",
+  "po_id": "PO-8523",
+  "line_no": 1,
+  "quantity": 44,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-59921",
+  "po_id": "PO-8523",
+  "line_no": 2,
+  "quantity": 57,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-59921",
+  "po_id": "PO-8523",
+  "line_no": 3,
+  "quantity": 44,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-59921",
+  "po_id": "PO-8523",
+  "line_no": 4,
+  "quantity": 37,
+  "received_date": "2026-08-29"
+ },
+ {
+  "receipt_id": "GR-60057",
+  "po_id": "PO-7065",
+  "line_no": 1,
+  "quantity": 65,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-60057",
+  "po_id": "PO-7065",
+  "line_no": 2,
+  "quantity": 135,
+  "received_date": "2026-09-16"
+ },
+ {
+  "receipt_id": "GR-60135",
+  "po_id": "PO-9197",
+  "line_no": 1,
+  "quantity": 53,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-60135",
+  "po_id": "PO-9197",
+  "line_no": 2,
+  "quantity": 22,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-60135",
+  "po_id": "PO-9197",
+  "line_no": 3,
+  "quantity": 7,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-60135",
+  "po_id": "PO-9197",
+  "line_no": 4,
+  "quantity": 54,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-60938",
+  "po_id": "PO-6873",
+  "line_no": 1,
+  "quantity": 52,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-60938",
+  "po_id": "PO-6873",
+  "line_no": 2,
+  "quantity": 48,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-61257",
+  "po_id": "PO-6227",
+  "line_no": 1,
+  "quantity": 9,
+  "received_date": "2026-09-18"
+ },
+ {
+  "receipt_id": "GR-61257",
+  "po_id": "PO-6227",
+  "line_no": 2,
+  "quantity": 18,
+  "received_date": "2026-09-18"
+ },
+ {
+  "receipt_id": "GR-61257",
+  "po_id": "PO-6227",
+  "line_no": 3,
+  "quantity": 25,
+  "received_date": "2026-09-18"
+ },
+ {
+  "receipt_id": "GR-61257",
+  "po_id": "PO-6227",
+  "line_no": 4,
+  "quantity": 9,
+  "received_date": "2026-09-18"
+ },
+ {
+  "receipt_id": "GR-62069",
+  "po_id": "PO-6978",
+  "line_no": 1,
+  "quantity": 14,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-62069",
+  "po_id": "PO-6978",
+  "line_no": 2,
+  "quantity": 17,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-62188",
+  "po_id": "PO-8286",
+  "line_no": 1,
+  "quantity": 30,
+  "received_date": "2026-10-15"
+ },
+ {
+  "receipt_id": "GR-62188",
+  "po_id": "PO-8286",
+  "line_no": 2,
+  "quantity": 27,
+  "received_date": "2026-10-15"
+ },
+ {
+  "receipt_id": "GR-62188",
+  "po_id": "PO-8286",
+  "line_no": 3,
+  "quantity": 5,
+  "received_date": "2026-10-15"
+ },
+ {
+  "receipt_id": "GR-62550",
+  "po_id": "PO-7398",
+  "line_no": 1,
+  "quantity": 53,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-62550",
+  "po_id": "PO-7398",
+  "line_no": 2,
+  "quantity": 45,
+  "received_date": "2026-09-23"
+ },
+ {
+  "receipt_id": "GR-62989",
+  "po_id": "PO-7952",
+  "line_no": 1,
+  "quantity": 15,
+  "received_date": "2026-10-03"
+ },
+ {
+  "receipt_id": "GR-62989",
+  "po_id": "PO-7952",
+  "line_no": 2,
+  "quantity": 14,
+  "received_date": "2026-10-03"
+ },
+ {
+  "receipt_id": "GR-63113",
+  "po_id": "PO-6778",
+  "line_no": 1,
+  "quantity": 62,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-63113",
+  "po_id": "PO-6778",
+  "line_no": 2,
+  "quantity": 68,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-63113",
+  "po_id": "PO-6778",
+  "line_no": 3,
+  "quantity": 50,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-63113",
+  "po_id": "PO-6778",
+  "line_no": 4,
+  "quantity": 26,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-63592",
+  "po_id": "PO-9889",
+  "line_no": 1,
+  "quantity": 28,
+  "received_date": "2026-08-09"
+ },
+ {
+  "receipt_id": "GR-63592",
+  "po_id": "PO-9889",
+  "line_no": 2,
+  "quantity": 34,
+  "received_date": "2026-08-09"
+ },
+ {
+  "receipt_id": "GR-64556",
+  "po_id": "PO-4407",
+  "line_no": 1,
+  "quantity": 22,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-64556",
+  "po_id": "PO-4407",
+  "line_no": 2,
+  "quantity": 19,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-64556",
+  "po_id": "PO-4407",
+  "line_no": 3,
+  "quantity": 4,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-64556",
+  "po_id": "PO-4407",
+  "line_no": 4,
+  "quantity": 16,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-64930",
+  "po_id": "PO-8741",
+  "line_no": 1,
+  "quantity": 82,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-64930",
+  "po_id": "PO-8741",
+  "line_no": 2,
+  "quantity": 65,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-64930",
+  "po_id": "PO-8741",
+  "line_no": 3,
+  "quantity": 142,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-65326",
+  "po_id": "PO-6972",
+  "line_no": 1,
+  "quantity": 26,
+  "received_date": "2026-09-08"
+ },
+ {
+  "receipt_id": "GR-65326",
+  "po_id": "PO-6972",
+  "line_no": 2,
+  "quantity": 11,
+  "received_date": "2026-09-08"
+ },
+ {
+  "receipt_id": "GR-65326",
+  "po_id": "PO-6972",
+  "line_no": 3,
+  "quantity": 25,
+  "received_date": "2026-09-08"
+ },
+ {
+  "receipt_id": "GR-65326",
+  "po_id": "PO-6972",
+  "line_no": 4,
+  "quantity": 16,
+  "received_date": "2026-09-08"
+ },
+ {
+  "receipt_id": "GR-70002",
+  "po_id": "PO-7044",
+  "line_no": 1,
+  "quantity": 4,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-70002",
+  "po_id": "PO-7044",
+  "line_no": 2,
+  "quantity": 22,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-70002",
+  "po_id": "PO-7044",
+  "line_no": 3,
+  "quantity": 22,
+  "received_date": "2026-10-07"
+ },
+ {
+  "receipt_id": "GR-70502",
+  "po_id": "PO-7660",
+  "line_no": 1,
+  "quantity": 8,
+  "received_date": "2026-10-22"
+ },
+ {
+  "receipt_id": "GR-70502",
+  "po_id": "PO-7660",
+  "line_no": 2,
+  "quantity": 51,
+  "received_date": "2026-10-22"
+ },
+ {
+  "receipt_id": "GR-70502",
+  "po_id": "PO-7660",
+  "line_no": 3,
+  "quantity": 9,
+  "received_date": "2026-10-22"
+ },
+ {
+  "receipt_id": "GR-70502",
+  "po_id": "PO-7660",
+  "line_no": 4,
+  "quantity": 49,
+  "received_date": "2026-10-22"
+ },
+ {
+  "receipt_id": "GR-70625",
+  "po_id": "PO-5069",
+  "line_no": 1,
+  "quantity": 22,
+  "received_date": "2026-11-02"
+ },
+ {
+  "receipt_id": "GR-70625",
+  "po_id": "PO-5069",
+  "line_no": 2,
+  "quantity": 8,
+  "received_date": "2026-11-02"
+ },
+ {
+  "receipt_id": "GR-70799",
+  "po_id": "PO-8106",
+  "line_no": 1,
+  "quantity": 16,
+  "received_date": "2026-08-14"
+ },
+ {
+  "receipt_id": "GR-70799",
+  "po_id": "PO-8106",
+  "line_no": 2,
+  "quantity": 16,
+  "received_date": "2026-08-14"
+ },
+ {
+  "receipt_id": "GR-71095",
+  "po_id": "PO-8770",
+  "line_no": 1,
+  "quantity": 5,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-71095",
+  "po_id": "PO-8770",
+  "line_no": 2,
+  "quantity": 20,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-71095",
+  "po_id": "PO-8770",
+  "line_no": 3,
+  "quantity": 5,
+  "received_date": "2026-10-24"
+ },
+ {
+  "receipt_id": "GR-71267",
+  "po_id": "PO-4962",
+  "line_no": 1,
+  "quantity": 13,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-71267",
+  "po_id": "PO-4962",
+  "line_no": 2,
+  "quantity": 80,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-71584",
+  "po_id": "PO-9442",
+  "line_no": 1,
+  "quantity": 21,
+  "received_date": "2026-09-28"
+ },
+ {
+  "receipt_id": "GR-71584",
+  "po_id": "PO-9442",
+  "line_no": 2,
+  "quantity": 39,
+  "received_date": "2026-09-28"
+ },
+ {
+  "receipt_id": "GR-71714",
+  "po_id": "PO-4642",
+  "line_no": 1,
+  "quantity": 110,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-71714",
+  "po_id": "PO-4642",
+  "line_no": 2,
+  "quantity": 25,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-71714",
+  "po_id": "PO-4642",
+  "line_no": 3,
+  "quantity": 230,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-71714",
+  "po_id": "PO-4642",
+  "line_no": 4,
+  "quantity": 25,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-72524",
+  "po_id": "PO-5005",
+  "line_no": 1,
+  "quantity": 94,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-72524",
+  "po_id": "PO-5005",
+  "line_no": 2,
+  "quantity": 30,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-73429",
+  "po_id": "PO-9761",
+  "line_no": 1,
+  "quantity": 35,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-73429",
+  "po_id": "PO-9761",
+  "line_no": 2,
+  "quantity": 245,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-73429",
+  "po_id": "PO-9761",
+  "line_no": 3,
+  "quantity": 255,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-73463",
+  "po_id": "PO-6324",
+  "line_no": 1,
+  "quantity": 18,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-73463",
+  "po_id": "PO-6324",
+  "line_no": 2,
+  "quantity": 14,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-73566",
+  "po_id": "PO-4401",
+  "line_no": 1,
+  "quantity": 19,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-73566",
+  "po_id": "PO-4401",
+  "line_no": 2,
+  "quantity": 32,
+  "received_date": "2026-09-11"
+ },
+ {
+  "receipt_id": "GR-74161",
+  "po_id": "PO-4531",
+  "line_no": 1,
+  "quantity": 52,
+  "received_date": "2026-10-01"
+ },
+ {
+  "receipt_id": "GR-74161",
+  "po_id": "PO-4531",
+  "line_no": 2,
+  "quantity": 92,
+  "received_date": "2026-10-01"
+ },
+ {
+  "receipt_id": "GR-74161",
+  "po_id": "PO-4531",
+  "line_no": 3,
+  "quantity": 54,
+  "received_date": "2026-10-01"
+ },
+ {
+  "receipt_id": "GR-74267",
+  "po_id": "PO-5663",
+  "line_no": 1,
+  "quantity": 57,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-74267",
+  "po_id": "PO-5663",
+  "line_no": 2,
+  "quantity": 23,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-74832",
+  "po_id": "PO-5841",
+  "line_no": 1,
+  "quantity": 38,
+  "received_date": "2026-10-17"
+ },
+ {
+  "receipt_id": "GR-74832",
+  "po_id": "PO-5841",
+  "line_no": 2,
+  "quantity": 20,
+  "received_date": "2026-10-17"
+ },
+ {
+  "receipt_id": "GR-75924",
+  "po_id": "PO-4853",
+  "line_no": 1,
+  "quantity": 215,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-75924",
+  "po_id": "PO-4853",
+  "line_no": 2,
+  "quantity": 275,
+  "received_date": "2026-09-05"
+ },
+ {
+  "receipt_id": "GR-76353",
+  "po_id": "PO-6676",
+  "line_no": 1,
+  "quantity": 98,
+  "received_date": "2026-10-25"
+ },
+ {
+  "receipt_id": "GR-76353",
+  "po_id": "PO-6676",
+  "line_no": 2,
+  "quantity": 110,
+  "received_date": "2026-10-25"
+ },
+ {
+  "receipt_id": "GR-76523",
+  "po_id": "PO-7398",
+  "line_no": 1,
+  "quantity": 53,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-76523",
+  "po_id": "PO-7398",
+  "line_no": 2,
+  "quantity": 45,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-77808",
+  "po_id": "PO-6897",
+  "line_no": 1,
+  "quantity": 118,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-77808",
+  "po_id": "PO-6897",
+  "line_no": 2,
+  "quantity": 75,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-78601",
+  "po_id": "PO-6414",
+  "line_no": 1,
+  "quantity": 70,
+  "received_date": "2026-10-19"
+ },
+ {
+  "receipt_id": "GR-78601",
+  "po_id": "PO-6414",
+  "line_no": 2,
+  "quantity": 35,
+  "received_date": "2026-10-19"
+ },
+ {
+  "receipt_id": "GR-80275",
+  "po_id": "PO-9262",
+  "line_no": 1,
+  "quantity": 225,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-80275",
+  "po_id": "PO-9262",
+  "line_no": 2,
+  "quantity": 200,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-80275",
+  "po_id": "PO-9262",
+  "line_no": 3,
+  "quantity": 30,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-80275",
+  "po_id": "PO-9262",
+  "line_no": 4,
+  "quantity": 255,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-80397",
+  "po_id": "PO-5583",
+  "line_no": 1,
+  "quantity": 125,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-80397",
+  "po_id": "PO-5583",
+  "line_no": 2,
+  "quantity": 185,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-80502",
+  "po_id": "PO-9625",
+  "line_no": 1,
+  "quantity": 12,
+  "received_date": "2026-10-06"
+ },
+ {
+  "receipt_id": "GR-80502",
+  "po_id": "PO-9625",
+  "line_no": 2,
+  "quantity": 107,
+  "received_date": "2026-10-06"
+ },
+ {
+  "receipt_id": "GR-80502",
+  "po_id": "PO-9625",
+  "line_no": 3,
+  "quantity": 107,
+  "received_date": "2026-10-06"
+ },
+ {
+  "receipt_id": "GR-80502",
+  "po_id": "PO-9625",
+  "line_no": 4,
+  "quantity": 52,
+  "received_date": "2026-10-06"
+ },
+ {
+  "receipt_id": "GR-80537",
+  "po_id": "PO-5583",
+  "line_no": 1,
+  "quantity": 125,
+  "received_date": "2026-08-10"
+ },
+ {
+  "receipt_id": "GR-80537",
+  "po_id": "PO-5583",
+  "line_no": 2,
+  "quantity": 185,
+  "received_date": "2026-08-10"
+ },
+ {
+  "receipt_id": "GR-80640",
+  "po_id": "PO-4794",
+  "line_no": 1,
+  "quantity": 175,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-80640",
+  "po_id": "PO-4794",
+  "line_no": 2,
+  "quantity": 190,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-80640",
+  "po_id": "PO-4794",
+  "line_no": 3,
+  "quantity": 170,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-80640",
+  "po_id": "PO-4794",
+  "line_no": 4,
+  "quantity": 110,
+  "received_date": "2026-09-06"
+ },
+ {
+  "receipt_id": "GR-81198",
+  "po_id": "PO-8210",
+  "line_no": 1,
+  "quantity": 326,
+  "received_date": "2026-09-18"
+ },
+ {
+  "receipt_id": "GR-81198",
+  "po_id": "PO-8210",
+  "line_no": 2,
+  "quantity": 180,
+  "received_date": "2026-09-18"
+ },
+ {
+  "receipt_id": "GR-81198",
+  "po_id": "PO-8210",
+  "line_no": 3,
+  "quantity": 480,
+  "received_date": "2026-09-18"
+ },
+ {
+  "receipt_id": "GR-81494",
+  "po_id": "PO-7515",
+  "line_no": 1,
+  "quantity": 14,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-81494",
+  "po_id": "PO-7515",
+  "line_no": 2,
+  "quantity": 52,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-82645",
+  "po_id": "PO-8475",
+  "line_no": 1,
+  "quantity": 25,
+  "received_date": "2026-10-28"
+ },
+ {
+  "receipt_id": "GR-82645",
+  "po_id": "PO-8475",
+  "line_no": 2,
+  "quantity": 33,
+  "received_date": "2026-10-28"
+ },
+ {
+  "receipt_id": "GR-82645",
+  "po_id": "PO-8475",
+  "line_no": 3,
+  "quantity": 26,
+  "received_date": "2026-10-28"
+ },
+ {
+  "receipt_id": "GR-82645",
+  "po_id": "PO-8475",
+  "line_no": 4,
+  "quantity": 25,
+  "received_date": "2026-10-28"
+ },
+ {
+  "receipt_id": "GR-83295",
+  "po_id": "PO-4379",
+  "line_no": 1,
+  "quantity": 15,
+  "received_date": "2026-10-23"
+ },
+ {
+  "receipt_id": "GR-83295",
+  "po_id": "PO-4379",
+  "line_no": 2,
+  "quantity": 21,
+  "received_date": "2026-10-23"
+ },
+ {
+  "receipt_id": "GR-83295",
+  "po_id": "PO-4379",
+  "line_no": 3,
+  "quantity": 5,
+  "received_date": "2026-10-23"
+ },
+ {
+  "receipt_id": "GR-83295",
+  "po_id": "PO-4379",
+  "line_no": 4,
+  "quantity": 12,
+  "received_date": "2026-10-23"
+ },
+ {
+  "receipt_id": "GR-83370",
+  "po_id": "PO-8939",
+  "line_no": 1,
+  "quantity": 32,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-83370",
+  "po_id": "PO-8939",
+  "line_no": 2,
+  "quantity": 135,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-83370",
+  "po_id": "PO-8939",
+  "line_no": 3,
+  "quantity": 125,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-83370",
+  "po_id": "PO-8939",
+  "line_no": 4,
+  "quantity": 115,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-83667",
+  "po_id": "PO-6522",
+  "line_no": 1,
+  "quantity": 38,
+  "received_date": "2026-09-04"
+ },
+ {
+  "receipt_id": "GR-83667",
+  "po_id": "PO-6522",
+  "line_no": 2,
+  "quantity": 26,
+  "received_date": "2026-09-04"
+ },
+ {
+  "receipt_id": "GR-83939",
+  "po_id": "PO-5381",
+  "line_no": 1,
+  "quantity": 7,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-83939",
+  "po_id": "PO-5381",
+  "line_no": 2,
+  "quantity": 10,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-83939",
+  "po_id": "PO-5381",
+  "line_no": 3,
+  "quantity": 15,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-83939",
+  "po_id": "PO-5381",
+  "line_no": 4,
+  "quantity": 12,
+  "received_date": "2026-08-16"
+ },
+ {
+  "receipt_id": "GR-84090",
+  "po_id": "PO-5050",
+  "line_no": 1,
+  "quantity": 600,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-84090",
+  "po_id": "PO-5050",
+  "line_no": 2,
+  "quantity": 410,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-84090",
+  "po_id": "PO-5050",
+  "line_no": 3,
+  "quantity": 190,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-84450",
+  "po_id": "PO-5023",
+  "line_no": 1,
+  "quantity": 24,
+  "received_date": "2026-09-24"
+ },
+ {
+  "receipt_id": "GR-84450",
+  "po_id": "PO-5023",
+  "line_no": 2,
+  "quantity": 56,
+  "received_date": "2026-09-24"
+ },
+ {
+  "receipt_id": "GR-84981",
+  "po_id": "PO-7919",
+  "line_no": 1,
+  "quantity": 53,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-84981",
+  "po_id": "PO-7919",
+  "line_no": 2,
+  "quantity": 33,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-84981",
+  "po_id": "PO-7919",
+  "line_no": 3,
+  "quantity": 34,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-86572",
+  "po_id": "PO-8982",
+  "line_no": 1,
+  "quantity": 16,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-86572",
+  "po_id": "PO-8982",
+  "line_no": 2,
+  "quantity": 13,
+  "received_date": "2026-10-18"
+ },
+ {
+  "receipt_id": "GR-86798",
+  "po_id": "PO-8404",
+  "line_no": 1,
+  "quantity": 520,
+  "received_date": "2026-10-05"
+ },
+ {
+  "receipt_id": "GR-86798",
+  "po_id": "PO-8404",
+  "line_no": 2,
+  "quantity": 220,
+  "received_date": "2026-10-05"
+ },
+ {
+  "receipt_id": "GR-87909",
+  "po_id": "PO-5069",
+  "line_no": 1,
+  "quantity": 21,
+  "received_date": "2026-10-26"
+ },
+ {
+  "receipt_id": "GR-87909",
+  "po_id": "PO-5069",
+  "line_no": 2,
+  "quantity": 8,
+  "received_date": "2026-10-26"
+ },
+ {
+  "receipt_id": "GR-88661",
+  "po_id": "PO-7257",
+  "line_no": 1,
+  "quantity": 360,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-88661",
+  "po_id": "PO-7257",
+  "line_no": 2,
+  "quantity": 250,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-88661",
+  "po_id": "PO-7257",
+  "line_no": 3,
+  "quantity": 540,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-88661",
+  "po_id": "PO-7257",
+  "line_no": 4,
+  "quantity": 520,
+  "received_date": "2026-08-19"
+ },
+ {
+  "receipt_id": "GR-88697",
+  "po_id": "PO-8731",
+  "line_no": 1,
+  "quantity": 26,
+  "received_date": "2026-09-25"
+ },
+ {
+  "receipt_id": "GR-88697",
+  "po_id": "PO-8731",
+  "line_no": 2,
+  "quantity": 24,
+  "received_date": "2026-09-25"
+ },
+ {
+  "receipt_id": "GR-88697",
+  "po_id": "PO-8731",
+  "line_no": 3,
+  "quantity": 26,
+  "received_date": "2026-09-25"
+ },
+ {
+  "receipt_id": "GR-88697",
+  "po_id": "PO-8731",
+  "line_no": 4,
+  "quantity": 10,
+  "received_date": "2026-09-25"
+ },
+ {
+  "receipt_id": "GR-90013",
+  "po_id": "PO-6676",
+  "line_no": 1,
+  "quantity": 97,
+  "received_date": "2026-10-19"
+ },
+ {
+  "receipt_id": "GR-90013",
+  "po_id": "PO-6676",
+  "line_no": 2,
+  "quantity": 110,
+  "received_date": "2026-10-19"
+ },
+ {
+  "receipt_id": "GR-90719",
+  "po_id": "PO-7389",
+  "line_no": 1,
+  "quantity": 6,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-90719",
+  "po_id": "PO-7389",
+  "line_no": 2,
+  "quantity": 51,
+  "received_date": "2026-09-02"
+ },
+ {
+  "receipt_id": "GR-91229",
+  "po_id": "PO-8980",
+  "line_no": 1,
+  "quantity": 11,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-91229",
+  "po_id": "PO-8980",
+  "line_no": 2,
+  "quantity": 23,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-91229",
+  "po_id": "PO-8980",
+  "line_no": 3,
+  "quantity": 8,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-91229",
+  "po_id": "PO-8980",
+  "line_no": 4,
+  "quantity": 26,
+  "received_date": "2026-09-17"
+ },
+ {
+  "receipt_id": "GR-91288",
+  "po_id": "PO-9009",
+  "line_no": 1,
+  "quantity": 106,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-91288",
+  "po_id": "PO-9009",
+  "line_no": 2,
+  "quantity": 90,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-92205",
+  "po_id": "PO-7593",
+  "line_no": 1,
+  "quantity": 106,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-92205",
+  "po_id": "PO-7593",
+  "line_no": 2,
+  "quantity": 75,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-92205",
+  "po_id": "PO-7593",
+  "line_no": 3,
+  "quantity": 210,
+  "received_date": "2026-09-14"
+ },
+ {
+  "receipt_id": "GR-92219",
+  "po_id": "PO-6324",
+  "line_no": 1,
+  "quantity": 17,
+  "received_date": "2026-08-25"
+ },
+ {
+  "receipt_id": "GR-92219",
+  "po_id": "PO-6324",
+  "line_no": 2,
+  "quantity": 14,
+  "received_date": "2026-08-25"
+ },
+ {
+  "receipt_id": "GR-92900",
+  "po_id": "PO-7200",
+  "line_no": 1,
+  "quantity": 15,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-92900",
+  "po_id": "PO-7200",
+  "line_no": 2,
+  "quantity": 28,
+  "received_date": "2026-08-22"
+ },
+ {
+  "receipt_id": "GR-92969",
+  "po_id": "PO-7507",
+  "line_no": 1,
+  "quantity": 44,
+  "received_date": "2026-08-04"
+ },
+ {
+  "receipt_id": "GR-92969",
+  "po_id": "PO-7507",
+  "line_no": 2,
+  "quantity": 57,
+  "received_date": "2026-08-04"
+ },
+ {
+  "receipt_id": "GR-92969",
+  "po_id": "PO-7507",
+  "line_no": 3,
+  "quantity": 44,
+  "received_date": "2026-08-04"
+ },
+ {
+  "receipt_id": "GR-92969",
+  "po_id": "PO-7507",
+  "line_no": 4,
+  "quantity": 37,
+  "received_date": "2026-08-04"
+ },
+ {
+  "receipt_id": "GR-93799",
+  "po_id": "PO-7044",
+  "line_no": 1,
+  "quantity": 4,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-93799",
+  "po_id": "PO-7044",
+  "line_no": 2,
+  "quantity": 23,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-93799",
+  "po_id": "PO-7044",
+  "line_no": 3,
+  "quantity": 22,
+  "received_date": "2026-10-14"
+ },
+ {
+  "receipt_id": "GR-95302",
+  "po_id": "PO-9084",
+  "line_no": 1,
+  "quantity": 34,
+  "received_date": "2026-09-04"
+ },
+ {
+  "receipt_id": "GR-95302",
+  "po_id": "PO-9084",
+  "line_no": 2,
+  "quantity": 33,
+  "received_date": "2026-09-04"
+ },
+ {
+  "receipt_id": "GR-95302",
+  "po_id": "PO-9084",
+  "line_no": 3,
+  "quantity": 14,
+  "received_date": "2026-09-04"
+ },
+ {
+  "receipt_id": "GR-95302",
+  "po_id": "PO-9084",
+  "line_no": 4,
+  "quantity": 22,
+  "received_date": "2026-09-04"
+ },
+ {
+  "receipt_id": "GR-95579",
+  "po_id": "PO-5669",
+  "line_no": 1,
+  "quantity": 17,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-95579",
+  "po_id": "PO-5669",
+  "line_no": 2,
+  "quantity": 56,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-95579",
+  "po_id": "PO-5669",
+  "line_no": 3,
+  "quantity": 25,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-95579",
+  "po_id": "PO-5669",
+  "line_no": 4,
+  "quantity": 18,
+  "received_date": "2026-10-08"
+ },
+ {
+  "receipt_id": "GR-95903",
+  "po_id": "PO-9186",
+  "line_no": 1,
+  "quantity": 160,
+  "received_date": "2026-10-01"
+ },
+ {
+  "receipt_id": "GR-95903",
+  "po_id": "PO-9186",
+  "line_no": 2,
+  "quantity": 200,
+  "received_date": "2026-10-01"
+ },
+ {
+  "receipt_id": "GR-96749",
+  "po_id": "PO-8520",
+  "line_no": 1,
+  "quantity": 10,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-96749",
+  "po_id": "PO-8520",
+  "line_no": 2,
+  "quantity": 30,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-96749",
+  "po_id": "PO-8520",
+  "line_no": 3,
+  "quantity": 24,
+  "received_date": "2026-08-23"
+ },
+ {
+  "receipt_id": "GR-97245",
+  "po_id": "PO-6152",
+  "line_no": 1,
+  "quantity": 46,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-97245",
+  "po_id": "PO-6152",
+  "line_no": 2,
+  "quantity": 41,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-97245",
+  "po_id": "PO-6152",
+  "line_no": 3,
+  "quantity": 44,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-97682",
+  "po_id": "PO-9646",
+  "line_no": 1,
+  "quantity": 55,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-97682",
+  "po_id": "PO-9646",
+  "line_no": 2,
+  "quantity": 20,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-97682",
+  "po_id": "PO-9646",
+  "line_no": 3,
+  "quantity": 100,
+  "received_date": "2026-08-30"
+ },
+ {
+  "receipt_id": "GR-98074",
+  "po_id": "PO-5198",
+  "line_no": 1,
+  "quantity": 16,
+  "received_date": "2026-10-25"
+ },
+ {
+  "receipt_id": "GR-98074",
+  "po_id": "PO-5198",
+  "line_no": 2,
+  "quantity": 4,
+  "received_date": "2026-10-25"
+ },
+ {
+  "receipt_id": "GR-98510",
+  "po_id": "PO-8742",
+  "line_no": 1,
+  "quantity": 110,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-98510",
+  "po_id": "PO-8742",
+  "line_no": 2,
+  "quantity": 260,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-98510",
+  "po_id": "PO-8742",
+  "line_no": 3,
+  "quantity": 240,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-98510",
+  "po_id": "PO-8742",
+  "line_no": 4,
+  "quantity": 120,
+  "received_date": "2026-09-09"
+ },
+ {
+  "receipt_id": "GR-98601",
+  "po_id": "PO-7359",
+  "line_no": 1,
+  "quantity": 173,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-98601",
+  "po_id": "PO-7359",
+  "line_no": 2,
+  "quantity": 240,
+  "received_date": "2026-08-18"
+ },
+ {
+  "receipt_id": "GR-99307",
+  "po_id": "PO-9411",
+  "line_no": 1,
+  "quantity": 49,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-99307",
+  "po_id": "PO-9411",
+  "line_no": 2,
+  "quantity": 22,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-99307",
+  "po_id": "PO-9411",
+  "line_no": 3,
+  "quantity": 28,
+  "received_date": "2026-08-15"
+ },
+ {
+  "receipt_id": "GR-99772",
+  "po_id": "PO-7084",
+  "line_no": 1,
+  "quantity": 145,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-99772",
+  "po_id": "PO-7084",
+  "line_no": 2,
+  "quantity": 132,
+  "received_date": "2026-08-27"
+ },
+ {
+  "receipt_id": "GR-99979",
+  "po_id": "PO-5325",
+  "line_no": 1,
+  "quantity": 250,
+  "received_date": "2026-10-05"
+ },
+ {
+  "receipt_id": "GR-99979",
+  "po_id": "PO-5325",
+  "line_no": 2,
+  "quantity": 90,
+  "received_date": "2026-10-05"
+ }
+]

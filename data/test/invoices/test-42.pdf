@@ -1,0 +1,201 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Times-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Times-Roman /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/Contents 9 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (Supplier) /CreationDate (D:20000101000000+00'00') /Creator () /Keywords () /ModDate (D:20000101000000+00'00') /Producer () 
+  /Subject () /Title (Invoice) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 1 /Kids [ 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Length 2759
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 48 772.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 6 Tm /F2 15 Tf 21 TL 134.0328 0 Td (Frerona Steelworks Private Limited) Tj T* -134.0328 0 Td ET
+Q
+Q
+q
+1 0 0 1 48 758.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F3 10 Tf 14 TL 225.6178 0 Td (Tax Invoice) Tj T* -225.6178 0 Td ET
+Q
+Q
+q
+1 0 0 1 48 746.8898 cm
+Q
+q
+1 0 0 1 48 656.8898 cm
+q
+0 0 0 rg
+BT /F3 10 Tf 12 TL ET
+BT 1 0 0 1 5 77 Tm (Bill No.) Tj T* ET
+BT 1 0 0 1 115 77 Tm (FSW-3876) Tj T* ET
+BT 1 0 0 1 5 59 Tm (Dated) Tj T* ET
+BT 1 0 0 1 115 59 Tm (30-Aug-2026) Tj T* ET
+BT 1 0 0 1 5 41 Tm (Your Order) Tj T* ET
+BT 1 0 0 1 115 41 Tm (PO-7268) Tj T* ET
+BT 1 0 0 1 5 23 Tm (GST Reg. No.) Tj T* ET
+BT 1 0 0 1 115 23 Tm (FAKE-GSTIN-1318) Tj T* ET
+BT 1 0 0 1 5 5 Tm (Pay to A/c) Tj T* ET
+BT 1 0 0 1 115 5 Tm (TEST-ACCT-50128201) Tj T* ET
+q
+1 J
+1 j
+0 0 0 RG
+.7 w
+n 0 90 m 510 90 l S
+n 0 0 m 510 0 l S
+n 0 0 m 0 90 l S
+n 510 0 m 510 90 l S
+.501961 .501961 .501961 RG
+.3 w
+n 0 72 m 510 72 l S
+n 0 54 m 510 54 l S
+n 0 36 m 510 36 l S
+n 0 18 m 510 18 l S
+n 0 0 m 510 0 l S
+Q
+Q
+Q
+q
+1 0 0 1 48 648.8898 cm
+Q
+q
+1 0 0 1 48 634.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F3 10 Tf 14 TL (To, Marlowe Test Industries, Purchase Department, Unit 4) Tj T* ET
+Q
+Q
+q
+1 0 0 1 48 626.8898 cm
+Q
+q
+1 0 0 1 48 518.8898 cm
+q
+0 0 0 rg
+BT /F3 10 Tf 12 TL ET
+BT 1 0 0 1 5 95 Tm (Sl.) Tj T* ET
+BT 1 0 0 1 35 95 Tm (Particulars) Tj T* ET
+BT 1 0 0 1 276.67 95 Tm (Rate) Tj T* ET
+BT 1 0 0 1 331.67 95 Tm (Per) Tj T* ET
+BT 1 0 0 1 380 95 Tm (Qty) Tj T* ET
+BT 1 0 0 1 461.4 95 Tm (Value \(Rs\)) Tj T* ET
+BT 1 0 0 1 5 77 Tm (1) Tj T* ET
+BT 1 0 0 1 35 77 Tm (Steel sheet 2mm) Tj T* ET
+BT 1 0 0 1 262.5 77 Tm (2150.00) Tj T* ET
+BT 1 0 0 1 331.11 77 Tm (nos) Tj T* ET
+BT 1 0 0 1 380 77 Tm (130) Tj T* ET
+BT 1 0 0 1 462.5 77 Tm (279500.00) Tj T* ET
+BT 1 0 0 1 5 59 Tm (2) Tj T* ET
+BT 1 0 0 1 35 59 Tm (Safety helmet) Tj T* ET
+BT 1 0 0 1 267.5 59 Tm (320.00) Tj T* ET
+BT 1 0 0 1 331.11 59 Tm (nos) Tj T* ET
+BT 1 0 0 1 380 59 Tm (440) Tj T* ET
+BT 1 0 0 1 462.5 59 Tm (140800.00) Tj T* ET
+BT 1 0 0 1 5 41 Tm  T* ET
+BT 1 0 0 1 35 41 Tm (Sub-total) Tj T* ET
+BT 1 0 0 1 295 41 Tm  T* ET
+BT 1 0 0 1 345 41 Tm  T* ET
+BT 1 0 0 1 395 41 Tm  T* ET
+BT 1 0 0 1 462.5 41 Tm (420300.00) Tj T* ET
+BT 1 0 0 1 5 23 Tm  T* ET
+BT 1 0 0 1 35 23 Tm (Add GST 5%) Tj T* ET
+BT 1 0 0 1 295 23 Tm  T* ET
+BT 1 0 0 1 345 23 Tm  T* ET
+BT 1 0 0 1 395 23 Tm  T* ET
+BT 1 0 0 1 467.5 23 Tm (21015.00) Tj T* ET
+BT 1 0 0 1 5 5 Tm  T* ET
+BT 1 0 0 1 35 5 Tm (TOTAL) Tj T* ET
+BT 1 0 0 1 295 5 Tm  T* ET
+BT 1 0 0 1 345 5 Tm  T* ET
+BT 1 0 0 1 395 5 Tm  T* ET
+BT 1 0 0 1 449.44 5 Tm (Rs 441315.00) Tj T* ET
+q
+1 J
+1 j
+0 0 0 RG
+.7 w
+n 0 108 m 510 108 l S
+n 0 0 m 510 0 l S
+n 0 0 m 0 108 l S
+n 510 0 m 510 108 l S
+n 0 90 m 510 90 l S
+n 0 54 m 510 54 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000327 00000 n 
+0000000436 00000 n 
+0000000639 00000 n 
+0000000707 00000 n 
+0000000908 00000 n 
+0000000967 00000 n 
+trailer
+<<
+/ID 
+[<1ae5a595f14e315159be8ca2260e059e><1ae5a595f14e315159be8ca2260e059e>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 10
+>>
+startxref
+3777
+%%EOF
