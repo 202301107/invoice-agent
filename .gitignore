@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local notes and Claude Code settings
+CLAUDE.md
+CLAUDE.local.md
+BRIEF.md
+.claude/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
