@@ -10,23 +10,33 @@ requires-python = ">=3.13"
 dependencies = [
     "openai==3.77.0",
     "psycopg[binary]==3.3.11",
+    "pypdfium2==5.16.1",
     "python-dotenv==1.2.5",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
+    "reportlab==5.2.0",
     "ruff==0.17.8",
 ]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["generator", "invoice_agent"]
+
+[tool.setuptools.package-dir]
+generator = "generator"
+invoice_agent = "src/invoice_agent"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"generator/world.py" = ["E501"]  # the item table is easier to read with one item per line
