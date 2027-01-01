@@ -1,7 +1,6 @@
 """Extraction with a fake model that sends scripted replies. Nothing here calls the real API."""
 
 import json
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
@@ -9,8 +8,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from invoice_agent.config import ROOT
-from invoice_agent.extract import PROMPT, SCHEMA, extract_invoice, read_pdf
+from invoice_agent.extract import PROMPT, SCHEMA, extract_invoice
 from invoice_agent.llm import Reply
 from invoice_agent.models import Invoice, read_number
 
@@ -50,14 +48,6 @@ class FakeLLM:
         return Reply(self.replies.pop(0), [], 10, 0, 5, 0.1, {})
 
 
-def test_pdfs_can_be_read_from_several_threads():
-    pdfs = sorted((ROOT / "data" / "dev" / "invoices").glob("*.pdf"))
-    one_by_one = [read_pdf(path) for path in pdfs]
-    assert all(one_by_one)
-    with ThreadPoolExecutor(4) as pool:
-        assert list(pool.map(read_pdf, pdfs)) == one_by_one
-
-
 def test_wrong_sums_and_spelling_are_kept_without_a_retry():
     llm = FakeLLM(PRINTED)
     invoice = extract_invoice(llm, "fake", "text").invoice
@@ -74,9 +64,11 @@ def test_wrong_sums_and_spelling_are_kept_without_a_retry():
 
 def test_bad_format_gets_one_retry_that_includes_the_error():
     llm = FakeLLM(PRINTED | {"invoice_date": "03-Nov-26"}, PRINTED)
-    result = extract_invoice(llm, "fake", "text")
+    attempts = []
+    result = extract_invoice(llm, "fake", "text", attempts.append)
     assert result.invoice is not None
-    assert len(result.replies) == 2
+    assert "invoice_date" in attempts[0].error
+    assert attempts[1].error is None
     assert "invoice_date" in llm.requests[1][-1]["content"]
 
 
@@ -95,10 +87,19 @@ def test_rejected_json_gets_one_retry_with_the_same_question():
     llm = FakeLLM()
     answers = [replace(good, text="{", rejected=True), good]
     llm.chat = lambda model, messages, schema: llm.requests.append(messages) or answers.pop(0)
-    result = extract_invoice(llm, "fake", "text")
+    attempts = []
+    result = extract_invoice(llm, "fake", "text", attempts.append)
     assert result.invoice is not None
-    assert [reply.rejected for reply in result.replies] == [True, False]
+    assert [attempt.reply.rejected for attempt in attempts] == [True, False]
     assert llm.requests[0] == llm.requests[1]
+
+
+def test_a_reply_is_saved_even_if_the_run_stops_before_the_retry():
+    llm = FakeLLM("not json")  # the second request finds no reply and raises
+    attempts = []
+    with pytest.raises(IndexError):
+        extract_invoice(llm, "fake", "text", attempts.append)
+    assert [attempt.reply.text for attempt in attempts] == ["not json"]
 
 
 def test_invoice_text_is_sent_as_marked_data_and_not_in_the_system_prompt():

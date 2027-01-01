@@ -74,11 +74,14 @@ class Quota:
             if missing > 0:
                 self.sleep(missing / per_second + 1)
 
-    def record(self, model: str, tokens: int, headers: dict[str, str]) -> None:
-        """Save one request, including failed ones, which have 0 tokens."""
+    def record(
+        self, model: str, tokens: int, headers: dict[str, str], error: str | None = None
+    ) -> None:
+        """Save one request. A failed one is saved too, with the reason."""
         self.file.parent.mkdir(parents=True, exist_ok=True)
         with self.lock, open(self.file, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"time": self.now(), "model": model, "tokens": tokens}) + "\n")
+            row = {"time": self.now(), "model": model, "tokens": tokens, "error": error}
+            f.write(json.dumps(row) + "\n")
         if "x-ratelimit-remaining-tokens" in headers:
             left = int(headers["x-ratelimit-remaining-tokens"])
             self.tokens_left[model] = (left, self.now())

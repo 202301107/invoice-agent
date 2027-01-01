@@ -83,7 +83,7 @@ class LLM:
             # for the caller to handle, not a broken request.
             if schema is None or "failed_generation" not in (error.body or {}):
                 raise
-            self.quota.record(model, tokens_needed, error.response.headers)
+            self.quota.record(model, tokens_needed, error.response.headers, "rejected JSON")
             text = error.body["failed_generation"]
             return Reply(text, [], 0, 0, 0, time.perf_counter() - start, {}, rejected=True)
         response = raw.parse()
@@ -119,7 +119,8 @@ class LLM:
             except BadRequestError:
                 raise  # our request or the model's JSON is wrong, so the caller must handle it
             except (APIConnectionError, APIStatusError) as error:
-                self.quota.record(model, 0, {})
+                status = getattr(error, "status_code", "no connection")
+                self.quota.record(model, 0, {}, str(status))
                 wait = next(waits, None)
                 if isinstance(error, RateLimitError):
                     retry_after = float(error.response.headers.get("retry-after", 60))

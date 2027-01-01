@@ -1,10 +1,11 @@
 """Extract the dev invoices with each candidate model and compare the result with what is printed.
 
-python evaluation/run_extraction.py                              all 30, both models
-python evaluation/run_extraction.py --cases dev-02 dev-11 --show a few, field by field
+python evaluation/run_extraction.py --run run-2                  all 30, both models
+python evaluation/run_extraction.py --run run-2 --cases dev-07 --show   one, field by field
+python evaluation/run_extraction.py --run run-1 --score-only     score saved results again
 
-Each result is saved as soon as it is ready and is not asked for again, so a run can stop and
-continue later. A result made with a different prompt or setting is replaced.
+Every attempt is saved as soon as it arrives, and finished invoices are not asked for again, so a
+run can stop and continue later. Use a new run name after changing the prompt.
 """
 
 import argparse
@@ -16,13 +17,14 @@ from pathlib import Path
 
 from generator.files import load_answers, pdf_path
 from invoice_agent.config import ROOT, load_llm_settings
-from invoice_agent.extract import PROMPT_ID, extract_invoice, read_pdf
+from invoice_agent.extract import PROMPT_ID, Attempt, extract_invoice
 from invoice_agent.llm import LLM
 from invoice_agent.models import Invoice, InvoiceLine
+from invoice_agent.pdf_text import read_pdf
 from invoice_agent.quota import DailyLimitReached
 
-FOLDER = ROOT / "results" / "dev"
-# The prompt was adjusted on these, so the models are compared on the other 27.
+FOLDER = ROOT / "results" / "dev" / "extraction"
+# Before run-1 the prompt was adjusted on these three only. Since then, all 30 have shaped it.
 TRIAL_CASES = {"dev-02", "dev-11", "dev-27"}
 PLAIN_HEADING = re.compile(r"^(Notes|Remarks):\s*")
 LINE_FIELDS = list(InvoiceLine.model_fields)
@@ -30,61 +32,69 @@ FIELDS = [name for name in Invoice.model_fields if name != "lines"]
 FIGURES = ["goods_value", "freight", "gst_rate", "gst_amount", "total"]
 
 
-def result_path(model: str, case_id: str) -> Path:
-    return FOLDER / "extraction" / model.split("/")[-1] / f"{case_id}.json"
+def result_path(run: str, model: str, case_id: str) -> Path:
+    return FOLDER / run / model.split("/")[-1] / f"{case_id}.json"
 
 
-def settings_used(model: str) -> dict:
-    settings = load_llm_settings()
-    return {
-        "provider": settings.provider,
+def load_result(run: str, model: str, case_id: str) -> dict | None:
+    path = result_path(run, model, case_id)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def write_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def extract_case(llm: LLM, run: str, model: str, case_id: str) -> None:
+    """Extract one invoice, unless it is finished. A restart keeps the earlier attempts."""
+    settings = {
+        "provider": llm.settings.provider,
         "model": model,
-        "reasoning_effort": settings.reasoning_effort,
+        "reasoning_effort": llm.settings.reasoning_effort,
         "prompt_id": PROMPT_ID,
+        "case_id": case_id,
+        "invoice_text": read_pdf(pdf_path("dev", case_id)),
     }
+    record = load_result(run, model, case_id)
+    if record and {key: record.get(key) for key in settings} != settings:
+        raise SystemExit(f"{run} used another prompt or setting. Choose a new run name.")
+    if record and record["finished"]:
+        return
+    record = record or settings | {"finished": False, "attempts": []}
+    start = 1 + max((a["start"] for a in record["attempts"]), default=0)
+
+    def save(attempt: Attempt) -> None:
+        reply = attempt.reply
+        record["attempts"].append(
+            {
+                "start": start,  # above 1 when the run stopped and this invoice began again
+                "rejected_by_provider": reply.rejected,
+                "error": attempt.error,
+                "text": reply.text,
+                "input_tokens": reply.input_tokens,
+                "cached_tokens": reply.cached_tokens,
+                "output_tokens": reply.output_tokens,
+                "seconds": round(reply.seconds, 2),
+            }
+        )
+        write_json(result_path(run, model, case_id), record)
+
+    result = extract_invoice(llm, model, record["invoice_text"], save)
+    record["finished"] = True
+    record["invoice"] = result.invoice.model_dump(mode="json") if result.invoice else None
+    write_json(result_path(run, model, case_id), record)
+    print(f"  {model}: {case_id} saved", flush=True)
 
 
-def load_result(model: str, case_id: str) -> dict | None:
-    """The saved result, or None if there is none for the current prompt and settings."""
-    path = result_path(model, case_id)
-    if not path.exists():
-        return None
-    saved = json.loads(path.read_text(encoding="utf-8"))
-    wanted = settings_used(model)
-    return saved if {key: saved[key] for key in wanted} == wanted else None
-
-
-def extract_cases(llm: LLM, model: str, case_ids: list[str]) -> str | None:
-    """Extract the cases that have no saved result. Returns the reason if it had to stop."""
+def extract_cases(llm: LLM, run: str, model: str, case_ids: list[str]) -> str | None:
+    """Returns the reason if it had to stop."""
     for case_id in case_ids:
-        if load_result(model, case_id):
-            continue
         try:
-            result = extract_invoice(llm, model, read_pdf(pdf_path("dev", case_id)))
+            extract_case(llm, run, model, case_id)
         except DailyLimitReached as error:
             return str(error)
-        record = settings_used(model) | {
-            "case_id": case_id,
-            "invoice": result.invoice.model_dump(mode="json") if result.invoice else None,
-            "error": result.error,
-            "replies": [
-                {
-                    "text": reply.text,
-                    "input_tokens": reply.input_tokens,
-                    "cached_tokens": reply.cached_tokens,
-                    "output_tokens": reply.output_tokens,
-                    "seconds": round(reply.seconds, 2),
-                    "rejected": reply.rejected,
-                }
-                for reply in result.replies
-            ],
-        }
-        path = result_path(model, case_id)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(
-            json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
-        )
-        print(f"  {model}: {case_id} saved", flush=True)
     return None
 
 
@@ -106,19 +116,21 @@ def compare(printed: dict, saved: dict | None) -> list[tuple[str, object, object
     return rows
 
 
-def score(model: str, answers: list[dict]) -> dict:
+def score(run: str, model: str, answers: list[dict]) -> dict:
     """Counts of right values per field, plus what had to survive unchanged, case by case."""
     right, total = Counter(), Counter()
     survived = {}
-    misses, failed, retried, rejected = [], [], [], []
+    misses, failed, retried, rejected, restarted = [], [], [], [], []
     for row in answers:
-        result = load_result(model, row["case_id"])
+        result = load_result(run, model, row["case_id"])
+        attempts = result["attempts"]
         if result["invoice"] is None:
             failed.append(row["case_id"])
-        if len(result["replies"]) > 1:
+        if len(attempts) > 1:
             retried.append(row["case_id"])
-            # .get: results saved before this field existed were never rejected
-            rejected += [row["case_id"] for r in result["replies"] if r.get("rejected")]
+        if any(a["start"] > 1 for a in attempts):
+            restarted.append(row["case_id"])
+        rejected += [row["case_id"] for a in attempts if a["rejected_by_provider"]]
         values = compare(row["invoice"], result["invoice"])
         ok = {name: want == got for name, want, got in values}
         for name, want, got in values:
@@ -143,43 +155,38 @@ def score(model: str, answers: list[dict]) -> dict:
         "survived_unchanged": survived,
         "invoices_all_right": len(answers) - len({miss[0] for miss in misses}),
         "failed": failed,
-        "retried": retried,
+        "needed_more_than_one_attempt": retried,
+        "restarted_after_the_run_stopped": restarted,
         "replies_rejected_by_the_provider": rejected,
         "misses": misses,
     }
 
 
-def usage(model: str, answers: list[dict]) -> dict:
-    replies = [r for row in answers for r in load_result(model, row["case_id"])["replies"]]
-    sums = {
-        key: sum(reply[key] for reply in replies)
-        for key in ("input_tokens", "cached_tokens", "output_tokens", "seconds")
-    }
-    return {"requests": len(replies)} | sums | {"seconds": round(sums["seconds"], 1)}
+def usage(run: str, model: str, answers: list[dict]) -> dict:
+    """Totals over every attempt. The provider reports no tokens for a rejected reply."""
+    attempts = [a for row in answers for a in load_result(run, model, row["case_id"])["attempts"]]
+    keys = ("input_tokens", "cached_tokens", "output_tokens", "seconds")
+    sums = {key: sum(a[key] or 0 for a in attempts) for key in keys}
+    return {"attempts": len(attempts)} | sums | {"seconds": round(sums["seconds"], 1)}
 
 
-def show(answers: list[dict], models: list[str]) -> None:
+def show(run: str, models: list[str], answers: list[dict]) -> None:
     for row in answers:
-        print(f"\n{row['case_id']}")
-        results = [
-            compare(row["invoice"], load_result(m, row["case_id"])["invoice"]) for m in models
-        ]
-        longest = max(len(rows) for rows in results)
-        for i in range(longest):
-            name, want, _ = next(rows[i] for rows in results if i < len(rows))
-            print(f"  {name:<20} printed: {want}")
-            for model, rows in zip(models, results, strict=True):
-                got = rows[i][2] if i < len(rows) else None
-                mark = "same" if got == want else f"DIFFERENT: {got}"
-                print(f"  {'':<20} {model.split('/')[-1]}: {mark}")
+        for model in models:
+            print(f"\n{row['case_id']} {model}")
+            result = load_result(run, model, row["case_id"])
+            for name, want, got in compare(row["invoice"], result["invoice"]):
+                mark = "same" if want == got else f"DIFFERENT: {got}"
+                print(f"  {name:<20} printed: {want}  |  {mark}")
 
 
 def main() -> None:
-    settings = load_llm_settings()
     parser = argparse.ArgumentParser()
+    parser.add_argument("--run", required=True, help="name of the run, such as run-2")
     parser.add_argument("--cases", nargs="+", help="only these dev cases, such as dev-02")
-    parser.add_argument("--models", nargs="+", default=settings.extraction_candidates)
+    parser.add_argument("--models", nargs="+", default=load_llm_settings().extraction_candidates)
     parser.add_argument("--show", action="store_true", help="print every field side by side")
+    parser.add_argument("--score-only", action="store_true", help="make no requests")
     args = parser.parse_args()
 
     answers = [r for r in load_answers("dev") if not args.cases or r["case_id"] in args.cases]
@@ -187,32 +194,33 @@ def main() -> None:
     if args.cases and set(args.cases) - set(case_ids):
         raise SystemExit(f"Not dev cases: {', '.join(sorted(set(args.cases) - set(case_ids)))}")
 
-    llm = LLM()
-    # Each model has its own limits, so the models can run at the same time.
-    with ThreadPoolExecutor() as pool:
-        stops = list(pool.map(lambda model: extract_cases(llm, model, case_ids), args.models))
-    if any(stops):
-        raise SystemExit("\n".join(stop for stop in stops if stop))
+    if not args.score_only:
+        llm = LLM()
+        # Each model has its own limits, so the models can run at the same time.
+        with ThreadPoolExecutor() as pool:
+            jobs = [pool.submit(extract_cases, llm, args.run, m, case_ids) for m in args.models]
+        stops = [job.result() for job in jobs]
+        if any(stops):
+            raise SystemExit("\n".join(stop for stop in stops if stop))
 
     if args.show:
-        show(answers, args.models)
-    untouched = [row for row in answers if row["case_id"] not in TRIAL_CASES]
+        show(args.run, args.models, answers)
+    groups = {"all_cases": answers}
+    if args.run == "run-1":
+        untouched = [row for row in answers if row["case_id"] not in TRIAL_CASES]
+        groups["cases_not_used_for_the_prompt"] = untouched
     summary = {}
     for model in args.models:
-        summary[model] = settings_used(model) | {
-            "usage": usage(model, answers),
-            "all_cases": score(model, answers),
-            "cases_not_used_for_the_prompt": score(model, untouched),
-        }
-        print(f"\n{model}")
-        print(f"  usage: {summary[model]['usage']}")
-        for group in ("all_cases", "cases_not_used_for_the_prompt"):
+        summary[model] = {"usage": usage(args.run, model, answers)}
+        print(f"\n{model}\n  usage: {summary[model]['usage']}")
+        for group, rows in groups.items():
+            summary[model][group] = score(args.run, model, rows)
             print(f"  {group}")
             for key, value in summary[model][group].items():
                 print(f"    {key}: {value}")
     if not args.cases:  # only a full run is a result
-        path = FOLDER / "extraction.json"
-        path.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
+        path = FOLDER / args.run / "summary.json"
+        write_json(path, summary)
         print(f"\nSaved {path.relative_to(ROOT)}")
 
 

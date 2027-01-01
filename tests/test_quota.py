@@ -125,6 +125,7 @@ def test_waits_as_long_as_the_provider_says(quota, clock):
     assert reply.text == "hello"
     assert clock.waits == [8]
     assert quota.used("m", DAY)[0] == 2  # the refused request counts too
+    assert '"error": "429"' in quota.file.read_text()
 
 
 def test_long_retry_after_means_the_day_is_used_up(quota, clock):
