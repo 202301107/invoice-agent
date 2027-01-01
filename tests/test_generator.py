@@ -46,13 +46,15 @@ def test_case_counts(split, total, each, strict):
     assert strict_contract >= strict
 
 
-def test_price_cases_sit_just_inside_and_just_outside_each_limit():
-    for split in SPLITS:
-        changes = {
-            (r.case_type, r.value) for r in RECIPES[split] if r.change == "price" and not r.vendor
-        }
-        assert ("allowed_by_policy", limits.PRICE_LIMIT) in changes
-        assert ("price_too_high", limits.PRICE_LIMIT + Decimal("0.10")) in changes
+@pytest.mark.parametrize("split", SPLITS)
+def test_price_cases_sit_just_inside_and_just_outside_the_limit(split):
+    wanted = [
+        ("allowed_by_policy", limits.PRICE_LIMIT),
+        ("price_too_high", limits.PRICE_LIMIT + Decimal("0.10")),
+    ]
+    found = [(r.case_type, r.value) for r in RECIPES[split] if r.change == "price"]
+    missing = sum(pair not in found for pair in wanted)
+    assert missing == 0
 
 
 @pytest.mark.parametrize("split", SPLITS)

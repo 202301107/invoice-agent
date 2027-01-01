@@ -24,13 +24,7 @@ VENDORS = [
 ]
 
 # These never appear in our records.
-UNKNOWN_VENDORS = {
-    "dev": [("Brelmont Glass Traders", "Brelmont Glass Trdrs.", "BGT")],
-    "test": [
-        ("Zephora Office Interiors", "Zephora Off. Interiors", "ZOI"),
-        ("Hulvane Rubber Products", "Hulvane Rubber Prod.", "HRP"),
-    ],
-}
+DEV_UNKNOWN_VENDORS = [("Brelmont Glass Traders", "Brelmont Glass Trdrs.", "BGT")]
 
 # vendor: (description, category, unit, price, two other ways a vendor might write it)
 # Prices are multiples of Rs 10, so a change of 0.1% is always a whole number of paise.

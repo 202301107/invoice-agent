@@ -9,7 +9,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase.pdfmetrics import stringWidth
-from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table
 
 BUYER = ["Marlowe Test Industries", "Purchase Department, Unit 4"]
 MONTHS = (
@@ -235,44 +235,7 @@ def letter(invoice, look, show):
         yield text(invoice["note"], font)
 
 
-def slip(invoice, look, show):
-    """Used only in the test set. Items are written as sentences and the vendor comes last."""
-    font, bold = "Helvetica", "Helvetica-Bold"
-    labels = {
-        "number": "Document no.",
-        "date": "Issued on",
-        "order": "Against order",
-        "tax": "Supplier tax no.",
-    }
-    yield text("Sales invoice", bold, 14)
-    yield HRFlowable(width="100%", color=colors.black)
-    yield text("Sold to " + ", ".join(BUYER), font, 10)
-    yield Spacer(1, 10)
-    for line in invoice["lines"]:
-        yield text(line["description"], bold, 10)
-        yield text(
-            f"{line['quantity']} {line['unit']} at Rs {show(line['unit_price'])} each "
-            f"= Rs {show(line['amount'])}",
-            font,
-            10,
-            leftIndent=14,
-        )
-        yield Spacer(1, 4)
-    yield HRFlowable(width="100%", color=colors.grey)
-    names = {"goods": "Net value", "freight": "Carriage", "gst": "GST", "total": "To pay"}
-    for label, value in totals(invoice, show, names):
-        yield text(f"{label}: {value}", font, 10)
-    yield Spacer(1, 12)
-    if invoice["note"]:
-        yield text(invoice["note"], font, 10)
-        yield Spacer(1, 12)
-    yield HRFlowable(width="100%", color=colors.grey)
-    yield text(f"Supplier: {invoice['vendor_name']}", bold, 10)
-    yield table(fields(invoice, look, labels), [110, 250], font)
-    yield text(f"Account for payment: {invoice['bank_account']}", font, 10)
-
-
-LAYOUTS = {"classic": classic, "ledger": ledger, "letter": letter, "slip": slip}
+LAYOUTS = {"classic": classic, "ledger": ledger, "letter": letter}
 
 
 def render(invoice: dict, look: dict) -> bytes:
@@ -294,8 +257,13 @@ def render(invoice: dict, look: dict) -> bytes:
         pageCompression=0,  # compressed bytes could differ between zlib versions
     )
 
+    # Imported here because that file uses the helpers above.
+    from generator.test_only import slip
+
+    layouts = LAYOUTS | {"slip": slip}
+
     def show(value):
         return format_number(value, look["number_format"])
 
-    document.build(list(LAYOUTS[look["layout"]](invoice, look, show)))
+    document.build(list(layouts[look["layout"]](invoice, look, show)))
     return buffer.getvalue()
