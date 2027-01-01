@@ -18,6 +18,6 @@ def test_missing_secret_says_what_to_do():
 def test_provider_is_named_only_in_config_file():
     """Switching provider should mean editing config.toml and nothing else."""
     provider = load_llm_settings().provider
-    code = [*(ROOT / "src").rglob("*.py"), *(ROOT / "scripts").rglob("*.py")]
+    code = [p for d in ("src", "scripts", "evaluation") for p in (ROOT / d).rglob("*.py")]
     assert code
     assert [p.name for p in code if provider in p.read_text(encoding="utf-8").lower()] == []

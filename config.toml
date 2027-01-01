@@ -9,3 +9,11 @@ api_key_env = "GROQ_API_KEY"
 reasoning_effort = "medium"
 extraction_candidates = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]
 agent_candidates = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
+
+# Free-plan limits. They apply to each model separately.
+[llm.limits]
+requests_per_minute = 10
+requests_per_day = 100
+tokens_per_minute = 8000
+tokens_per_day = 200000
+stop_at = 0.9  # stop cleanly at this share of a daily limit

@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 dependencies = [
     "openai==3.77.0",
     "psycopg[binary]==3.3.11",
+    "pydantic==2.14.4",
     "pypdfium2==5.16.1",
     "python-dotenv==1.2.5",
 ]
@@ -31,6 +32,7 @@ invoice_agent = "src/invoice_agent"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "-ra"  # say why a test was skipped
 
 [tool.ruff]
 line-length = 100

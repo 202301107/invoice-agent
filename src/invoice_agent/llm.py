@@ -1,11 +1,21 @@
-"""A thin wrapper around the LLM provider. The rest of the code uses only this file."""
+"""A thin wrapper around the LLM provider. The rest of the code uses only this file.
 
+It keeps to the limits, waits when the provider says so, and retries when the provider fails.
+"""
+
+import json
 import time
 from dataclasses import dataclass
 
-from openai import OpenAI
+from openai import APIConnectionError, APIStatusError, OpenAI, RateLimitError
 
-from invoice_agent.config import get_secret, load_llm_settings
+from invoice_agent.config import ROOT, get_secret, load_llm_settings
+from invoice_agent.quota import DailyLimitReached, Quota
+
+USAGE_FILE = ROOT / "usage.jsonl"
+RETRY_WAITS = [5, 20, 60]  # seconds before each new try when the provider fails
+LONGEST_WAIT = 300  # a longer retry-after means that a daily limit ran out
+REPLY_TOKENS = 1500  # room to leave for the reply when pacing
 
 
 @dataclass(frozen=True)
@@ -27,10 +37,11 @@ class Reply:
 
 
 class LLM:
-    def __init__(self) -> None:
+    def __init__(self, client: OpenAI | None = None, quota: Quota | None = None) -> None:
         self.settings = load_llm_settings()
+        self.quota = quota or Quota(USAGE_FILE, self.settings.limits)
         # No hidden retries: every request must show up in our own counts and timings.
-        self.client = OpenAI(
+        self.client = client or OpenAI(
             base_url=self.settings.base_url,
             api_key=get_secret(self.settings.api_key_env),
             max_retries=0,
@@ -44,7 +55,7 @@ class LLM:
         tools: list[dict] | None = None,
         schema: dict | None = None,
     ) -> Reply:
-        """Send one request. Pass tools or a JSON schema, not both."""
+        """Ask the model once. Pass tools or a JSON schema, not both."""
         if tools and schema:
             raise ValueError("The provider cannot combine tools with structured output.")
 
@@ -61,13 +72,16 @@ class LLM:
                 "json_schema": {"name": "output", "strict": True, "schema": schema},
             }
 
-        start = time.perf_counter()
-        raw = self.client.chat.completions.with_raw_response.create(**request)
-        seconds = time.perf_counter() - start
-
+        # About 4 characters per token. An estimate is enough, because it only sets the pace.
+        tokens_needed = len(json.dumps(request)) // 4 + REPLY_TOKENS
+        raw, seconds = self._send(request, tokens_needed)
         response = raw.parse()
         message = response.choices[0].message
         details = response.usage.prompt_tokens_details
+        cached_tokens = (details.cached_tokens or 0) if details else 0
+        # Cached tokens do not count towards the limits.
+        counted = response.usage.prompt_tokens - cached_tokens + response.usage.completion_tokens
+        self.quota.record(model, counted, raw.headers)
         return Reply(
             text=message.content,
             tool_calls=[
@@ -75,8 +89,36 @@ class LLM:
                 for call in message.tool_calls or []
             ],
             input_tokens=response.usage.prompt_tokens,
-            cached_tokens=(details.cached_tokens or 0) if details else 0,
+            cached_tokens=cached_tokens,
             output_tokens=response.usage.completion_tokens,
             seconds=seconds,
             rate_limits={k: v for k, v in raw.headers.items() if k.startswith("x-ratelimit-")},
         )
+
+    def _send(self, request: dict, tokens_needed: int):
+        """Send a request, with waits and retries. The time covers only the try that worked."""
+        model = request["model"]
+        waits = iter(RETRY_WAITS)
+        while True:
+            self.quota.wait_for_room(model, tokens_needed)
+            start = time.perf_counter()
+            try:
+                raw = self.client.chat.completions.with_raw_response.create(**request)
+                return raw, time.perf_counter() - start
+            except (APIConnectionError, APIStatusError) as error:
+                self.quota.record(model, 0, {})
+                wait = next(waits, None)
+                if isinstance(error, RateLimitError):
+                    retry_after = float(error.response.headers.get("retry-after", 60))
+                    if retry_after > LONGEST_WAIT:
+                        raise DailyLimitReached(
+                            f"The provider says to wait {retry_after:.0f} seconds for {model}. "
+                            "Run this again later to continue."
+                        ) from error
+                    if wait is not None:
+                        wait = retry_after + 1
+                elif isinstance(error, APIStatusError) and error.status_code < 500:
+                    raise  # our request is wrong, so sending it again cannot help
+                if wait is None:
+                    raise  # out of tries
+                self.quota.sleep(wait)

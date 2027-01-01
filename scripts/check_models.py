@@ -4,10 +4,9 @@ Makes 4 small API requests per model.
 """
 
 import json
-import time
 from concurrent.futures import ThreadPoolExecutor
 
-from openai import APIError, RateLimitError
+from openai import APIError
 
 from invoice_agent.llm import LLM, Reply
 
@@ -60,16 +59,6 @@ TOOL = {
 }
 
 
-def ask(llm: LLM, model: str, messages: list[dict], **options) -> Reply:
-    """Send one request. If the provider says to slow down, wait as told and send it again."""
-    for _ in range(3):
-        try:
-            return llm.chat(model, messages, **options)
-        except RateLimitError as error:
-            time.sleep(float(error.response.headers.get("retry-after", 20)) + 1)
-    return llm.chat(model, messages, **options)
-
-
 def describe(reply: Reply) -> str:
     return (
         f"{reply.input_tokens} in ({reply.cached_tokens} cached), "
@@ -79,7 +68,7 @@ def describe(reply: Reply) -> str:
 
 def check_extraction(llm: LLM, model: str) -> str:
     messages = [{"role": "user", "content": EXTRACTION_PROMPT}]
-    reply = ask(llm, model, messages, schema=SCHEMA)
+    reply = llm.chat(model, messages, schema=SCHEMA)
     got = json.loads(reply.text)
     wrong = {k: got.get(k) for k, v in EXPECTED.items() if got.get(k) != v}
     return f"{'WRONG FIELDS ' + str(wrong) if wrong else 'PASS'} | {describe(reply)}"
@@ -88,7 +77,7 @@ def check_extraction(llm: LLM, model: str) -> str:
 def check_tool_call(llm: LLM, model: str) -> str:
     """One full round trip: the model calls the tool, we answer, it uses the answer."""
     messages = [{"role": "user", "content": "How many steel rods were delivered for PO-1001?"}]
-    first = ask(llm, model, messages, tools=[TOOL])
+    first = llm.chat(model, messages, tools=[TOOL])
     if len(first.tool_calls) != 1:
         return f"FAIL: expected 1 tool call, got {len(first.tool_calls)}"
     call = first.tool_calls[0]
@@ -112,14 +101,14 @@ def check_tool_call(llm: LLM, model: str) -> str:
             "content": '{"item": "Steel rod 12mm", "received": 17}',
         },
     ]
-    second = ask(llm, model, messages, tools=[TOOL])
+    second = llm.chat(model, messages, tools=[TOOL])
     used_answer = "17" in (second.text or "")
     return f"{'PASS' if used_answer else 'FAIL: ignored the tool result'} | {describe(second)}"
 
 
 def check_two_calls(llm: LLM, model: str) -> str:
     question = "How many steel rods were delivered for PO-1001, and how many for PO-1002?"
-    reply = ask(llm, model, [{"role": "user", "content": question}], tools=[TOOL])
+    reply = llm.chat(model, [{"role": "user", "content": question}], tools=[TOOL])
     return f"{len(reply.tool_calls)} call(s) in one reply | {describe(reply)}"
 
 

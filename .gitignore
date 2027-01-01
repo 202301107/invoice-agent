@@ -10,6 +10,9 @@ BRIEF.md
 INTERVIEW.md
 .claude/
 
+# Our own count of LLM usage
+usage.jsonl
+
 # Python
 .venv/
 __pycache__/

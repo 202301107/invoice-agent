@@ -11,6 +11,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @dataclass(frozen=True)
+class Limits:
+    requests_per_minute: int
+    requests_per_day: int
+    tokens_per_minute: int
+    tokens_per_day: int
+    stop_at: float
+
+
+@dataclass(frozen=True)
 class LLMSettings:
     provider: str
     base_url: str
@@ -18,11 +27,13 @@ class LLMSettings:
     reasoning_effort: str
     extraction_candidates: list[str]
     agent_candidates: list[str]
+    limits: Limits
 
 
 def load_llm_settings() -> LLMSettings:
     with open(ROOT / "config.toml", "rb") as f:
-        return LLMSettings(**tomllib.load(f)["llm"])
+        settings = tomllib.load(f)["llm"]
+    return LLMSettings(**settings | {"limits": Limits(**settings["limits"])})
 
 
 def get_secret(name: str) -> str:
