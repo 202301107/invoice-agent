@@ -1,0 +1,65 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-30",
+ "invoice_text": "Ferrona Steelworks Private Limited\nInvoice # | FSW-3968\nInvoice date | 7 September 2026\nP.O. ref | PO-4974\nGSTIN | FAKE-GSTIN-1318\nCustomer:\nMarlowe Test Industries\nPurchase Department, Unit 4\nQty | Unit | Item | Price each | Line total\n110 | nos | Stl angle 40 mm | 960.00 | 105600.00\n170 | nos | Stl sheet 2 mm | 2150.00 | 365500.00\n190 | nos | Safety hlmt | 320.00 | 60800.00\n175 | nos | Stl rod 12 mm | 470.70 | 82372.50\nItems | 614272.50\nGST at 18% | 110569.05\nAmount due | Rs 724841.55\nPlease pay into account TEST-ACCT-50128201\nPayment is due within 30 days of the invoice date.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Ferrona Steelworks Private Limited\",\"tax_id\":\"FAKE-GSTIN-1318\",\"bank_account\":\"TEST-ACCT-50128201\",\"invoice_number\":\"FSW-3968\",\"invoice_date\":\"2026-09-07\",\"po_number\":\"PO-4974\",\"lines\":[{\"description\":\"Stl angle 40 mm\",\"quantity\":\"110\",\"unit\":\"nos\",\"unit_price\":\"960.00\",\"amount\":\"105600.00\"},{\"description\":\"Stl sheet 2 mm\",\"quantity\":\"170\",\"unit\":\"nos\",\"unit_price\":\"2150.00\",\"amount\":\"365500.00\"},{\"description\":\"Safety hlmt\",\"quantity\":\"190\",\"unit\":\"nos\",\"unit_price\":\"320.00\",\"amount\":\"60800.00\"},{\"description\":\"Stl rod 12 mm\",\"quantity\":\"175\",\"unit\":\"nos\",\"unit_price\":\"470.70\",\"amount\":\"82372.50\"}],\"goods_value\":\"614272.50\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"110569.05\",\"total\":\"724841.55\",\"note\":\"Payment is due within 30 days of the invoice date.\"}",
+   "input_tokens": 1183,
+   "cached_tokens": 768,
+   "output_tokens": 1163,
+   "seconds": 1.55
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Ferrona Steelworks Private Limited",
+  "tax_id": "FAKE-GSTIN-1318",
+  "bank_account": "TEST-ACCT-50128201",
+  "invoice_number": "FSW-3968",
+  "invoice_date": "2026-09-07",
+  "po_number": "PO-4974",
+  "lines": [
+   {
+    "description": "Stl angle 40 mm",
+    "quantity": "110",
+    "unit": "nos",
+    "unit_price": "960.00",
+    "amount": "105600.00"
+   },
+   {
+    "description": "Stl sheet 2 mm",
+    "quantity": "170",
+    "unit": "nos",
+    "unit_price": "2150.00",
+    "amount": "365500.00"
+   },
+   {
+    "description": "Safety hlmt",
+    "quantity": "190",
+    "unit": "nos",
+    "unit_price": "320.00",
+    "amount": "60800.00"
+   },
+   {
+    "description": "Stl rod 12 mm",
+    "quantity": "175",
+    "unit": "nos",
+    "unit_price": "470.70",
+    "amount": "82372.50"
+   }
+  ],
+  "goods_value": "614272.50",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "110569.05",
+  "total": "724841.55",
+  "note": "Payment is due within 30 days of the invoice date."
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-14",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Dernmark Electricals Private Limited\",\"tax_id\":\"FAKE-GSTIN-5732\",\"bank_account\":\"TEST-ACCT-55907886\",\"invoice_number\":\"DEL/3095\",\"invoice_date\":\"2026-10-13\",\"po_number\":null,\"lines\":[{\"description\":\"Copper cable 4 sqmm\",\"quantity\":\"270\",\"unit\":\"roll\",\"unit_price\":\"3,680.00\",\"amount\":\"993,600.00\"},{\"description\":\"LED panel light 18W\",\"quantity\":\"105\",\"unit\":\"nos\",\"unit_price\":\"540.00\",\"amount\":\"56,700.00\"}],\"goods_value\":\"1,050,300.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"189,054.00\",\"total\":\"1,239,354.00\",\"note\":\"Our office is closed on the second Saturday of each month.\"}",
+   "input_tokens": 966,
+   "cached_tokens": 0,
+   "output_tokens": 887,
+   "seconds": 1.35
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Dernmark Electricals Private Limited",
+  "tax_id": "FAKE-GSTIN-5732",
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/3095",
+  "invoice_date": "2026-10-13",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Copper cable 4 sqmm",
+    "quantity": "270",
+    "unit": "roll",
+    "unit_price": "3680.00",
+    "amount": "993600.00"
+   },
+   {
+    "description": "LED panel light 18W",
+    "quantity": "105",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "56700.00"
+   }
+  ],
+  "goods_value": "1050300.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "189054.00",
+  "total": "1239354.00",
+  "note": "Our office is closed on the second Saturday of each month."
+ }
+}

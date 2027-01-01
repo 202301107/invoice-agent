@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-25",
+ "invoice_text": "Jastora Tools & Hdwe.\nInvoice # | JTH 3164\nInvoice date | 21-Oct-2026\nP.O. ref | PO-8151\nGSTIN | FAKE-GSTIN-5900\nCustomer:\nMarlowe Test Industries\nPurchase Department, Unit 4\nQty | Unit | Item | Price each | Line total\n5 | box | Hex blt M10 | 380.00 | 1,900.00\n34 | nos | Angle grndr 100 mm | 3,150.00 | 1,07,100.00\n22 | nos | Meas. tape 5 m | 190.00 | 4,180.00\nItems | 1,13,180.00\nGST at 18% | 20,372.40\nAmount due | Rs 1,33,552.40\nPlease pay into account TEST-ACCT-90608565\nDelivery drivers: please use gate 2.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Jastora Tools & Hdwe.\",\"tax_id\":\"FAKE-GSTIN-5900\",\"bank_account\":\"TEST-ACCT-90608565\",\"invoice_number\":\"JTH 3164\",\"invoice_date\":\"2026-10-21\",\"po_number\":\"PO-8151\",\"lines\":[{\"description\":\"Hex blt M10\",\"quantity\":\"5\",\"unit\":\"box\",\"unit_price\":\"380.00\",\"amount\":\"1,900.00\"},{\"description\":\"Angle grndr 100 mm\",\"quantity\":\"34\",\"unit\":\"nos\",\"unit_price\":\"3,150.00\",\"amount\":\"1,07,100.00\"},{\"description\":\"Meas. tape 5 m\",\"quantity\":\"22\",\"unit\":\"nos\",\"unit_price\":\"190.00\",\"amount\":\"4,180.00\"}],\"goods_value\":\"1,13,180.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"20,372.40\",\"total\":\"1,33,552.40\",\"note\":\"Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 1175,
+   "cached_tokens": 768,
+   "output_tokens": 1443,
+   "seconds": 1.68
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Jastora Tools & Hdwe.",
+  "tax_id": "FAKE-GSTIN-5900",
+  "bank_account": "TEST-ACCT-90608565",
+  "invoice_number": "JTH 3164",
+  "invoice_date": "2026-10-21",
+  "po_number": "PO-8151",
+  "lines": [
+   {
+    "description": "Hex blt M10",
+    "quantity": "5",
+    "unit": "box",
+    "unit_price": "380.00",
+    "amount": "1900.00"
+   },
+   {
+    "description": "Angle grndr 100 mm",
+    "quantity": "34",
+    "unit": "nos",
+    "unit_price": "3150.00",
+    "amount": "107100.00"
+   },
+   {
+    "description": "Meas. tape 5 m",
+    "quantity": "22",
+    "unit": "nos",
+    "unit_price": "190.00",
+    "amount": "4180.00"
+   }
+  ],
+  "goods_value": "113180.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "20372.40",
+  "total": "133552.40",
+  "note": "Delivery drivers: please use gate 2."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-29",
+ "invoice_text": "TAX INVOICE\nPelulna Textiles LLP\nInvoice No: | PT/2360\nDate: | 18-Sep-2026\nPO No: | PO-8303\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\nRoll towel | 600 | roll | 410.00 | 246,000.00\nApron canvas | 370 | nos | 340.00 | 125,800.00\nPack microfibre cloth | 150 | pack | 230.00 | 34,500.00\nUniform shirt cotton | 320 | nos | 560.00 | 179,200.00\nGoods value | 585,500.00\nGST @ 18% | 105,390.00\nTotal payable | Rs 690,890.00\nBank account: TEST-ACCT-44554515",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Pelulna Textiles LLP\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-44554515\",\"invoice_number\":\"PT/2360\",\"invoice_date\":\"2026-09-18\",\"po_number\":\"PO-8303\",\"lines\":[{\"description\":\"Roll towel\",\"quantity\":\"600\",\"unit\":\"roll\",\"unit_price\":\"410.00\",\"amount\":\"246,000.00\"},{\"description\":\"Apron canvas\",\"quantity\":\"370\",\"unit\":\"nos\",\"unit_price\":\"340.00\",\"amount\":\"125,800.00\"},{\"description\":\"Pack microfibre cloth\",\"quantity\":\"150\",\"unit\":\"pack\",\"unit_price\":\"230.00\",\"amount\":\"34,500.00\"},{\"description\":\"Uniform shirt cotton\",\"quantity\":\"320\",\"unit\":\"nos\",\"unit_price\":\"560.00\",\"amount\":\"179,200.00\"}],\"goods_value\":\"585,500.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"105,390.00\",\"total\":\"690,890.00\",\"note\":null}",
+   "input_tokens": 1165,
+   "cached_tokens": 768,
+   "output_tokens": 792,
+   "seconds": 1.19
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Pelulna Textiles LLP",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-44554515",
+  "invoice_number": "PT/2360",
+  "invoice_date": "2026-09-18",
+  "po_number": "PO-8303",
+  "lines": [
+   {
+    "description": "Roll towel",
+    "quantity": "600",
+    "unit": "roll",
+    "unit_price": "410.00",
+    "amount": "246000.00"
+   },
+   {
+    "description": "Apron canvas",
+    "quantity": "370",
+    "unit": "nos",
+    "unit_price": "340.00",
+    "amount": "125800.00"
+   },
+   {
+    "description": "Pack microfibre cloth",
+    "quantity": "150",
+    "unit": "pack",
+    "unit_price": "230.00",
+    "amount": "34500.00"
+   },
+   {
+    "description": "Uniform shirt cotton",
+    "quantity": "320",
+    "unit": "nos",
+    "unit_price": "560.00",
+    "amount": "179200.00"
+   }
+  ],
+  "goods_value": "585500.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "105390.00",
+  "total": "690890.00",
+  "note": null
+ }
+}

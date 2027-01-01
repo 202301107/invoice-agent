@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-18",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Nimbora Pkg. Pvt. Ltd.\",\"tax_id\":\"FAKE-GSTIN-9108\",\"bank_account\":\"Pay to A/c TEST-ACCT-16131786\",\"invoice_number\":\"Bill No. NPK-1615\",\"invoice_date\":\"2026-09-25\",\"po_number\":\"PO-7398\",\"lines\":[{\"description\":\"Bubble wrap roll 50m\",\"quantity\":\"106\",\"unit\":\"roll\",\"unit_price\":\"850.00\",\"amount\":\"90100.00\"},{\"description\":\"Carton box 18x12x12\",\"quantity\":\"90\",\"unit\":\"nos\",\"unit_price\":\"70.00\",\"amount\":\"6300.00\"}],\"goods_value\":\"96400.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"4820.00\",\"total\":\"101220.00\",\"note\":null}",
+   "input_tokens": 971,
+   "cached_tokens": 0,
+   "output_tokens": 1055,
+   "seconds": 1.59
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Nimbora Pkg. Pvt. Ltd.",
+  "tax_id": "FAKE-GSTIN-9108",
+  "bank_account": "Pay to A/c TEST-ACCT-16131786",
+  "invoice_number": "Bill No. NPK-1615",
+  "invoice_date": "2026-09-25",
+  "po_number": "PO-7398",
+  "lines": [
+   {
+    "description": "Bubble wrap roll 50m",
+    "quantity": "106",
+    "unit": "roll",
+    "unit_price": "850.00",
+    "amount": "90100.00"
+   },
+   {
+    "description": "Carton box 18x12x12",
+    "quantity": "90",
+    "unit": "nos",
+    "unit_price": "70.00",
+    "amount": "6300.00"
+   }
+  ],
+  "goods_value": "96400.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "4820.00",
+  "total": "101220.00",
+  "note": null
+ }
+}

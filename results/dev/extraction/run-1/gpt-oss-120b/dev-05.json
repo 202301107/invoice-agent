@@ -1,0 +1,65 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-05",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Yvoanta Plumbing Stores\",\"tax_id\":\"FAKE-GSTIN-7326\",\"bank_account\":\"TEST-ACCT-39064029\",\"invoice_number\":\"Bill No. YPS-1786\",\"invoice_date\":\"2026-10-17\",\"po_number\":\"PO-9262\",\"lines\":[{\"description\":\"PVC pp 25 mm\",\"quantity\":\"225\",\"unit\":\"nos\",\"unit_price\":\"260.00\",\"amount\":\"58,500.00\"},{\"description\":\"PVC pp 40 mm\",\"quantity\":\"200\",\"unit\":\"nos\",\"unit_price\":\"430.00\",\"amount\":\"86,000.00\"},{\"description\":\"Brs valve 25 mm\",\"quantity\":\"30\",\"unit\":\"nos\",\"unit_price\":\"890.00\",\"amount\":\"26,700.00\"},{\"description\":\"PVC elbw 25 mm\",\"quantity\":\"255\",\"unit\":\"nos\",\"unit_price\":\"30.00\",\"amount\":\"7,650.00\"}],\"goods_value\":\"1,78,850.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"32,193.00\",\"total\":\"2,11,043.00\",\"note\":\"Remarks: Thank you for your business.\"}",
+   "input_tokens": 1020,
+   "cached_tokens": 0,
+   "output_tokens": 1373,
+   "seconds": 1.8
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Yvoanta Plumbing Stores",
+  "tax_id": "FAKE-GSTIN-7326",
+  "bank_account": "TEST-ACCT-39064029",
+  "invoice_number": "Bill No. YPS-1786",
+  "invoice_date": "2026-10-17",
+  "po_number": "PO-9262",
+  "lines": [
+   {
+    "description": "PVC pp 25 mm",
+    "quantity": "225",
+    "unit": "nos",
+    "unit_price": "260.00",
+    "amount": "58500.00"
+   },
+   {
+    "description": "PVC pp 40 mm",
+    "quantity": "200",
+    "unit": "nos",
+    "unit_price": "430.00",
+    "amount": "86000.00"
+   },
+   {
+    "description": "Brs valve 25 mm",
+    "quantity": "30",
+    "unit": "nos",
+    "unit_price": "890.00",
+    "amount": "26700.00"
+   },
+   {
+    "description": "PVC elbw 25 mm",
+    "quantity": "255",
+    "unit": "nos",
+    "unit_price": "30.00",
+    "amount": "7650.00"
+   }
+  ],
+  "goods_value": "178850.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "32193.00",
+  "total": "211043.00",
+  "note": "Remarks: Thank you for your business."
+ }
+}

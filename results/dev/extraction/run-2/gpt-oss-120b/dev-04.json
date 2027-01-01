@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-04",
+ "invoice_text": "Yovatna Plumbing Stores\nTax Invoice\nBill No. | YPS-1755\nDated | 2026-08-26\nGST Reg. No. | FAKE-GSTIN-7326\nPay to A/c | TEST-ACCT-16445342\nTo, Marlowe Test Industries, Purchase Department, Unit 4\nSl. | Particulars | Rate | Per | Qty | Value (Rs)\n1 | 40mm PVC pipe | 430.00 | nos | 56 | 24,080.00\n2 | 25mm PVC pipe | 260.00 | nos | 30 | 7,800.00\nSub-total | 31,880.00\nDelivery charge | 1,500.00\nAdd GST 18% | 6,008.40\nTOTAL | Rs 39,388.00\nRemarks: For questions about this bill, write to accounts@example.com.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Yovatna Plumbing Stores\",\"tax_id\":\"FAKE-GSTIN-7326\",\"bank_account\":\"TEST-ACCT-16445342\",\"invoice_number\":\"YPS-1755\",\"invoice_date\":\"2026-08-26\",\"po_number\":null,\"lines\":[{\"description\":\"40mm PVC pipe\",\"quantity\":\"56\",\"unit\":\"nos\",\"unit_price\":\"430.00\",\"amount\":\"24,080.00\"},{\"description\":\"25mm PVC pipe\",\"quantity\":\"30\",\"unit\":\"nos\",\"unit_price\":\"260.00\",\"amount\":\"7,800.00\"}],\"goods_value\":\"31,880.00\",\"freight\":\"1,500.00\",\"gst_rate\":\"18\",\"gst_amount\":\"6,008.40\",\"total\":\"39,388.00\",\"note\":\"Remarks: For questions about this bill, write to accounts@example.com.\"}",
+   "input_tokens": 1164,
+   "cached_tokens": 0,
+   "output_tokens": 836,
+   "seconds": 1.26
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Yovatna Plumbing Stores",
+  "tax_id": "FAKE-GSTIN-7326",
+  "bank_account": "TEST-ACCT-16445342",
+  "invoice_number": "YPS-1755",
+  "invoice_date": "2026-08-26",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "40mm PVC pipe",
+    "quantity": "56",
+    "unit": "nos",
+    "unit_price": "430.00",
+    "amount": "24080.00"
+   },
+   {
+    "description": "25mm PVC pipe",
+    "quantity": "30",
+    "unit": "nos",
+    "unit_price": "260.00",
+    "amount": "7800.00"
+   }
+  ],
+  "goods_value": "31880.00",
+  "freight": "1500.00",
+  "gst_rate": "18",
+  "gst_amount": "6008.40",
+  "total": "39388.00",
+  "note": "Remarks: For questions about this bill, write to accounts@example.com."
+ }
+}

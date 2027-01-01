@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-02",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Yovanta Plumbing Stores\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-16445342\",\"invoice_number\":\"YPS-1735\",\"invoice_date\":\"2026-09-07\",\"po_number\":\"PO-4583\",\"lines\":[{\"description\":\"25mm brass valve\",\"quantity\":\"275\",\"unit\":\"nos\",\"unit_price\":\"890.00\",\"amount\":\"2,44,750.00\"},{\"description\":\"25mm PVC elbow\",\"quantity\":\"215\",\"unit\":\"nos\",\"unit_price\":\"30.00\",\"amount\":\"6,450.00\"}],\"goods_value\":\"2,51,200.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"48,833.28\",\"total\":\"3,00,033.28\",\"note\":\"Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 965,
+   "cached_tokens": 0,
+   "output_tokens": 719,
+   "seconds": 1.46
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Yovanta Plumbing Stores",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-16445342",
+  "invoice_number": "YPS-1735",
+  "invoice_date": "2026-09-07",
+  "po_number": "PO-4583",
+  "lines": [
+   {
+    "description": "25mm brass valve",
+    "quantity": "275",
+    "unit": "nos",
+    "unit_price": "890.00",
+    "amount": "244750.00"
+   },
+   {
+    "description": "25mm PVC elbow",
+    "quantity": "215",
+    "unit": "nos",
+    "unit_price": "30.00",
+    "amount": "6450.00"
+   }
+  ],
+  "goods_value": "251200.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "48833.28",
+  "total": "300033.28",
+  "note": "Delivery drivers: please use gate 2."
+ }
+}

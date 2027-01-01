@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-07",
+ "invoice_text": "TAX INVOICE\nNimbora Pkg. Pvt. Ltd.\nInvoice No: | NPK-1334\nDate: | 16.10.2026\nPO No: | PO-9892\nGSTIN: | FAKE-GSTIN-9108\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\nBubble wrp 50 m | 25 | roll | 850.00 | 21250.00\nStrch film 500 mm | 160 | roll | 647.68 | 103628.80\nGoods value | 124878.80\nGST @ 5% | 6243.94\nTotal payable | Rs 131122.74\nBank account: TEST-ACCT-16131786",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Nimbora Pkg. Pvt. Ltd.\",\"tax_id\":\"FAKE-GSTIN-9108\",\"bank_account\":\"TEST-ACCT-16131786\",\"invoice_number\":\"NPK-1334\",\"invoice_date\":\"2026-10-16\",\"po_number\":\"PO-9892\",\"lines\":[{\"description\":\"Bubble wrp 50 m\",\"quantity\":\"25\",\"unit\":\"roll\",\"unit_price\":\"850.00\",\"amount\":\"21250.00\"},{\"description\":\"Strch film 500 mm\",\"quantity\":\"160\",\"unit\":\"roll\",\"unit_price\":\"647.68\",\"amount\":\"103628.80\"}],\"goods_value\":\"124878.80\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"6243.94\",\"total\":\"131122.74\",\"note\":null}",
+   "input_tokens": 1140,
+   "cached_tokens": 0,
+   "output_tokens": 722,
+   "seconds": 1.07
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Nimbora Pkg. Pvt. Ltd.",
+  "tax_id": "FAKE-GSTIN-9108",
+  "bank_account": "TEST-ACCT-16131786",
+  "invoice_number": "NPK-1334",
+  "invoice_date": "2026-10-16",
+  "po_number": "PO-9892",
+  "lines": [
+   {
+    "description": "Bubble wrp 50 m",
+    "quantity": "25",
+    "unit": "roll",
+    "unit_price": "850.00",
+    "amount": "21250.00"
+   },
+   {
+    "description": "Strch film 500 mm",
+    "quantity": "160",
+    "unit": "roll",
+    "unit_price": "647.68",
+    "amount": "103628.80"
+   }
+  ],
+  "goods_value": "124878.80",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "6243.94",
+  "total": "131122.74",
+  "note": null
+ }
+}

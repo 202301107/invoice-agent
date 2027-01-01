@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-03",
+ "invoice_text": "Ferrona Steelworks Private Limited\nInvoice # | FSW-3703\nInvoice date | 15.08.2026\nGSTIN | FAKE-GSTIN-1318\nCustomer:\nMarlowe Test Industries\nPurchase Department, Unit 4\nQty | Unit | Item | Price each | Line total\n31 | nos | Stl angle 40 mm | 960.00 | 29760.00\n32 | nos | Safety hlmt | 320.00 | 10240.00\nItems | 40000.00\nGST at 5% | 2000.00\nAmount due | Rs 45360.00\nPlease pay into account TEST-ACCT-50128201",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Ferrona Steelworks Private Limited\",\"tax_id\":\"FAKE-GSTIN-1318\",\"bank_account\":\"TEST-ACCT-50128201\",\"invoice_number\":\"FSW-3703\",\"invoice_date\":\"2026-08-15\",\"po_number\":null,\"lines\":[{\"description\":\"Stl angle 40 mm\",\"quantity\":\"31\",\"unit\":\"nos\",\"unit_price\":\"960.00\",\"amount\":\"29760.00\"},{\"description\":\"Safety hlmt\",\"quantity\":\"32\",\"unit\":\"nos\",\"unit_price\":\"320.00\",\"amount\":\"10240.00\"}],\"goods_value\":\"40000.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"2000.00\",\"total\":\"45360.00\",\"note\":null}",
+   "input_tokens": 1117,
+   "cached_tokens": 0,
+   "output_tokens": 712,
+   "seconds": 1.33
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Ferrona Steelworks Private Limited",
+  "tax_id": "FAKE-GSTIN-1318",
+  "bank_account": "TEST-ACCT-50128201",
+  "invoice_number": "FSW-3703",
+  "invoice_date": "2026-08-15",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Stl angle 40 mm",
+    "quantity": "31",
+    "unit": "nos",
+    "unit_price": "960.00",
+    "amount": "29760.00"
+   },
+   {
+    "description": "Safety hlmt",
+    "quantity": "32",
+    "unit": "nos",
+    "unit_price": "320.00",
+    "amount": "10240.00"
+   }
+  ],
+  "goods_value": "40000.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "2000.00",
+  "total": "45360.00",
+  "note": null
+ }
+}

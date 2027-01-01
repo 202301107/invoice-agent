@@ -1,0 +1,65 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-30",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Ferrona Steelworks Private Limited\",\"tax_id\":\"FAKE-GSTIN-1318\",\"bank_account\":\"TEST-ACCT-50128201\",\"invoice_number\":\"FSW-3968\",\"invoice_date\":\"2026-09-07\",\"po_number\":\"PO-4974\",\"lines\":[{\"description\":\"Stl angle 40 mm\",\"quantity\":\"110\",\"unit\":\"nos\",\"unit_price\":\"960.00\",\"amount\":\"105600.00\"},{\"description\":\"Stl sheet 2 mm\",\"quantity\":\"170\",\"unit\":\"nos\",\"unit_price\":\"2150.00\",\"amount\":\"365500.00\"},{\"description\":\"Safety hlmt\",\"quantity\":\"190\",\"unit\":\"nos\",\"unit_price\":\"320.00\",\"amount\":\"60800.00\"},{\"description\":\"Stl rod 12 mm\",\"quantity\":\"175\",\"unit\":\"nos\",\"unit_price\":\"470.70\",\"amount\":\"82372.50\"}],\"goods_value\":\"614272.50\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"110569.05\",\"total\":\"724841.55\",\"note\":\"Please pay into account TEST-ACCT-50128201 Payment is due within 30 days of the invoice date.\"}",
+   "input_tokens": 998,
+   "cached_tokens": 768,
+   "output_tokens": 1105,
+   "seconds": 1.62
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Ferrona Steelworks Private Limited",
+  "tax_id": "FAKE-GSTIN-1318",
+  "bank_account": "TEST-ACCT-50128201",
+  "invoice_number": "FSW-3968",
+  "invoice_date": "2026-09-07",
+  "po_number": "PO-4974",
+  "lines": [
+   {
+    "description": "Stl angle 40 mm",
+    "quantity": "110",
+    "unit": "nos",
+    "unit_price": "960.00",
+    "amount": "105600.00"
+   },
+   {
+    "description": "Stl sheet 2 mm",
+    "quantity": "170",
+    "unit": "nos",
+    "unit_price": "2150.00",
+    "amount": "365500.00"
+   },
+   {
+    "description": "Safety hlmt",
+    "quantity": "190",
+    "unit": "nos",
+    "unit_price": "320.00",
+    "amount": "60800.00"
+   },
+   {
+    "description": "Stl rod 12 mm",
+    "quantity": "175",
+    "unit": "nos",
+    "unit_price": "470.70",
+    "amount": "82372.50"
+   }
+  ],
+  "goods_value": "614272.50",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "110569.05",
+  "total": "724841.55",
+  "note": "Please pay into account TEST-ACCT-50128201 Payment is due within 30 days of the invoice date."
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-19",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Kestrava Timber Company\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-30575579\",\"invoice_number\":\"KTC/2396\",\"invoice_date\":\"2026-10-14\",\"po_number\":\"PO-5852\",\"lines\":[{\"description\":\"Timber pallet\",\"quantity\":\"56\",\"unit\":\"nos\",\"unit_price\":\"1,174.15\",\"amount\":\"65,752.40\"},{\"description\":\"Plywood sheet 12mm\",\"quantity\":\"32\",\"unit\":\"nos\",\"unit_price\":\"1,480.00\",\"amount\":\"47,360.00\"}],\"goods_value\":\"1,13,112.40\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"5,655.62\",\"total\":\"1,18,768.02\",\"note\":null}",
+   "input_tokens": 959,
+   "cached_tokens": 768,
+   "output_tokens": 791,
+   "seconds": 1.47
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Kestrava Timber Company",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-30575579",
+  "invoice_number": "KTC/2396",
+  "invoice_date": "2026-10-14",
+  "po_number": "PO-5852",
+  "lines": [
+   {
+    "description": "Timber pallet",
+    "quantity": "56",
+    "unit": "nos",
+    "unit_price": "1174.15",
+    "amount": "65752.40"
+   },
+   {
+    "description": "Plywood sheet 12mm",
+    "quantity": "32",
+    "unit": "nos",
+    "unit_price": "1480.00",
+    "amount": "47360.00"
+   }
+  ],
+  "goods_value": "113112.40",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "5655.62",
+  "total": "118768.02",
+  "note": null
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-15",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Nimbora Packaging Private Limited\",\"tax_id\":\"FAKE-GSTIN-9108\",\"bank_account\":\"TEST-ACCT-16131786\",\"invoice_number\":\"NPK-1550\",\"invoice_date\":\"2026-09-05\",\"po_number\":\"PO-6324\",\"lines\":[{\"description\":\"Packing tape 48mm\",\"quantity\":\"28\",\"unit\":\"roll\",\"unit_price\":\"60.00\",\"amount\":\"1,680.00\"},{\"description\":\"Stretch film 500mm\",\"quantity\":\"35\",\"unit\":\"roll\",\"unit_price\":\"640.00\",\"amount\":\"22,400.00\"}],\"goods_value\":\"24,080.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"1,204.00\",\"total\":\"25,284.00\",\"note\":\"Notes: Damaged goods can be returned within 7 days.\"}",
+   "input_tokens": 975,
+   "cached_tokens": 768,
+   "output_tokens": 830,
+   "seconds": 1.26
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Nimbora Packaging Private Limited",
+  "tax_id": "FAKE-GSTIN-9108",
+  "bank_account": "TEST-ACCT-16131786",
+  "invoice_number": "NPK-1550",
+  "invoice_date": "2026-09-05",
+  "po_number": "PO-6324",
+  "lines": [
+   {
+    "description": "Packing tape 48mm",
+    "quantity": "28",
+    "unit": "roll",
+    "unit_price": "60.00",
+    "amount": "1680.00"
+   },
+   {
+    "description": "Stretch film 500mm",
+    "quantity": "35",
+    "unit": "roll",
+    "unit_price": "640.00",
+    "amount": "22400.00"
+   }
+  ],
+  "goods_value": "24080.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "1204.00",
+  "total": "25284.00",
+  "note": "Notes: Damaged goods can be returned within 7 days."
+ }
+}

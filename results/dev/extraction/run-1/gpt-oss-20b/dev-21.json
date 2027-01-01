@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-21",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Cindral Paints & Ctgs.\",\"tax_id\":\"FAKE-GSTIN-9763\",\"bank_account\":\"TEST-ACCT-17448719\",\"invoice_number\":\"CPC-2157\",\"invoice_date\":\"2026-08-19\",\"po_number\":\"PO-1652\",\"lines\":[{\"description\":\"Wall paint white 20L\",\"quantity\":\"46\",\"unit\":\"bucket\",\"unit_price\":\"3,900.00\",\"amount\":\"1,79,400.00\"},{\"description\":\"Paint roller 9in\",\"quantity\":\"41\",\"unit\":\"nos\",\"unit_price\":\"210.00\",\"amount\":\"8,610.00\"},{\"description\":\"Thinner 5L\",\"quantity\":\"44\",\"unit\":\"can\",\"unit_price\":\"730.00\",\"amount\":\"32,120.00\"}],\"goods_value\":\"2,20,130.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"11,006.50\",\"total\":\"2,31,136.50\",\"note\":\"Please pay into account TEST-ACCT-17448719 For questions about this bill, write to accounts@example.com.\"}",
+   "input_tokens": 995,
+   "cached_tokens": 0,
+   "output_tokens": 1862,
+   "seconds": 2.5
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Cindral Paints & Ctgs.",
+  "tax_id": "FAKE-GSTIN-9763",
+  "bank_account": "TEST-ACCT-17448719",
+  "invoice_number": "CPC-2157",
+  "invoice_date": "2026-08-19",
+  "po_number": "PO-1652",
+  "lines": [
+   {
+    "description": "Wall paint white 20L",
+    "quantity": "46",
+    "unit": "bucket",
+    "unit_price": "3900.00",
+    "amount": "179400.00"
+   },
+   {
+    "description": "Paint roller 9in",
+    "quantity": "41",
+    "unit": "nos",
+    "unit_price": "210.00",
+    "amount": "8610.00"
+   },
+   {
+    "description": "Thinner 5L",
+    "quantity": "44",
+    "unit": "can",
+    "unit_price": "730.00",
+    "amount": "32120.00"
+   }
+  ],
+  "goods_value": "220130.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "11006.50",
+  "total": "231136.50",
+  "note": "Please pay into account TEST-ACCT-17448719 For questions about this bill, write to accounts@example.com."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-27",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Kestrava Timber Co.\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-30575579\",\"invoice_number\":\"KTC/2560\",\"invoice_date\":\"2026-10-18\",\"po_number\":null,\"lines\":[{\"description\":\"Pine plnk 6 ft\",\"quantity\":\"43\",\"unit\":\"nos\",\"unit_price\":\"390.00\",\"amount\":\"16,770.00\"},{\"description\":\"Teak bm 8 ft\",\"quantity\":\"37\",\"unit\":\"nos\",\"unit_price\":\"5,400.00\",\"amount\":\"1,99,800.00\"},{\"description\":\"Tmbr pallet\",\"quantity\":\"8\",\"unit\":\"nos\",\"unit_price\":\"1,150.00\",\"amount\":\"9,200.00\"},{\"description\":\"Plywd sheet 12 mm\",\"quantity\":\"32\",\"unit\":\"nos\",\"unit_price\":\"1,480.00\",\"amount\":\"47,360.00\"}],\"goods_value\":\"2,73,130.00\",\"freight\":\"4,800.00\",\"gst_rate\":\"5\",\"gst_amount\":\"13,896.50\",\"total\":\"2,91,826.00\",\"note\":\"Remarks: Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 1020,
+   "cached_tokens": 0,
+   "output_tokens": 1208,
+   "seconds": 1.62
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Kestrava Timber Co.",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-30575579",
+  "invoice_number": "KTC/2560",
+  "invoice_date": "2026-10-18",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Pine plnk 6 ft",
+    "quantity": "43",
+    "unit": "nos",
+    "unit_price": "390.00",
+    "amount": "16770.00"
+   },
+   {
+    "description": "Teak bm 8 ft",
+    "quantity": "37",
+    "unit": "nos",
+    "unit_price": "5400.00",
+    "amount": "199800.00"
+   },
+   {
+    "description": "Tmbr pallet",
+    "quantity": "8",
+    "unit": "nos",
+    "unit_price": "1150.00",
+    "amount": "9200.00"
+   },
+   {
+    "description": "Plywd sheet 12 mm",
+    "quantity": "32",
+    "unit": "nos",
+    "unit_price": "1480.00",
+    "amount": "47360.00"
+   }
+  ],
+  "goods_value": "273130.00",
+  "freight": "4800.00",
+  "gst_rate": "5",
+  "gst_amount": "13896.50",
+  "total": "291826.00",
+  "note": "Remarks: Delivery drivers: please use gate 2."
+ }
+}

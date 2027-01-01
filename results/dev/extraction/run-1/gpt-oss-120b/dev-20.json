@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-20",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Drenmrak Electricals Private Limited\",\"tax_id\":\"FAKE-GSTIN-5732\",\"bank_account\":\"TEST-ACCT-55907886\",\"invoice_number\":\"DEL/3155\",\"invoice_date\":\"2026-10-21\",\"po_number\":\"PO-7640\",\"lines\":[{\"description\":\"36W LED panel light\",\"quantity\":\"285\",\"unit\":\"nos\",\"unit_price\":\"980.00\",\"amount\":\"279,300.00\"},{\"description\":\"18W LED panel light\",\"quantity\":\"105\",\"unit\":\"nos\",\"unit_price\":\"540.00\",\"amount\":\"56,700.00\"},{\"description\":\"4 sqmm copper cable\",\"quantity\":\"300\",\"unit\":\"roll\",\"unit_price\":\"3,680.00\",\"amount\":\"1,104,000.00\"}],\"goods_value\":\"1,440,000.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"259,200.00\",\"total\":\"1,699,200.00\",\"note\":\"Please pay into account TEST-ACCT-55907886 Payment is due within 30 days of the invoice date.\"}",
+   "input_tokens": 998,
+   "cached_tokens": 768,
+   "output_tokens": 950,
+   "seconds": 1.46
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Drenmrak Electricals Private Limited",
+  "tax_id": "FAKE-GSTIN-5732",
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/3155",
+  "invoice_date": "2026-10-21",
+  "po_number": "PO-7640",
+  "lines": [
+   {
+    "description": "36W LED panel light",
+    "quantity": "285",
+    "unit": "nos",
+    "unit_price": "980.00",
+    "amount": "279300.00"
+   },
+   {
+    "description": "18W LED panel light",
+    "quantity": "105",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "56700.00"
+   },
+   {
+    "description": "4 sqmm copper cable",
+    "quantity": "300",
+    "unit": "roll",
+    "unit_price": "3680.00",
+    "amount": "1104000.00"
+   }
+  ],
+  "goods_value": "1440000.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "259200.00",
+  "total": "1699200.00",
+  "note": "Please pay into account TEST-ACCT-55907886 Payment is due within 30 days of the invoice date."
+ }
+}

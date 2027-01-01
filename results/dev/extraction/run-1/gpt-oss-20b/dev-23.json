@@ -1,0 +1,32 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-23",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": "- lines.0.quantity: Value error, '5L' is not a number such as 1234.50 or 1,234.50\n- lines.1.quantity: Value error, '10L' is not a number such as 1234.50 or 1,234.50",
+   "text": "{\"vendor_name\":\"Aurivelle Chemicals Private Limited\",\"tax_id\":\"FAKE-GSTIN-8217\",\"bank_account\":\"TEST-ACCT-17954728\",\"invoice_number\":\"AC-3201\",\"invoice_date\":\"2026-10-09\",\"po_number\":\"PO-4989\",\"lines\":[{\"description\":\"Floor cleaner\",\"quantity\":\"5L\",\"unit\":\"255 can\",\"unit_price\":\"420.00\",\"amount\":\"107,100.00\"},{\"description\":\"Degreaser\",\"quantity\":\"10L\",\"unit\":\"60 can\",\"unit_price\":\"1,760.00\",\"amount\":\"105,600.00\"}],\"goods_value\":\"212,700.00\",\"freight\":\"2,300.00\",\"gst_rate\":\"18\",\"gst_amount\":\"38,700.00\",\"total\":\"253,700.00\",\"note\":\"Notes: Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 984,
+   "cached_tokens": 0,
+   "output_tokens": 1885,
+   "seconds": 2.41
+  },
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": "- lines.0.quantity: Value error, '5L' is not a number such as 1234.50 or 1,234.50\n- lines.1.quantity: Value error, '10L' is not a number such as 1234.50 or 1,234.50",
+   "text": "{\"vendor_name\":\"Aurivelle Chemicals Private Limited\",\"tax_id\":\"FAKE-GSTIN-8217\",\"bank_account\":\"TEST-ACCT-17954728\",\"invoice_number\":\"AC-3201\",\"invoice_date\":\"2026-10-09\",\"po_number\":\"PO-4989\",\"lines\":[{\"description\":\"Floor cleaner\",\"quantity\":\"5L\",\"unit\":\"255 can\",\"unit_price\":\"420.00\",\"amount\":\"107,100.00\"},{\"description\":\"Degreaser\",\"quantity\":\"10L\",\"unit\":\"60 can\",\"unit_price\":\"1,760.00\",\"amount\":\"105,600.00\"}],\"goods_value\":\"212,700.00\",\"freight\":\"2,300.00\",\"gst_rate\":\"18\",\"gst_amount\":\"38,700.00\",\"total\":\"253,700.00\",\"note\":\"Notes: Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 1266,
+   "cached_tokens": 768,
+   "output_tokens": 1760,
+   "seconds": 2.24
+  }
+ ],
+ "invoice": null
+}

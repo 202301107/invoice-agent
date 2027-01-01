@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-17",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Vatnrell Furniture Works\",\"tax_id\":\"FAKE-GSTIN-8650\",\"bank_account\":\"TEST-ACCT-14356821\",\"invoice_number\":\"VFW/1692\",\"invoice_date\":\"2026-10-25\",\"po_number\":\"PO-5855\",\"lines\":[{\"description\":\"4ft office desk\",\"quantity\":\"42\",\"unit\":\"nos\",\"unit_price\":\"7,800.00\",\"amount\":\"3,27,600.00\"},{\"description\":\"Chair visitor\",\"quantity\":\"44\",\"unit\":\"nos\",\"unit_price\":\"2,350.00\",\"amount\":\"1,03,400.00\"}],\"goods_value\":\"4,31,000.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"77,580.00\",\"total\":\"5,08,580.00\",\"note\":null}",
+   "input_tokens": 969,
+   "cached_tokens": 0,
+   "output_tokens": 856,
+   "seconds": 1.2
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Vatnrell Furniture Works",
+  "tax_id": "FAKE-GSTIN-8650",
+  "bank_account": "TEST-ACCT-14356821",
+  "invoice_number": "VFW/1692",
+  "invoice_date": "2026-10-25",
+  "po_number": "PO-5855",
+  "lines": [
+   {
+    "description": "4ft office desk",
+    "quantity": "42",
+    "unit": "nos",
+    "unit_price": "7800.00",
+    "amount": "327600.00"
+   },
+   {
+    "description": "Chair visitor",
+    "quantity": "44",
+    "unit": "nos",
+    "unit_price": "2350.00",
+    "amount": "103400.00"
+   }
+  ],
+  "goods_value": "431000.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "77580.00",
+  "total": "508580.00",
+  "note": null
+ }
+}

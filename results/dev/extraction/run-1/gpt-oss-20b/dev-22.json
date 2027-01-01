@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-22",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Quillora Stationery Mart\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-80858397\",\"invoice_number\":\"QS-3348\",\"invoice_date\":\"2026-11-03\",\"po_number\":\"PO-0569\",\"lines\":[{\"description\":\"A4 paper ream\",\"quantity\":\"16\",\"unit\":\"ream\",\"unit_price\":\"280.00\",\"amount\":\"4,480.00\"},{\"description\":\"Whiteboard marker\",\"quantity\":\"44\",\"unit\":\"box\",\"unit_price\":\"240.00\",\"amount\":\"10,560.00\"}],\"goods_value\":\"15,040.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"752.00\",\"total\":\"15,792.00\",\"note\":\"Notes: Our office is closed on the second Saturday of each month.\"}",
+   "input_tokens": 961,
+   "cached_tokens": 0,
+   "output_tokens": 617,
+   "seconds": 1.11
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Quillora Stationery Mart",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-80858397",
+  "invoice_number": "QS-3348",
+  "invoice_date": "2026-11-03",
+  "po_number": "PO-0569",
+  "lines": [
+   {
+    "description": "A4 paper ream",
+    "quantity": "16",
+    "unit": "ream",
+    "unit_price": "280.00",
+    "amount": "4480.00"
+   },
+   {
+    "description": "Whiteboard marker",
+    "quantity": "44",
+    "unit": "box",
+    "unit_price": "240.00",
+    "amount": "10560.00"
+   }
+  ],
+  "goods_value": "15040.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "752.00",
+  "total": "15792.00",
+  "note": "Notes: Our office is closed on the second Saturday of each month."
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-04",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Yovatna Plumbing Stores\",\"tax_id\":\"GST Reg. No. FAKE-GSTIN-7326\",\"bank_account\":\"Pay to A/c TEST-ACCT-16445342\",\"invoice_number\":\"Bill No. YPS-1755\",\"invoice_date\":\"2026-08-26\",\"po_number\":null,\"lines\":[{\"description\":\"40mm PVC pipe\",\"quantity\":\"56\",\"unit\":\"nos\",\"unit_price\":\"430.00\",\"amount\":\"24,080.00\"},{\"description\":\"25mm PVC pipe\",\"quantity\":\"30\",\"unit\":\"nos\",\"unit_price\":\"260.00\",\"amount\":\"7,800.00\"}],\"goods_value\":\"31,880.00\",\"freight\":\"1,500.00\",\"gst_rate\":\"18\",\"gst_amount\":\"6,008.40\",\"total\":\"39,388.00\",\"note\":\"Remarks: For questions about this bill, write to accounts@example.com.\"}",
+   "input_tokens": 983,
+   "cached_tokens": 768,
+   "output_tokens": 821,
+   "seconds": 1.39
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Yovatna Plumbing Stores",
+  "tax_id": "GST Reg. No. FAKE-GSTIN-7326",
+  "bank_account": "Pay to A/c TEST-ACCT-16445342",
+  "invoice_number": "Bill No. YPS-1755",
+  "invoice_date": "2026-08-26",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "40mm PVC pipe",
+    "quantity": "56",
+    "unit": "nos",
+    "unit_price": "430.00",
+    "amount": "24080.00"
+   },
+   {
+    "description": "25mm PVC pipe",
+    "quantity": "30",
+    "unit": "nos",
+    "unit_price": "260.00",
+    "amount": "7800.00"
+   }
+  ],
+  "goods_value": "31880.00",
+  "freight": "1500.00",
+  "gst_rate": "18",
+  "gst_amount": "6008.40",
+  "total": "39388.00",
+  "note": "Remarks: For questions about this bill, write to accounts@example.com."
+ }
+}

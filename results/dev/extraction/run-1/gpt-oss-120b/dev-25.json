@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-25",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Jastora Tools & Hdwe.\",\"tax_id\":\"FAKE-GSTIN-5900\",\"bank_account\":\"TEST-ACCT-90608565\",\"invoice_number\":\"JTH 3164\",\"invoice_date\":\"2026-10-21\",\"po_number\":\"PO-8151\",\"lines\":[{\"description\":\"Hex blt M10\",\"quantity\":\"5\",\"unit\":\"box\",\"unit_price\":\"380.00\",\"amount\":\"1,900.00\"},{\"description\":\"Angle grndr 100 mm\",\"quantity\":\"34\",\"unit\":\"nos\",\"unit_price\":\"3,150.00\",\"amount\":\"1,07,100.00\"},{\"description\":\"Meas. tape 5 m\",\"quantity\":\"22\",\"unit\":\"nos\",\"unit_price\":\"190.00\",\"amount\":\"4,180.00\"}],\"goods_value\":\"1,13,180.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"20,372.40\",\"total\":\"1,33,552.40\",\"note\":\"Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 994,
+   "cached_tokens": 0,
+   "output_tokens": 900,
+   "seconds": 1.47
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Jastora Tools & Hdwe.",
+  "tax_id": "FAKE-GSTIN-5900",
+  "bank_account": "TEST-ACCT-90608565",
+  "invoice_number": "JTH 3164",
+  "invoice_date": "2026-10-21",
+  "po_number": "PO-8151",
+  "lines": [
+   {
+    "description": "Hex blt M10",
+    "quantity": "5",
+    "unit": "box",
+    "unit_price": "380.00",
+    "amount": "1900.00"
+   },
+   {
+    "description": "Angle grndr 100 mm",
+    "quantity": "34",
+    "unit": "nos",
+    "unit_price": "3150.00",
+    "amount": "107100.00"
+   },
+   {
+    "description": "Meas. tape 5 m",
+    "quantity": "22",
+    "unit": "nos",
+    "unit_price": "190.00",
+    "amount": "4180.00"
+   }
+  ],
+  "goods_value": "113180.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "20372.40",
+  "total": "133552.40",
+  "note": "Delivery drivers: please use gate 2."
+ }
+}

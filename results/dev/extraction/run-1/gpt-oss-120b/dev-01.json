@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-01",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Cinrdal Paints and Coatings\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-17448791\",\"invoice_number\":\"CPC-2077\",\"invoice_date\":\"2026-09-16\",\"po_number\":\"PO-5367\",\"lines\":[{\"description\":\"5L thinner\",\"quantity\":\"8\",\"unit\":\"can\",\"unit_price\":\"730.00\",\"amount\":\"5,840.00\"},{\"description\":\"Grey wall paint 20L\",\"quantity\":\"39\",\"unit\":\"bucket\",\"unit_price\":\"4,050.00\",\"amount\":\"1,57,950.00\"},{\"description\":\"9in paint roller\",\"quantity\":\"14\",\"unit\":\"nos\",\"unit_price\":\"210.00\",\"amount\":\"2,940.00\"}],\"goods_value\":\"1,66,730.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"8,336.50\",\"total\":\"1,75,066.00\",\"note\":\"Remarks: Damaged goods can be returned within 7 days.\"}",
+   "input_tokens": 996,
+   "cached_tokens": 0,
+   "output_tokens": 871,
+   "seconds": 1.25
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Cinrdal Paints and Coatings",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-17448791",
+  "invoice_number": "CPC-2077",
+  "invoice_date": "2026-09-16",
+  "po_number": "PO-5367",
+  "lines": [
+   {
+    "description": "5L thinner",
+    "quantity": "8",
+    "unit": "can",
+    "unit_price": "730.00",
+    "amount": "5840.00"
+   },
+   {
+    "description": "Grey wall paint 20L",
+    "quantity": "39",
+    "unit": "bucket",
+    "unit_price": "4050.00",
+    "amount": "157950.00"
+   },
+   {
+    "description": "9in paint roller",
+    "quantity": "14",
+    "unit": "nos",
+    "unit_price": "210.00",
+    "amount": "2940.00"
+   }
+  ],
+  "goods_value": "166730.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "8336.50",
+  "total": "175066.00",
+  "note": "Remarks: Damaged goods can be returned within 7 days."
+ }
+}

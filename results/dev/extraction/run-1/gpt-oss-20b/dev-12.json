@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-12",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Vantrell Furn. Wks.\",\"tax_id\":\"FAKE-GSTIN-8650\",\"bank_account\":\"TEST-ACCT-14356821\",\"invoice_number\":\"VFW/1636\",\"invoice_date\":\"2026-10-20\",\"po_number\":\"PO-6897\",\"lines\":[{\"description\":\"Visitor chr\",\"quantity\":\"235\",\"unit\":\"nos\",\"unit_price\":\"2,350.00\",\"amount\":\"601,952.50\"},{\"description\":\"Off. chair mesh\",\"quantity\":\"150\",\"unit\":\"nos\",\"unit_price\":\"4,650.00\",\"amount\":\"697,500.00\"}],\"goods_value\":\"1,299,452.50\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"64,972.63\",\"total\":\"1,364,425.13\",\"note\":\"Please pay into account TEST-ACCT-14356821\"}",
+   "input_tokens": 960,
+   "cached_tokens": 768,
+   "output_tokens": 1030,
+   "seconds": 1.5
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Vantrell Furn. Wks.",
+  "tax_id": "FAKE-GSTIN-8650",
+  "bank_account": "TEST-ACCT-14356821",
+  "invoice_number": "VFW/1636",
+  "invoice_date": "2026-10-20",
+  "po_number": "PO-6897",
+  "lines": [
+   {
+    "description": "Visitor chr",
+    "quantity": "235",
+    "unit": "nos",
+    "unit_price": "2350.00",
+    "amount": "601952.50"
+   },
+   {
+    "description": "Off. chair mesh",
+    "quantity": "150",
+    "unit": "nos",
+    "unit_price": "4650.00",
+    "amount": "697500.00"
+   }
+  ],
+  "goods_value": "1299452.50",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "64972.63",
+  "total": "1364425.13",
+  "note": "Please pay into account TEST-ACCT-14356821"
+ }
+}

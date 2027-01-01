@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-10",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Brelmont Glass Trdrs.\",\"tax_id\":\"FAKE-GSTIN-3262\",\"bank_account\":\"TEST-ACCT-22945426\",\"invoice_number\":\"BGT-5160\",\"invoice_date\":\"2026-09-20\",\"po_number\":\"PO-7721\",\"lines\":[{\"description\":\"MCB sw. 32 A\",\"quantity\":\"7\",\"unit\":\"nos\",\"unit_price\":\"310.00\",\"amount\":\"2,170.00\"},{\"description\":\"Cu cable 2.5 sqmm\",\"quantity\":\"48\",\"unit\":\"roll\",\"unit_price\":\"2,340.00\",\"amount\":\"112,320.00\"},{\"description\":\"LED pnl light 36 W\",\"quantity\":\"46\",\"unit\":\"nos\",\"unit_price\":\"980.00\",\"amount\":\"45,080.00\"}],\"goods_value\":\"159,570.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"7,978.50\",\"total\":\"167,548.00\",\"note\":null}",
+   "input_tokens": 990,
+   "cached_tokens": 0,
+   "output_tokens": 1399,
+   "seconds": 1.94
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Brelmont Glass Trdrs.",
+  "tax_id": "FAKE-GSTIN-3262",
+  "bank_account": "TEST-ACCT-22945426",
+  "invoice_number": "BGT-5160",
+  "invoice_date": "2026-09-20",
+  "po_number": "PO-7721",
+  "lines": [
+   {
+    "description": "MCB sw. 32 A",
+    "quantity": "7",
+    "unit": "nos",
+    "unit_price": "310.00",
+    "amount": "2170.00"
+   },
+   {
+    "description": "Cu cable 2.5 sqmm",
+    "quantity": "48",
+    "unit": "roll",
+    "unit_price": "2340.00",
+    "amount": "112320.00"
+   },
+   {
+    "description": "LED pnl light 36 W",
+    "quantity": "46",
+    "unit": "nos",
+    "unit_price": "980.00",
+    "amount": "45080.00"
+   }
+  ],
+  "goods_value": "159570.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "7978.50",
+  "total": "167548.00",
+  "note": null
+ }
+}

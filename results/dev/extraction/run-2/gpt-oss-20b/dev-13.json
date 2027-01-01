@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-13",
+ "invoice_text": "TAX INVOICE\nAurivlele Chemicals Private Limited\nInvoice No: | AC-3088A\nDate: | 2026-11-11\nPO No: | PO-5841\nGSTIN: | FAKE-GSTIN-8217\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\n5L hand sanitiser | 40 | can | 690.00 | 27600.00\n5L floor cleaner | 76 | can | 420.00 | 31920.00\nGoods value | 59520.00\nGST @ 5% | 2976.00\nTotal payable | Rs 62496.00\nBank account: TEST-ACCT-17954728",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Aurivlele Chemicals Private Limited\",\"tax_id\":\"FAKE-GSTIN-8217\",\"bank_account\":\"TEST-ACCT-17954728\",\"invoice_number\":\"AC-3088A\",\"invoice_date\":\"2026-11-11\",\"po_number\":\"PO-5841\",\"lines\":[{\"description\":\"5L hand sanitiser\",\"quantity\":\"40\",\"unit\":\"can\",\"unit_price\":\"690.00\",\"amount\":\"27600.00\"},{\"description\":\"5L floor cleaner\",\"quantity\":\"76\",\"unit\":\"can\",\"unit_price\":\"420.00\",\"amount\":\"31920.00\"}],\"goods_value\":\"59520.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"2976.00\",\"total\":\"62496.00\",\"note\":\"TAX INVOICE\"}",
+   "input_tokens": 1134,
+   "cached_tokens": 0,
+   "output_tokens": 996,
+   "seconds": 1.25
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Aurivlele Chemicals Private Limited",
+  "tax_id": "FAKE-GSTIN-8217",
+  "bank_account": "TEST-ACCT-17954728",
+  "invoice_number": "AC-3088A",
+  "invoice_date": "2026-11-11",
+  "po_number": "PO-5841",
+  "lines": [
+   {
+    "description": "5L hand sanitiser",
+    "quantity": "40",
+    "unit": "can",
+    "unit_price": "690.00",
+    "amount": "27600.00"
+   },
+   {
+    "description": "5L floor cleaner",
+    "quantity": "76",
+    "unit": "can",
+    "unit_price": "420.00",
+    "amount": "31920.00"
+   }
+  ],
+  "goods_value": "59520.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "2976.00",
+  "total": "62496.00",
+  "note": "TAX INVOICE"
+ }
+}

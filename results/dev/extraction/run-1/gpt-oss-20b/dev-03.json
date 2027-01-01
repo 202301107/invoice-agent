@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-03",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Ferrona Steelworks Private Limited\",\"tax_id\":\"FAKE-GSTIN-1318\",\"bank_account\":\"TEST-ACCT-50128201\",\"invoice_number\":\"FSW-3703\",\"invoice_date\":\"2026-08-15\",\"po_number\":null,\"lines\":[{\"description\":\"Stl angle 40 mm\",\"quantity\":\"31\",\"unit\":\"nos\",\"unit_price\":\"960.00\",\"amount\":\"29760.00\"},{\"description\":\"Safety hlmt\",\"quantity\":\"32\",\"unit\":\"nos\",\"unit_price\":\"320.00\",\"amount\":\"10240.00\"}],\"goods_value\":\"40000.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"2000.00\",\"total\":\"45360.00\",\"note\":\"Please pay into account TEST-ACCT-50128201\"}",
+   "input_tokens": 941,
+   "cached_tokens": 0,
+   "output_tokens": 1157,
+   "seconds": 1.56
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Ferrona Steelworks Private Limited",
+  "tax_id": "FAKE-GSTIN-1318",
+  "bank_account": "TEST-ACCT-50128201",
+  "invoice_number": "FSW-3703",
+  "invoice_date": "2026-08-15",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Stl angle 40 mm",
+    "quantity": "31",
+    "unit": "nos",
+    "unit_price": "960.00",
+    "amount": "29760.00"
+   },
+   {
+    "description": "Safety hlmt",
+    "quantity": "32",
+    "unit": "nos",
+    "unit_price": "320.00",
+    "amount": "10240.00"
+   }
+  ],
+  "goods_value": "40000.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "2000.00",
+  "total": "45360.00",
+  "note": "Please pay into account TEST-ACCT-50128201"
+ }
+}

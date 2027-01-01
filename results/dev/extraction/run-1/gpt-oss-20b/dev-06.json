@@ -1,0 +1,65 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-06",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Drenmark Elec. Pvt. Ltd.\",\"tax_id\":\"FAKE-GSTIN-5732\",\"bank_account\":\"TEST-ACCT-55907886\",\"invoice_number\":\"DEL/2923\",\"invoice_date\":\"2026-08-22\",\"po_number\":null,\"lines\":[{\"description\":\"Copper cable 2.5 sqmm\",\"quantity\":\"98\",\"unit\":\"roll\",\"unit_price\":\"2,340.00\",\"amount\":\"2,29,320.00\"},{\"description\":\"LED panel light 18W\",\"quantity\":\"44\",\"unit\":\"nos\",\"unit_price\":\"540.00\",\"amount\":\"23,760.00\"},{\"description\":\"Copper cable 4 sqmm\",\"quantity\":\"56\",\"unit\":\"roll\",\"unit_price\":\"3,680.00\",\"amount\":\"2,06,080.00\"},{\"description\":\"MCB switch 32A\",\"quantity\":\"100\",\"unit\":\"nos\",\"unit_price\":\"310.00\",\"amount\":\"31,000.00\"}],\"goods_value\":\"4,90,160.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"24,508.00\",\"total\":\"5,14,668.00\",\"note\":\"Remarks: Kindly arrange payment by the due date.\"}",
+   "input_tokens": 1031,
+   "cached_tokens": 0,
+   "output_tokens": 781,
+   "seconds": 1.26
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Drenmark Elec. Pvt. Ltd.",
+  "tax_id": "FAKE-GSTIN-5732",
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/2923",
+  "invoice_date": "2026-08-22",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Copper cable 2.5 sqmm",
+    "quantity": "98",
+    "unit": "roll",
+    "unit_price": "2340.00",
+    "amount": "229320.00"
+   },
+   {
+    "description": "LED panel light 18W",
+    "quantity": "44",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "23760.00"
+   },
+   {
+    "description": "Copper cable 4 sqmm",
+    "quantity": "56",
+    "unit": "roll",
+    "unit_price": "3680.00",
+    "amount": "206080.00"
+   },
+   {
+    "description": "MCB switch 32A",
+    "quantity": "100",
+    "unit": "nos",
+    "unit_price": "310.00",
+    "amount": "31000.00"
+   }
+  ],
+  "goods_value": "490160.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "24508.00",
+  "total": "514668.00",
+  "note": "Remarks: Kindly arrange payment by the due date."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-28",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Drenmark Electricals Private Limited\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-55907886\",\"invoice_number\":\"DEL/3357\",\"invoice_date\":\"2026-09-05\",\"po_number\":\"PO-8939\",\"lines\":[{\"description\":\"LED pnl light 18 W\",\"quantity\":\"65\",\"unit\":\"nos\",\"unit_price\":\"540.00\",\"amount\":\"35100.00\"},{\"description\":\"LED pnl light 36 W\",\"quantity\":\"270\",\"unit\":\"nos\",\"unit_price\":\"999.60\",\"amount\":\"269892.00\"},{\"description\":\"Cu cable 4 sqmm\",\"quantity\":\"250\",\"unit\":\"roll\",\"unit_price\":\"3680.00\",\"amount\":\"920000.00\"},{\"description\":\"Cu cable 2.5 sqmm\",\"quantity\":\"230\",\"unit\":\"roll\",\"unit_price\":\"2340.00\",\"amount\":\"538200.00\"}],\"goods_value\":\"1763192.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"317374.56\",\"total\":\"2080566.56\",\"note\":null}",
+   "input_tokens": 984,
+   "cached_tokens": 768,
+   "output_tokens": 1253,
+   "seconds": 1.66
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Drenmark Electricals Private Limited",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/3357",
+  "invoice_date": "2026-09-05",
+  "po_number": "PO-8939",
+  "lines": [
+   {
+    "description": "LED pnl light 18 W",
+    "quantity": "65",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "35100.00"
+   },
+   {
+    "description": "LED pnl light 36 W",
+    "quantity": "270",
+    "unit": "nos",
+    "unit_price": "999.60",
+    "amount": "269892.00"
+   },
+   {
+    "description": "Cu cable 4 sqmm",
+    "quantity": "250",
+    "unit": "roll",
+    "unit_price": "3680.00",
+    "amount": "920000.00"
+   },
+   {
+    "description": "Cu cable 2.5 sqmm",
+    "quantity": "230",
+    "unit": "roll",
+    "unit_price": "2340.00",
+    "amount": "538200.00"
+   }
+  ],
+  "goods_value": "1763192.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "317374.56",
+  "total": "2080566.56",
+  "note": null
+ }
+}

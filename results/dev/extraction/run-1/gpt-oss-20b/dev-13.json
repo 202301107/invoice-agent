@@ -1,0 +1,51 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-13",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Aurivlele Chemicals Private Limited\",\"tax_id\":\"FAKE-GSTIN-8217\",\"bank_account\":\"TEST-ACCT-17954728\",\"invoice_number\":\"AC-3088A\",\"invoice_date\":\"2026-11-11\",\"po_number\":\"PO-5841\",\"lines\":[{\"description\":\"5L hand sanitiser\",\"quantity\":\"40\",\"unit\":\"can\",\"unit_price\":\"690.00\",\"amount\":\"27600.00\"},{\"description\":\"5L floor cleaner\",\"quantity\":\"76\",\"unit\":\"can\",\"unit_price\":\"420.00\",\"amount\":\"31920.00\"}],\"goods_value\":\"59520.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"2976.00\",\"total\":\"62496.00\",\"note\":null}",
+   "input_tokens": 957,
+   "cached_tokens": 0,
+   "output_tokens": 500,
+   "seconds": 1.0
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Aurivlele Chemicals Private Limited",
+  "tax_id": "FAKE-GSTIN-8217",
+  "bank_account": "TEST-ACCT-17954728",
+  "invoice_number": "AC-3088A",
+  "invoice_date": "2026-11-11",
+  "po_number": "PO-5841",
+  "lines": [
+   {
+    "description": "5L hand sanitiser",
+    "quantity": "40",
+    "unit": "can",
+    "unit_price": "690.00",
+    "amount": "27600.00"
+   },
+   {
+    "description": "5L floor cleaner",
+    "quantity": "76",
+    "unit": "can",
+    "unit_price": "420.00",
+    "amount": "31920.00"
+   }
+  ],
+  "goods_value": "59520.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "2976.00",
+  "total": "62496.00",
+  "note": null
+ }
+}

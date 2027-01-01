@@ -1,0 +1,58 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-09",
+ "invoice_text": "Quillroa Stationery Mart\nTax Invoice\nBill No. | QS-3246\nDated | 20.10.2026\nPay to A/c | TEST-ACCT-80858397\nTo, Marlowe Test Industries, Purchase Department, Unit 4\nSl. | Particulars | Rate | Per | Qty | Value (Rs)\n1 | Blue ballpoint pen | 120.00 | box | 5 | 600.00\n2 | Black ballpoint pen | 130.00 | box | 36 | 4680.00\n3 | Marker whiteboard | 240.00 | box | 30 | 7200.00\nSub-total | 12480.00\nAdd GST 5% | 624.00\nTOTAL | Rs 13104.00\nRemarks: Kindly arrange payment by the due date.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Quillroa Stationery Mart\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-80858397\",\"invoice_number\":\"QS-3246\",\"invoice_date\":\"2026-10-20\",\"po_number\":null,\"lines\":[{\"description\":\"Blue ballpoint pen\",\"quantity\":\"5\",\"unit\":\"box\",\"unit_price\":\"120.00\",\"amount\":\"600.00\"},{\"description\":\"Black ballpoint pen\",\"quantity\":\"36\",\"unit\":\"box\",\"unit_price\":\"130.00\",\"amount\":\"4680.00\"},{\"description\":\"Marker whiteboard\",\"quantity\":\"30\",\"unit\":\"box\",\"unit_price\":\"240.00\",\"amount\":\"7200.00\"}],\"goods_value\":\"12480.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"624.00\",\"total\":\"13104.00\",\"note\":\"Remarks: Kindly arrange payment by the due date.\"}",
+   "input_tokens": 1149,
+   "cached_tokens": 0,
+   "output_tokens": 1232,
+   "seconds": 1.8
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Quillroa Stationery Mart",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-80858397",
+  "invoice_number": "QS-3246",
+  "invoice_date": "2026-10-20",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Blue ballpoint pen",
+    "quantity": "5",
+    "unit": "box",
+    "unit_price": "120.00",
+    "amount": "600.00"
+   },
+   {
+    "description": "Black ballpoint pen",
+    "quantity": "36",
+    "unit": "box",
+    "unit_price": "130.00",
+    "amount": "4680.00"
+   },
+   {
+    "description": "Marker whiteboard",
+    "quantity": "30",
+    "unit": "box",
+    "unit_price": "240.00",
+    "amount": "7200.00"
+   }
+  ],
+  "goods_value": "12480.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "624.00",
+  "total": "13104.00",
+  "note": "Remarks: Kindly arrange payment by the due date."
+ }
+}

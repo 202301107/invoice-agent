@@ -1,0 +1,65 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-06",
+ "invoice_text": "Drenmark Elec. Pvt. Ltd.\nTax Invoice\nBill No. | DEL/2923\nDated | 22.08.2026\nGST Reg. No. | FAKE-GSTIN-5732\nPay to A/c | TEST-ACCT-55907886\nTo, Marlowe Test Industries, Purchase Department, Unit 4\nSl. | Particulars | Rate | Per | Qty | Value (Rs)\n1 | Copper cable 2.5 sqmm | 2,340.00 | roll | 98 | 2,29,320.00\n2 | LED panel light 18W | 540.00 | nos | 44 | 23,760.00\n3 | Copper cable 4 sqmm | 3,680.00 | roll | 56 | 2,06,080.00\n4 | MCB switch 32A | 310.00 | nos | 100 | 31,000.00\nSub-total | 4,90,160.00\nAdd GST 5% | 24,508.00\nTOTAL | Rs 5,14,668.00\nRemarks: Kindly arrange payment by the due date.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Drenmark Elec. Pvt. Ltd.\",\"tax_id\":\"FAKE-GSTIN-5732\",\"bank_account\":\"TEST-ACCT-55907886\",\"invoice_number\":\"DEL/2923\",\"invoice_date\":\"2026-08-22\",\"po_number\":null,\"lines\":[{\"description\":\"Copper cable 2.5 sqmm\",\"quantity\":\"98\",\"unit\":\"roll\",\"unit_price\":\"2,340.00\",\"amount\":\"2,29,320.00\"},{\"description\":\"LED panel light 18W\",\"quantity\":\"44\",\"unit\":\"nos\",\"unit_price\":\"540.00\",\"amount\":\"23,760.00\"},{\"description\":\"Copper cable 4 sqmm\",\"quantity\":\"56\",\"unit\":\"roll\",\"unit_price\":\"3,680.00\",\"amount\":\"2,06,080.00\"},{\"description\":\"MCB switch 32A\",\"quantity\":\"100\",\"unit\":\"nos\",\"unit_price\":\"310.00\",\"amount\":\"31,000.00\"}],\"goods_value\":\"4,90,160.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"24,508.00\",\"total\":\"5,14,668.00\",\"note\":\"Remarks: Kindly arrange payment by the due date.\"}",
+   "input_tokens": 1221,
+   "cached_tokens": 768,
+   "output_tokens": 1065,
+   "seconds": 1.52
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Drenmark Elec. Pvt. Ltd.",
+  "tax_id": "FAKE-GSTIN-5732",
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/2923",
+  "invoice_date": "2026-08-22",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Copper cable 2.5 sqmm",
+    "quantity": "98",
+    "unit": "roll",
+    "unit_price": "2340.00",
+    "amount": "229320.00"
+   },
+   {
+    "description": "LED panel light 18W",
+    "quantity": "44",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "23760.00"
+   },
+   {
+    "description": "Copper cable 4 sqmm",
+    "quantity": "56",
+    "unit": "roll",
+    "unit_price": "3680.00",
+    "amount": "206080.00"
+   },
+   {
+    "description": "MCB switch 32A",
+    "quantity": "100",
+    "unit": "nos",
+    "unit_price": "310.00",
+    "amount": "31000.00"
+   }
+  ],
+  "goods_value": "490160.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "24508.00",
+  "total": "514668.00",
+  "note": "Remarks: Kindly arrange payment by the due date."
+ }
+}

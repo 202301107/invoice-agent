@@ -1,0 +1,61 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-23",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": true,
+   "error": "Added by hand from the usage log: one request failed and the run stopped. Probably a rejected reply, but the error message was not saved.",
+   "text": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": null
+  },
+  {
+   "start": 2,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Aurivelle Chemicals Private Limited\",\"tax_id\":\"FAKE-GSTIN-8217\",\"bank_account\":\"TEST-ACCT-17954728\",\"invoice_number\":\"AC-3201\",\"invoice_date\":\"2026-10-09\",\"po_number\":\"PO-4989\",\"lines\":[{\"description\":\"Floor cleaner 5L\",\"quantity\":\"255\",\"unit\":\"can\",\"unit_price\":\"420.00\",\"amount\":\"107,100.00\"},{\"description\":\"Degreaser 10L\",\"quantity\":\"60\",\"unit\":\"can\",\"unit_price\":\"1,760.00\",\"amount\":\"105,600.00\"}],\"goods_value\":\"212,700.00\",\"freight\":\"2,300.00\",\"gst_rate\":\"18\",\"gst_amount\":\"38,700.00\",\"total\":\"253,700.00\",\"note\":\"Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 984,
+   "cached_tokens": 0,
+   "output_tokens": 618,
+   "seconds": 1.34
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Aurivelle Chemicals Private Limited",
+  "tax_id": "FAKE-GSTIN-8217",
+  "bank_account": "TEST-ACCT-17954728",
+  "invoice_number": "AC-3201",
+  "invoice_date": "2026-10-09",
+  "po_number": "PO-4989",
+  "lines": [
+   {
+    "description": "Floor cleaner 5L",
+    "quantity": "255",
+    "unit": "can",
+    "unit_price": "420.00",
+    "amount": "107100.00"
+   },
+   {
+    "description": "Degreaser 10L",
+    "quantity": "60",
+    "unit": "can",
+    "unit_price": "1760.00",
+    "amount": "105600.00"
+   }
+  ],
+  "goods_value": "212700.00",
+  "freight": "2300.00",
+  "gst_rate": "18",
+  "gst_amount": "38700.00",
+  "total": "253700.00",
+  "note": "Delivery drivers: please use gate 2."
+ }
+}

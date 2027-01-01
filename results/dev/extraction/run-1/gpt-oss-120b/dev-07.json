@@ -1,0 +1,61 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "6cba2e319723",
+ "case_id": "dev-07",
+ "invoice_text": null,
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": "- lines.0.unit_price: Value error, '25 roll 850.00' is not a number such as 1234.50 or 1,234.50\n- lines.1.unit_price: Value error, '160 roll 647.68' is not a number such as 1234.50 or 1,234.50",
+   "text": "{\"vendor_name\":\"Nimbora Pkg. Pvt. Ltd.\",\"tax_id\":\"FAKE-GSTIN-9108\",\"bank_account\":\"TEST-ACCT-16131786\",\"invoice_number\":\"NPK-1334\",\"invoice_date\":\"2026-10-16\",\"po_number\":\"PO-9892\",\"lines\":[{\"description\":\"Bubble wrp\",\"quantity\":\"50\",\"unit\":\"m\",\"unit_price\":\"25 roll 850.00\",\"amount\":\"21250.00\"},{\"description\":\"Strch film\",\"quantity\":\"500\",\"unit\":\"mm\",\"unit_price\":\"160 roll 647.68\",\"amount\":\"103628.80\"}],\"goods_value\":\"124878.80\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"6243.94\",\"total\":\"131122.74\",\"note\":null}",
+   "input_tokens": 963,
+   "cached_tokens": 0,
+   "output_tokens": 1411,
+   "seconds": 2.38
+  },
+  {
+   "start": 1,
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Nimbora Pkg. Pvt. Ltd.\",\"tax_id\":\"FAKE-GSTIN-9108\",\"bank_account\":\"TEST-ACCT-16131786\",\"invoice_number\":\"NPK-1334\",\"invoice_date\":\"2026-10-16\",\"po_number\":\"PO-9892\",\"lines\":[{\"description\":\"Bubble wrp\",\"quantity\":\"50\",\"unit\":\"m\",\"unit_price\":\"850.00\",\"amount\":\"21250.00\"},{\"description\":\"Strch film\",\"quantity\":\"500\",\"unit\":\"mm\",\"unit_price\":\"647.68\",\"amount\":\"103628.80\"}],\"goods_value\":\"124878.80\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"6243.94\",\"total\":\"131122.74\",\"note\":null}",
+   "input_tokens": 1241,
+   "cached_tokens": 0,
+   "output_tokens": 832,
+   "seconds": 1.58
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Nimbora Pkg. Pvt. Ltd.",
+  "tax_id": "FAKE-GSTIN-9108",
+  "bank_account": "TEST-ACCT-16131786",
+  "invoice_number": "NPK-1334",
+  "invoice_date": "2026-10-16",
+  "po_number": "PO-9892",
+  "lines": [
+   {
+    "description": "Bubble wrp",
+    "quantity": "50",
+    "unit": "m",
+    "unit_price": "850.00",
+    "amount": "21250.00"
+   },
+   {
+    "description": "Strch film",
+    "quantity": "500",
+    "unit": "mm",
+    "unit_price": "647.68",
+    "amount": "103628.80"
+   }
+  ],
+  "goods_value": "124878.80",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "6243.94",
+  "total": "131122.74",
+  "note": null
+ }
+}
