@@ -1,0 +1,4 @@
+# Keep these files byte for byte. Git on Windows would otherwise change line endings,
+# and the frozen test set's hash would no longer match.
+data/** -text
+policies/** -text
