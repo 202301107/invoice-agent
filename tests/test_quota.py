@@ -153,6 +153,12 @@ def test_rejected_json_is_a_bad_reply_and_its_tokens_are_estimated(quota, clock)
     assert clock.waits == []
 
 
+def test_a_rejected_tool_call_is_a_bad_reply_too(quota):
+    error = failure(BadRequestError, 400)
+    error.body = {"code": "tool_use_failed", "failed_generation": "<call>"}
+    assert llm_with(quota, error).chat("m", [], tools=[{}]).rejected
+
+
 def test_does_not_retry_a_request_that_is_wrong(quota, clock):
     with pytest.raises(BadRequestError):
         llm_with(quota, failure(BadRequestError, 400)).chat("m", [])

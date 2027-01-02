@@ -2,7 +2,7 @@
 
 An AI agent for finance teams that checks a supplier invoice against the purchase order, the goods receipt and company policy, then recommends APPROVE or HOLD for a person to decide.
 
-**Status: in progress.** Reading invoices, the checking tools and a fixed pipeline work on the development set. The agent itself is not built yet.
+**Status: in progress.** Reading invoices, the checking tools, policy search and a fixed pipeline work on the development set. The agent is built and is being tried on its first development invoices.
 
 **All data is synthetic.** The companies, tax numbers, bank accounts and invoices are made up.
 
@@ -37,7 +37,7 @@ This development invoice should be held for two reasons. The visitor chairs cost
 1. **Read the PDF.** Each line is rebuilt from the positions on the page, with ` | ` where there is a clear gap, so columns stay apart.
 2. **Extract.** One LLM call turns the text into structured data. It copies what is printed, even when it is wrong, because a wrong total is exactly what the later checks must find.
 3. **Check the copy.** Every name, ID, item, note and number must be printed on the invoice. If not, the model gets one retry. If it fails again, the invoice goes to a person. This step never checks sums.
-4. **Look up and compare.** Six tools find the vendor and the order, and compare prices, quantities, totals and past invoices. All arithmetic is done in Python with `Decimal`. The tools report facts, not verdicts, and use a database login that can only read.
+4. **Look up and compare.** Six tools find the vendor and the order, and compare prices, quantities, totals and past invoices. All arithmetic is done in Python with `Decimal`. The tools report facts, not verdicts, and use a database login that can only read. Every item and vendor match is marked "exact" or "similar" and shows its score.
 5. **Decide.** For now, a fixed pipeline runs every check in the same order with the general limits. It is the baseline that the agent has to beat.
 
 Items are matched to the order without a list of known aliases. The method compares words in any order, accepts abbreviations, and never matches two different sizes. If there is no clear match, the tool says so.
@@ -55,6 +55,20 @@ These are development results. The pipeline and the prompt were built on these 3
 | Embedded instructions reported | 0 of 3 |
 
 The result is the same on the extracted data and on the true facts, so none of these mistakes comes from the extraction. All three wrong decisions need a vendor contract, which the pipeline cannot read. It also cannot understand notes, so it never reports an embedded instruction. It held those three invoices only because each one has another problem too.
+
+### Policy search
+
+The 12 policies are split into 19 passages. A small local model (`bge-small-en-v1.5`, run with [fastembed](https://github.com/qdrant/fastembed)) turns each passage into a vector, and PostgreSQL returns the 3 closest to a question. All the policies would fit in one prompt. Retrieval is here to show the technique and to measure it, not because the scale needs it.
+
+| Is the right passage in the top 3? | Result |
+|---|---|
+| 27 questions that led to changes in the search | 27 of 27 |
+| 13 new questions, written after the main change | 13 of 13 |
+| 76 checks that a contract does not hide a general rule | 76 of 76 |
+
+**This is an easy test.** The search leaves out other vendors' contracts, which removes the passages that look most alike. There are only 19 passages, and I wrote both the policies and the questions. In these questions, the right passage was in the top 3 even without that filter.
+
+**The code adds the vendor's name to each question.** "What is the price tolerance for this vendor?" does not say who the vendor is. Without the name, the general 2% rule comes first and the vendor's stricter 0.5% contract is not in the top 3. Two of the 40 questions fail that way, and none fail with the name.
 
 ## What failed first and how I fixed it
 
@@ -91,17 +105,21 @@ Fill in `GROQ_API_KEY` and `DATABASE_URL` in `.env`, then run:
 .venv\Scripts\python scripts\check_models.py
 .venv\Scripts\python scripts\load_db.py
 .venv\Scripts\python scripts\create_readonly_role.py
+.venv\Scripts\python scripts\embed_policies.py
 .venv\Scripts\python -m pytest
 .venv\Scripts\python -m evaluation.run_pipeline
+.venv\Scripts\python -m evaluation.run_retrieval
 .venv\Scripts\python scripts\show_case.py dev-08 --open
 ```
 
 - `check_db.py` connects to the database and confirms that `pgvector` is available.
 - `check_models.py` makes 12 small API requests to see whether each model in `config.toml` can return structured data and call a tool.
-- `load_db.py` creates five tables and fills them with the company records. It replaces those tables if they already exist.
+- `load_db.py` creates all the tables and fills five of them with the company records. It replaces those five if they already exist, and keeps the others.
 - `create_readonly_role.py` creates the read-only login for the tools and adds it to `.env`.
+- `embed_policies.py` embeds the policies and stores them. The first time, it downloads the model (65 MB).
 - `pytest` runs the tests. They never call the real API. Without a database, the tests that need one are skipped.
 - `run_pipeline` runs the fixed pipeline on the development set, using the saved extraction results. It makes no API requests.
+- `run_retrieval` measures the policy search. It makes no API requests.
 - `show_case.py` opens one development invoice and prints the matching records. Add `--answer` to see the correct decision.
 
 To score the saved extraction results again, or to extract the invoices yourself:
@@ -114,5 +132,11 @@ To score the saved extraction results again, or to extract the invoices yourself
 ```
 
 The last command makes at least 60 API requests, 30 for each model. It counts its own usage, stops before a daily limit and continues where it stopped.
+
+## Limits
+
+- **A high match score can still be the wrong item.** "Cap screw 6mm" scores 95 out of 100 against "Clamp screw 6mm", because the words are spelled almost the same. I did not tune the matcher for this one example. The tools mark the match as "similar" and show both names, so the agent or a person can notice.
+- **A vendor without a tax number is matched by name only.** The tool shows the printed name next to ours and says when they are only similar.
+- **The copy check has gaps.** It does not cover the date or the unit. It catches an ID that was cut off at a space ("JTH" for "JTH 3164"), but not one that lost its first part ("3164").
 
 Built with Claude Code.

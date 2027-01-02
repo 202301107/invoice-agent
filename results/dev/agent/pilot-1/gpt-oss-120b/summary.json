@@ -1,0 +1,88 @@
+{
+ "score": {
+  "decisions_right": [
+   1,
+   1
+  ],
+  "decisions_right_if_forced_holds_are_wrong": [
+   1,
+   1
+  ],
+  "decisions_right_without_contract_cases": [
+   0,
+   0
+  ],
+  "always_hold_would_get": [
+   1,
+   1
+  ],
+  "bad_invoices_approved": [
+   0,
+   1
+  ],
+  "good_invoices_held": [
+   0,
+   0
+  ],
+  "forced_holds": 0,
+  "decision_and_all_codes_right": [
+   1,
+   1
+  ],
+  "issue_codes": {
+   "PRICE_OVER_LIMIT": {
+    "precision": [
+     1,
+     1
+    ],
+    "recall": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "usage": {
+  "dev-07": {
+   "requests": 8,
+   "tool_calls": 8,
+   "input_tokens": 14333,
+   "cached_tokens": 1536,
+   "output_tokens": 1069,
+   "counted_tokens": 13866,
+   "model_seconds": 5.3,
+   "paid_plan_dollars": 0.005243
+  }
+ },
+ "estimate_for_all_dev_invoices": {
+  "invoices": 30,
+  "requests": 240,
+  "counted_tokens": 415980,
+  "days_by_requests": 2.7,
+  "days_by_tokens": 2.3,
+  "days": 3,
+  "paid_plan_dollars": 0.157
+ },
+ "cases": [
+  {
+   "case_id": "dev-07",
+   "case_type": "price_too_high",
+   "needs_vendor_policy": true,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "expected_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "policy_ids": [
+    "VEN-02"
+   ],
+   "expected_policies": [
+    "VEN-02"
+   ],
+   "forced_reason": null
+  }
+ ]
+}

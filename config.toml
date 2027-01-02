@@ -18,3 +18,10 @@ requests_per_day = 100
 tokens_per_minute = 8000
 tokens_per_day = 200000
 stop_at = 0.9  # stop cleanly at this share of a daily limit
+
+# Listed paid prices in US dollars for a million tokens, read on 2027-01-02 from
+# https://console.groq.com/docs/model/openai/gpt-oss-120b. Used only to estimate the cost.
+[llm.prices."openai/gpt-oss-120b"]
+input = 0.33
+cached = 0.17
+output = 0.71

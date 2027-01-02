@@ -35,6 +35,7 @@ class Reply:
     seconds: float
     rate_limits: dict[str, str]
     rejected: bool = False  # the provider refused the model's JSON and reported no token counts
+    reasoning: str | None = None  # what the model wrote while thinking, for the run log
 
 
 class LLM:
@@ -79,9 +80,9 @@ class LLM:
         try:
             raw, seconds = self._send(request, tokens_needed)
         except BadRequestError as error:
-            # Even strict mode sometimes fails. The model wrote bad JSON, so this is a bad reply
-            # for the caller to handle, not a broken request.
-            if schema is None or "failed_generation" not in (error.body or {}):
+            # The model wrote bad JSON or called a tool that does not exist. Even strict mode
+            # sometimes fails. This is a bad reply for the caller to handle, not a broken request.
+            if "failed_generation" not in (error.body or {}):
                 raise
             self.quota.record(model, tokens_needed, error.response.headers, "rejected JSON")
             text = error.body["failed_generation"]
@@ -103,6 +104,7 @@ class LLM:
             cached_tokens=cached_tokens,
             output_tokens=response.usage.completion_tokens,
             seconds=seconds,
+            reasoning=getattr(message, "reasoning", None),
             rate_limits={k: v for k, v in raw.headers.items() if k.startswith("x-ratelimit-")},
         )
 

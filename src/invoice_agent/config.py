@@ -20,6 +20,15 @@ class Limits:
 
 
 @dataclass(frozen=True)
+class Price:
+    """US dollars for a million tokens on the paid plan. We pay nothing on the free one."""
+
+    input: float
+    cached: float
+    output: float
+
+
+@dataclass(frozen=True)
 class LLMSettings:
     provider: str
     base_url: str
@@ -29,12 +38,14 @@ class LLMSettings:
     extraction_candidates: list[str]
     agent_candidates: list[str]
     limits: Limits
+    prices: dict[str, Price]
 
 
 def load_llm_settings() -> LLMSettings:
     with open(ROOT / "config.toml", "rb") as f:
         settings = tomllib.load(f)["llm"]
-    return LLMSettings(**settings | {"limits": Limits(**settings["limits"])})
+    prices = {model: Price(**price) for model, price in settings["prices"].items()}
+    return LLMSettings(**settings | {"limits": Limits(**settings["limits"]), "prices": prices})
 
 
 def get_secret(name: str) -> str:
