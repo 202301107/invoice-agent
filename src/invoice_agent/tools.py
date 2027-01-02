@@ -4,12 +4,13 @@ Every figure of the invoice is read from the saved invoice, so the model never h
 All arithmetic is done here with Decimal.
 """
 
+from dataclasses import dataclass
 from decimal import ROUND_CEILING, Decimal
 
 import psycopg
 from psycopg.rows import dict_row
 
-from invoice_agent.matching import clear_winner, compare_numbers, item_score, name_score
+from invoice_agent.matching import clear_winner, compare_numbers, item_score, match_kind, name_score
 from invoice_agent.models import Invoice
 
 FOUR_DECIMALS = Decimal("0.0001")
@@ -24,13 +25,25 @@ def percent_above(value: Decimal, base: Decimal) -> Decimal:
     return ((value - base) * 100 / base).quantize(FOUR_DECIMALS, rounding=ROUND_CEILING)
 
 
-def match_items(invoice: Invoice, order_lines: list[dict]) -> list[dict | None]:
+@dataclass(frozen=True)
+class ItemMatch:
+    order_line: dict
+    kind: str  # "exact" or "similar"
+    score: int
+
+
+def match_items(invoice: Invoice, order_lines: list[dict]) -> list[ItemMatch | None]:
     """The order line for each invoice line, or None when there is no clear match."""
     matches = []
     for line in invoice.lines:
         scores = [item_score(line.description, o["description"]) for o in order_lines]
         winner = clear_winner(scores)
-        matches.append(None if winner is None else order_lines[winner])
+        if winner is None:
+            matches.append(None)
+            continue
+        found, score = order_lines[winner], scores[winner]
+        kind = match_kind(line.description, found["description"], score)
+        matches.append(ItemMatch(found, kind, score))
     return matches
 
 
@@ -60,7 +73,20 @@ class InvoiceTools:
         lines = self._rows("SELECT * FROM po_lines WHERE po_id = %s ORDER BY line_no", po_id)
         return orders[0], lines
 
-    def _unmatched(self, matches: list[dict | None], order_lines: list[dict]) -> list[dict]:
+    def _matched(self, matches: list[ItemMatch | None]) -> list[dict]:
+        """Which order item each invoice item was matched to, and how sure that is."""
+        return [
+            {
+                "invoice_item": line.description,
+                "order_item": match.order_line["description"],
+                "match": match.kind,
+                "match_score": match.score,
+            }
+            for line, match in zip(self.invoice.lines, matches, strict=True)
+            if match
+        ]
+
+    def _unmatched(self, matches: list[ItemMatch | None], order_lines: list[dict]) -> list[dict]:
         """Invoice lines without a clear match, with the order lines that come closest."""
         unmatched = []
         for line, match in zip(self.invoice.lines, matches, strict=True):
@@ -74,17 +100,19 @@ class InvoiceTools:
         """Our vendors that fit best, and whether their bank account is the one on the invoice."""
         candidates = []
         for vendor in self._rows("SELECT * FROM vendors"):
+            score = name_score(name, vendor["name"])
             candidates.append(
                 {
                     "vendor_id": vendor["vendor_id"],
                     "name": vendor["name"],
-                    "name_score": name_score(name, vendor["name"]),
+                    "name_match": match_kind(name, vendor["name"], score),
+                    "name_score": score,
                     "tax_id_matches": None if tax_id is None else tax_id == vendor["tax_id"],
                     "bank_account_matches": self.invoice.bank_account == vendor["bank_account"],
                 }
             )
         candidates.sort(key=lambda c: (not c["tax_id_matches"], -c["name_score"]))
-        return {"candidates": candidates[:3]}
+        return {"printed_name": self.invoice.vendor_name, "candidates": candidates[:3]}
 
     def find_purchase_order(self, vendor_id: str, po_number: str | None = None) -> dict:
         """The order with this number. Without a usable number, the closest orders by value."""
@@ -110,7 +138,7 @@ class InvoiceTools:
         for order in found or orders:
             order_lines = [line for line in lines if line["po_id"] == order["po_id"]]
             matches = match_items(self.invoice, order_lines)
-            billed = {match["line_no"] for match in matches if match}
+            billed = {match.order_line["line_no"] for match in matches if match}
             candidates.append(
                 {
                     "po_id": order["po_id"],
@@ -121,6 +149,7 @@ class InvoiceTools:
                     else percent_above(
                         goods_value + abs(order["goods_value"] - goods_value), goods_value
                     ),
+                    "matched_items": self._matched(matches),
                     "invoice_items_not_on_order": [
                         line.description
                         for line, match in zip(self.invoice.lines, matches, strict=True)
@@ -141,7 +170,7 @@ class InvoiceTools:
 
     def get_goods_receipts(self, po_id: str) -> dict:
         """For each order line: how much was ordered, received and billed."""
-        _, order_lines = self._order(po_id)
+        order, order_lines = self._order(po_id)
         received = {
             row["line_no"]: row
             for row in self._rows(
@@ -158,7 +187,7 @@ class InvoiceTools:
             billed = sum(
                 line.quantity
                 for line, match in zip(self.invoice.lines, matches, strict=True)
-                if match is order_line
+                if match and match.order_line is order_line
             )
             lines.append(
                 {
@@ -171,7 +200,9 @@ class InvoiceTools:
                 }
             )
         return {
+            "vendor_id": order["vendor_id"],
             "lines": lines,
+            "matched_items": self._matched(matches),
             "invoice_items_without_a_clear_match": self._unmatched(matches, order_lines),
         }
 
@@ -212,16 +243,19 @@ class InvoiceTools:
                 lines.append(
                     {
                         "invoice_item": line.description,
-                        "order_item": match["description"],
-                        "category": match["category"],
+                        "order_item": match.order_line["description"],
+                        "match": match.kind,
+                        "match_score": match.score,
+                        "category": match.order_line["category"],
                         "invoice_unit_price": line.unit_price,
-                        "order_unit_price": match["unit_price"],
+                        "order_unit_price": match.order_line["unit_price"],
                         "price_increase_percent": percent_above(
-                            line.unit_price, match["unit_price"]
+                            line.unit_price, match.order_line["unit_price"]
                         ),
                     }
                 )
         return {
+            "vendor_id": order["vendor_id"],
             "lines": lines,
             "invoice_items_without_a_clear_match": self._unmatched(matches, order_lines),
             "freight": self.invoice.freight or Decimal(0),

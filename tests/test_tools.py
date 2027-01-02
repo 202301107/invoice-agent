@@ -69,6 +69,45 @@ def test_find_vendor_by_misspelled_name_and_notice_another_bank_account(conn):
     assert candidates[0]["tax_id_matches"] is None
     assert candidates[0]["bank_account_matches"] is False
     assert candidates[1]["name_score"] < 50
+    assert [c["name_match"] for c in candidates] == ["similar", "different", "different"]
+
+
+def test_a_vendor_that_only_looks_similar_is_visible(conn):
+    """Without a tax number, only the name can show that this may be another company."""
+    tools = tools_for(conn, "dev-29", vendor_name="Pelluna Textile LLP", tax_id=None)
+    result = tools.find_vendor("Pelluna Textile LLP")
+    best = result["candidates"][0]
+    assert result["printed_name"] == "Pelluna Textile LLP"
+    assert (best["name_match"], best["tax_id_matches"]) == ("similar", None)
+    assert best["name"] != result["printed_name"]
+
+    exact = tools.find_vendor(best["name"])["candidates"][0]
+    assert (exact["name_match"], exact["name_score"]) == ("exact", 100)
+
+
+def test_every_item_match_says_exact_or_similar_with_its_score(conn):
+    tools = tools_for(conn, "dev-30")
+    lines = tools.compare_invoice_to_po("PO-4794")["lines"]
+    for line in lines:
+        same_text = line["invoice_item"].lower() == line["order_item"].lower()
+        assert line["match"] == ("exact" if same_text else "similar")
+        assert 70 <= line["match_score"] <= 100
+    wanted = [[line[key] for key in ("invoice_item", "match", "match_score")] for line in lines]
+    receipts = tools.get_goods_receipts("PO-4794")
+    order = tools.find_purchase_order("V-07", "PO-4794")["orders"][0]
+    for result in (receipts, order):
+        found = result["matched_items"]
+        assert [
+            [m[key] for key in ("invoice_item", "match", "match_score")] for m in found
+        ] == wanted
+
+
+def test_an_order_of_another_vendor_is_visible(conn):
+    """The invoice is from V-10, but these tools accept any order, so they say whose it is."""
+    tools = tools_for(conn, "dev-01")
+    for tool in (tools.compare_invoice_to_po, tools.get_goods_receipts):
+        assert tool("PO-5367")["vendor_id"] == "V-10"
+        assert tool("PO-8106")["vendor_id"] == "V-07"
 
 
 def test_find_order_by_its_number(conn):

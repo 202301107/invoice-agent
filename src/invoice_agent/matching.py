@@ -83,6 +83,16 @@ def clear_winner(scores: Sequence[int]) -> int | None:
     return scores.index(ranked[0])
 
 
+def match_kind(a: str, b: str, score: int) -> str:
+    """Say "exact" only when the text is the same apart from capitals and spaces.
+
+    A high score is not enough: "Cap screw 6mm" scores 95 against "Clamp screw 6mm".
+    """
+    if "".join(a.lower().split()) == "".join(b.lower().split()):
+        return "exact"
+    return "similar" if score >= CLEAR_SCORE else "different"
+
+
 def compare_numbers(a: str, b: str) -> str:
     """Say how two invoice numbers differ."""
     if a == b:

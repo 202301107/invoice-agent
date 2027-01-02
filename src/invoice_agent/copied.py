@@ -13,6 +13,9 @@ from invoice_agent.pdf_text import SEPARATOR
 # A value must stand alone, so "DEL/315" and "DEL" are not found in "DEL/3155".
 BEFORE = r"(?<![^\s(:#])"
 AFTER = r"(?=[.,;:)]*(?:\s|$))"
+# An ID may contain a space, so "JTH" fails when the invoice says "JTH 3164". More of the ID
+# follows if the next word in the same column has a digit, or is a few capitals at its end.
+NO_MORE_ID = r"(?![ \t]+(?:[-/][ \t]*)?(?:[^\s|]*\d|[A-Z]{1,3}[ \t]*(?:$| \|)))"
 # A note must be a whole line or column. Only a one-word heading such as "Notes:" may be missing.
 LINE_START = r"(?:^|(?<=\| ))(?:\w+:\s*)?"
 LINE_END = r"(?=\s*$| \|)"
@@ -30,6 +33,10 @@ def same(a: str, b: str) -> bool:
 
 def stands_alone(value: str, text: str) -> bool:
     return re.search(BEFORE + any_spacing(value) + AFTER, text) is not None
+
+
+def is_whole_id(value: str, text: str) -> bool:
+    return re.search(BEFORE + any_spacing(value) + NO_MORE_ID + AFTER, text, re.M) is not None
 
 
 def is_description(value: str, row_number: int, text: str) -> bool:
@@ -71,9 +78,10 @@ def not_printed(invoice: Invoice, text: str) -> list[str]:
         if not found:
             missing.append(f"- {field}: {str(value)!r} is not printed on the invoice like this")
 
-    for field in ("vendor_name", "tax_id", "bank_account", "invoice_number", "po_number"):
+    need(stands_alone(invoice.vendor_name, text), "vendor_name", invoice.vendor_name)
+    for field in ("tax_id", "bank_account", "invoice_number", "po_number"):
         value = getattr(invoice, field)
-        need(value is None or stands_alone(value, text), field, value)
+        need(value is None or is_whole_id(value, text), field, value)
     need(invoice.note is None or is_note(invoice.note, text), "note", invoice.note)
 
     numbers = printed_numbers(invoice, text)

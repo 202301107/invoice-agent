@@ -4,7 +4,13 @@ import pytest
 
 from generator.files import load_answers, load_records
 from generator.verify import match_lines
-from invoice_agent.matching import clear_winner, compare_numbers, item_score, name_score
+from invoice_agent.matching import (
+    clear_winner,
+    compare_numbers,
+    item_score,
+    match_kind,
+    name_score,
+)
 from invoice_agent.models import Invoice
 from invoice_agent.tools import match_items
 
@@ -19,7 +25,7 @@ def test_every_dev_item_is_matched_to_the_right_order_line():
         expected = [order_line for _, order_line in match_lines(row["invoice"], order_lines)]
         found = match_items(Invoice.model_validate(row["invoice"]), order_lines)
         total += len(expected)
-        right += sum(a is b for a, b in zip(found, expected, strict=True))
+        right += sum(a.order_line is b for a, b in zip(found, expected, strict=True))
     assert (right, total) == (72, 72)
 
 
@@ -49,6 +55,20 @@ def test_same_item_written_differently(written, ours):
 )
 def test_a_different_or_unclear_item_is_never_a_match(written, other):
     assert clear_winner([item_score(written, other)]) is None
+
+
+@pytest.mark.parametrize(
+    ("written", "ours", "kind"),
+    [
+        ("steel rod 12 MM", "Steel rod 12mm", "exact"),
+        ("Cap screw 6mm", "Clamp screw 6mm", "similar"),  # a known weak point: it scores 95
+        ("12mm steel rod", "Steel rod 12mm", "similar"),  # scores 100
+        ("Steel rod 12cm", "Steel rod 12mm", "similar"),  # scores 100, because units are ignored
+        ("Glue", "Hammer", "different"),
+    ],
+)
+def test_only_the_same_text_is_called_exact(written, ours, kind):
+    assert match_kind(written, ours, item_score(written, ours)) == kind
 
 
 def test_two_close_candidates_are_not_a_clear_match():

@@ -94,6 +94,32 @@ def test_a_changed_or_shortened_name_or_id_fails(field, value):
 
 
 @pytest.mark.parametrize(
+    ("printed", "cut"),
+    [
+        ("JTH 3164", "JTH"),
+        ("JTH / 3164", "JTH"),
+        ("JTH - 3164", "JTH"),
+        ("2026 JTH/3164", "2026"),
+        ("JTH 3164 A", "JTH 3164"),  # one extra letter can be the sign of a duplicate
+    ],
+)
+@pytest.mark.parametrize("field", ["invoice_number", "po_number", "tax_id", "bank_account"])
+def test_an_id_cut_at_a_space_fails(field, printed, cut):
+    text = TEXT.replace(getattr(GOOD, field), printed)
+    assert not_printed(GOOD.model_copy(update={field: printed}), text) == []
+    failed = not_printed(GOOD.model_copy(update={field: cut}), text)
+    assert [message.split(":")[0] for message in failed] == [f"- {field}"]
+
+
+@pytest.mark.parametrize(
+    "after",
+    [" | 2026-11-03", "\n3164 Main Road", " dated today", ", 3 pages", " GSTIN: FAKE-GSTIN-1", "."],
+)
+def test_an_id_may_be_followed_by_something_else(after):
+    assert not_printed(GOOD, TEXT.replace("DEL/3155", "DEL/3155" + after)) == []
+
+
+@pytest.mark.parametrize(
     ("field", "value"),
     [
         ("goods_value", "20000.90"),
