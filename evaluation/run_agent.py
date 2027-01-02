@@ -1,7 +1,8 @@
-"""Run the agent on dev invoices, score it, and measure what it used.
+"""Run the agent or the one-prompt system on dev invoices, score it, and measure what it used.
 
 python -m evaluation.run_agent --run pilot-1 --cases dev-07 dev-08 dev-04
 python -m evaluation.run_agent --run pilot-1 --cases dev-07 --score-only   make no requests
+python -m evaluation.run_agent --system one_prompt --run b-pilot-1
 
 It uses the saved extraction results. Each finished run is saved at once, with all its steps, and
 is not repeated. An invoice that was cut off halfway starts again from the beginning.
@@ -28,19 +29,27 @@ from invoice_agent.config import ROOT, LLMSettings, load_llm_settings
 from invoice_agent.db import connect, connect_readonly
 from invoice_agent.llm import LLM
 from invoice_agent.models import Invoice
+from invoice_agent.one_prompt import LOOKUP_VERSION, PROMPT_TEXT, OnePrompt
+from invoice_agent.one_prompt import PROMPT_ID as ONE_PROMPT_ID
 from invoice_agent.quota import StopRun
 from invoice_agent.retrieval import load_passages
 from invoice_agent.run_log import RunLog, read_run
 
-FOLDER = ROOT / "results" / "dev" / "agent"
+FOLDER = ROOT / "results" / "dev"
+SYSTEMS = {"agent": Agent, "one_prompt": OnePrompt}
 DEV_CASES = 30
 
 
-def result_path(run: str, model: str, case_id: str) -> Path:
-    return FOLDER / run / model.split("/")[-1] / f"{case_id}.json"
+def result_path(run: str, model: str, case_id: str, system: str = "agent") -> Path:
+    return FOLDER / system / run / model.split("/")[-1] / f"{case_id}.json"
 
 
-def run_settings(settings: LLMSettings, model: str) -> dict:
+def run_settings(settings: LLMSettings, model: str, system: str = "agent") -> dict:
+    one_prompt = {
+        "system": "one_prompt",
+        "prompt_id": ONE_PROMPT_ID,
+        "lookup_version": LOOKUP_VERSION,
+    }
     return {
         "provider": settings.provider,
         "model": model,
@@ -49,7 +58,7 @@ def run_settings(settings: LLMSettings, model: str) -> dict:
         "rules_version": RULES_VERSION,
         "extraction_model": settings.extraction_model,
         "extraction_run": EXTRACTION_RUN,
-    }
+    } | (one_prompt if system == "one_prompt" else {})
 
 
 def check_settings(folder: Path, settings: dict) -> None:
@@ -62,16 +71,16 @@ def check_settings(folder: Path, settings: dict) -> None:
             )
 
 
-def run_case(llm: LLM, run: str, model: str, case_id: str) -> None:
-    path = result_path(run, model, case_id)
-    settings = run_settings(llm.settings, model)
+def run_case(llm: LLM, run: str, model: str, case_id: str, system: str = "agent") -> None:
+    path = result_path(run, model, case_id, system)
+    settings = run_settings(llm.settings, model, system)
     check_settings(path.parent, settings)
     if path.exists():
         return
     facts = load_result(EXTRACTION_RUN, llm.settings.extraction_model, case_id)["invoice"]
     with connect_readonly() as conn, connect() as writer:
         log = RunLog(writer, run, case_id, settings)
-        Agent(llm, model, conn, Invoice.model_validate(facts), log).run()
+        SYSTEMS[system](llm, model, conn, Invoice.model_validate(facts), log).run()
         write_json(path, read_run(writer, log.run_id))
     print(f"  {case_id} saved as run {log.run_id}", flush=True)
 
@@ -153,6 +162,22 @@ def review(run: dict, answer: dict) -> dict:
             p for p in run["policy_ids"] if owners.get(p, vendor_id) != vendor_id
         ],
     }
+
+
+def case_row(run: dict, answer: dict) -> dict:
+    """One run next to the right answer."""
+    return {
+        "case_id": answer["case_id"],
+        "case_type": answer["case_type"],
+        "needs_vendor_policy": answer["needs_vendor_policy"],
+        "decision": run["decision"],
+        "expected_decision": answer["decision"],
+        "issue_codes": run["issue_codes"],
+        "expected_codes": answer["issue_codes"],
+        "policy_ids": run["policy_ids"],
+        "expected_policies": answer["policy_ids"],
+        "forced_reason": run["forced_reason"],
+    } | review(run, answer)
 
 
 def policy_score(cases: list[dict]) -> dict:
@@ -253,6 +278,7 @@ def main() -> None:
     settings = load_llm_settings()
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True, help="name of the run, such as pilot-1")
+    parser.add_argument("--system", choices=SYSTEMS, default="agent")
     parser.add_argument("--cases", nargs="+", help="only these dev cases, such as dev-07")
     parser.add_argument("--model", default=settings.agent_model)
     parser.add_argument("--score-only", action="store_true", help="make no requests")
@@ -264,34 +290,26 @@ def main() -> None:
         raise SystemExit(f"Not dev cases: {', '.join(sorted(set(case_ids) - set(answers)))}")
     if not args.score_only:
         llm = LLM()
-        check_provider(FOLDER / args.run, settings.provider)
+        folder = FOLDER / args.system / args.run
+        check_provider(folder, settings.provider)
+        if args.system == "one_prompt":  # so that every version of its prompt can be read later
+            check_settings(
+                result_path(args.run, args.model, "x", args.system).parent,
+                run_settings(settings, args.model, args.system),
+            )
+            write_json(folder / "prompt.json", json.loads(PROMPT_TEXT))
         for case_id in case_ids:
             try:
-                run_case(llm, args.run, args.model, case_id)
+                run_case(llm, args.run, args.model, case_id, args.system)
             except StopRun as error:
                 raise SystemExit(str(error)) from error
 
-    cases, runs = [], {}
+    runs = {}
     for case_id in case_ids:
-        path = result_path(args.run, args.model, case_id)
-        run, answer = json.loads(path.read_text(encoding="utf-8")), answers[case_id]
-        runs[case_id] = run
-        cases.append(
-            {
-                "case_id": case_id,
-                "case_type": answer["case_type"],
-                "needs_vendor_policy": answer["needs_vendor_policy"],
-                "decision": run["decision"],
-                "expected_decision": answer["decision"],
-                "issue_codes": run["issue_codes"],
-                "expected_codes": answer["issue_codes"],
-                "policy_ids": run["policy_ids"],
-                "expected_policies": answer["policy_ids"],
-                "forced_reason": run["forced_reason"],
-            }
-            | review(run, answer)
-        )
-    file = result_path(args.run, args.model, "summary")
+        path = result_path(args.run, args.model, case_id, args.system)
+        runs[case_id] = json.loads(path.read_text(encoding="utf-8"))
+    cases = [case_row(run, answers[case_id]) for case_id, run in runs.items()]
+    file = result_path(args.run, args.model, "summary", args.system)
     summary = {
         "score": score(cases),
         "special_cases": special_cases(cases),

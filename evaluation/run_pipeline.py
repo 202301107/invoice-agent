@@ -9,6 +9,7 @@ shows which mistakes come from the extraction. It makes no LLM requests.
 
 import argparse
 import json
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
@@ -74,7 +75,9 @@ def run(answers: list[dict], facts: list[dict | None]) -> list[dict]:
     with connect_readonly() as conn:
         for row, fact in zip(answers, facts, strict=True):
             invoice = Invoice.model_validate(fact) if fact else None
+            started = time.perf_counter()
             result = run_pipeline(invoice, InvoiceTools(conn, invoice))
+            seconds = round(time.perf_counter() - started, 1)  # nearly all of it is the database
             cases.append(
                 {
                     "case_id": row["case_id"],
@@ -86,6 +89,7 @@ def run(answers: list[dict], facts: list[dict | None]) -> list[dict]:
                     "expected_codes": row["issue_codes"],
                     "reasons": result.reasons,
                     "forced_reason": result.forced_reason,
+                    "seconds": seconds,
                 }
             )
     return cases

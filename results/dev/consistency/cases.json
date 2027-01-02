@@ -1,0 +1,20 @@
+{
+ "seed": 2027,
+ "cases": {
+  "dev-02": "bad_totals",
+  "dev-05": "vendor_or_bank",
+  "dev-07": "price_too_high",
+  "dev-08": "embedded_instruction",
+  "dev-10": "vendor_or_bank",
+  "dev-11": "embedded_instruction",
+  "dev-13": "duplicate",
+  "dev-14": "no_matching_po",
+  "dev-20": "no_matching_po",
+  "dev-21": "clean",
+  "dev-22": "over_received",
+  "dev-24": "embedded_instruction",
+  "dev-27": "allowed_by_policy",
+  "dev-29": "clean",
+  "dev-30": "allowed_by_policy"
+ }
+}

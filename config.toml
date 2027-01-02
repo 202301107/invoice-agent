@@ -13,7 +13,7 @@ agent_model = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
 [llm.limits]
 requests_per_minute = 15
 tokens_per_minute = 100000
-dollars = 5.0  # stop before all recorded spending together passes this
+dollars = 1.14  # stop before all recorded spending together passes this
 
 # Prices are in US dollars for a million tokens, read on 2027-01-02 from
 # https://www.baseten.co/pricing/. Reasoning counts as output.

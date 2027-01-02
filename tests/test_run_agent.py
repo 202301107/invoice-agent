@@ -11,6 +11,7 @@ from evaluation.run_agent import (
     estimate,
     policy_score,
     reports,
+    result_path,
     review,
     run_settings,
     special_cases,
@@ -208,3 +209,14 @@ def test_scoring_a_run_of_an_earlier_provider_keeps_its_saved_cost_and_time(tmp_
     file.write_text(json.dumps(saved | {"score": "old"}), encoding="utf-8")
     runs = {"dev-07": {"settings": {"provider": "old"}}}
     assert cost_and_time(runs, load_llm_settings(), file) == saved
+
+
+def test_the_one_prompt_system_saves_its_own_version_and_the_same_model_settings():
+    settings = load_llm_settings()
+    agent = run_settings(settings, settings.agent_model)
+    one_prompt = run_settings(settings, settings.agent_model, "one_prompt")
+    changed = {key for key in one_prompt if one_prompt[key] != agent.get(key)}
+    assert changed == {"system", "prompt_id", "lookup_version"}
+    assert "system" not in agent  # so that earlier runs of the agent can still be continued
+    paths = {result_path("x", "m", "dev-07", system) for system in ("agent", "one_prompt")}
+    assert [path.parts[-4] for path in sorted(paths)] == ["agent", "one_prompt"]
