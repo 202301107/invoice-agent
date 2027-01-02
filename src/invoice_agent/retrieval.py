@@ -81,8 +81,9 @@ def closest_passages(
 ) -> list[dict]:
     """The passages closest in meaning to the question, from the policies that can apply.
 
-    Another vendor's contract is never returned. The filter is in the query, so nothing the
-    model writes can switch it off.
+    The query returns general rules and the contract of this vendor_id only. But the model chooses
+    the vendor_id, so a wrong one returns another vendor's contract. The filter cannot notice
+    that. evaluation/run_agent.py reports every run that cites such a contract.
     """
     if vendor_id is not None:
         row = conn.execute("SELECT name FROM vendors WHERE vendor_id = %s", [vendor_id]).fetchone()

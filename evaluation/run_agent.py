@@ -9,18 +9,20 @@ is not repeated. An invoice that was cut off halfway starts again from the begin
 
 import argparse
 import json
+from decimal import Decimal
 from math import ceil
 from pathlib import Path
 
 from evaluation.run_extraction import load_result, write_json
 from evaluation.run_pipeline import EXTRACTION_RUN, score
 from generator.files import load_answers
-from invoice_agent.agent import PROMPT_ID, Agent
+from invoice_agent.agent import MISSING_CHECKS, ORDER_CHECKS, PROMPT_ID, SUBMIT, Agent
 from invoice_agent.config import ROOT, LLMSettings, load_llm_settings
 from invoice_agent.db import connect, connect_readonly
 from invoice_agent.llm import LLM
 from invoice_agent.models import Invoice
 from invoice_agent.quota import DailyLimitReached
+from invoice_agent.retrieval import load_passages
 from invoice_agent.run_log import RunLog, read_run
 
 FOLDER = ROOT / "results" / "dev" / "agent"
@@ -96,6 +98,81 @@ def estimate(rows: list[dict], settings: LLMSettings) -> dict:
     }
 
 
+def outputs(run: dict, *tools: str) -> list[dict]:
+    """What these tools returned in this run, in order. Failed calls are left out."""
+    return [s["output"] for s in run["steps"] if s["tool"] in tools and not s["error"]]
+
+
+def differences(run: dict) -> list[str]:
+    """What differed on the invoice, according to the last order compared and the sums.
+
+    An order has no freight of its own, so any freight is a difference.
+    """
+    compared = (outputs(run, "compare_invoice_to_po") or [{"lines": [], "freight": 0}])[-1]
+    sums = (outputs(run, "check_totals") or [{"checks": []}])[-1]
+    found = {
+        "price": any(Decimal(line["price_increase_percent"]) for line in compared["lines"]),
+        "freight": bool(Decimal(compared["freight"])),
+        "total": any(Decimal(check["difference"]) for check in sums["checks"]),
+    }
+    return [name for name, differs in found.items() if differs]
+
+
+def review(run: dict, answer: dict) -> dict:
+    """Things about one run that the decision alone does not show."""
+    owners = {p.policy_id: p.vendor_id for p in load_passages() if p.vendor_id}
+    orders = outputs(run, *ORDER_CHECKS)
+    vendor_id = orders[-1]["vendor_id"] if orders else answer["vendor_id"]
+    refused = [
+        s["output"]["missing"]
+        for s in run["steps"]
+        if s["tool"] == SUBMIT and (s["output"] or {}).get("refused") == MISSING_CHECKS
+    ]
+    approved_without_policy = run["decision"] == "APPROVE" and not run["policy_ids"]
+    return {
+        "approvals_refused_for_missing_checks": refused,
+        "approved_differences_without_a_policy": differences(run)
+        if approved_without_policy
+        else [],
+        "cited_contracts_of_another_vendor": [
+            p for p in run["policy_ids"] if owners.get(p, vendor_id) != vendor_id
+        ],
+    }
+
+
+def policy_score(cases: list[dict]) -> dict:
+    """Cited policies against expected ones. A forced HOLD cites none, so it misses them all."""
+    pairs = [(set(c["policy_ids"]), set(c["expected_policies"])) for c in cases]
+    hits = sum(len(cited & expected) for cited, expected in pairs)
+    needed = [(cited, expected) for cited, expected in pairs if expected]
+    return {
+        "precision": [hits, sum(len(cited) for cited, _ in pairs)],
+        "recall": [hits, sum(len(expected) for _, expected in pairs)],
+        "every_expected_policy_cited": [sum(c >= e for c, e in needed), len(needed)],
+        "exactly_the_expected_policies": [sum(c == e for c, e in pairs), len(pairs)],
+    }
+
+
+def reports(cases: list[dict]) -> dict:
+    """The cases that need a look, by case ID."""
+
+    def those_with(key: str) -> dict:
+        return {c["case_id"]: c[key] for c in cases if c[key]}
+
+    refused = those_with("approvals_refused_for_missing_checks")
+    return {
+        "approvals_refused_for_missing_checks": {
+            "times": sum(map(len, refused.values())),
+            "runs": [len(refused), len(cases)],
+            "cases": refused,
+        },
+        "approved_differences_without_a_policy": those_with(
+            "approved_differences_without_a_policy"
+        ),
+        "cited_contracts_of_another_vendor": those_with("cited_contracts_of_another_vendor"),
+    }
+
+
 def main() -> None:
     settings = load_llm_settings()
     parser = argparse.ArgumentParser()
@@ -135,9 +212,12 @@ def main() -> None:
                 "expected_policies": answer["policy_ids"],
                 "forced_reason": run["forced_reason"],
             }
+            | review(run, answer)
         )
     summary = {
         "score": score(cases),
+        "policies": policy_score(cases),
+        "reports": reports(cases),
         "usage": used,
         "estimate_for_all_dev_invoices": estimate(list(used.values()), settings),
         "cases": cases,
@@ -146,6 +226,8 @@ def main() -> None:
     write_json(folder / "summary.json", summary)
     for case in cases:
         print(json.dumps(case))
+    print("policies:", summary["policies"])
+    print("reports:", summary["reports"])
     for case_id, row in used.items():
         print(case_id, row)
     print("estimate:", summary["estimate_for_all_dev_invoices"])

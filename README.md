@@ -39,6 +39,7 @@ This development invoice should be held for two reasons. The visitor chairs cost
 3. **Check the copy.** Every name, ID, item, note and number must be printed on the invoice. If not, the model gets one retry. If it fails again, the invoice goes to a person. This step never checks sums.
 4. **Look up and compare.** Six tools find the vendor and the order, and compare prices, quantities, totals and past invoices. All arithmetic is done in Python with `Decimal`. The tools report facts, not verdicts, and use a database login that can only read. Every item and vendor match is marked "exact" or "similar" and shows its score.
 5. **Decide.** For now, a fixed pipeline runs every check in the same order with the general limits. It is the baseline that the agent has to beat.
+6. **Or let the agent decide.** The model chooses which check comes next and looks up the rules itself. Our code refuses an APPROVE until the vendor, the order, duplicates, sums, prices and deliveries have all been checked, and tells the model what is missing. It may HOLD at any time.
 
 Items are matched to the order without a list of known aliases. The method compares words in any order, accepts abbreviations, and never matches two different sizes. If there is no clear match, the tool says so.
 

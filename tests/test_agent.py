@@ -11,7 +11,7 @@ from invoice_agent.agent import MAX_STEPS, TOOLS, Agent, Submission, question
 from invoice_agent.config import ROOT
 from invoice_agent.llm import Reply, ToolCall
 from invoice_agent.models import Invoice
-from invoice_agent.tools import InvoiceTools
+from invoice_agent.tools import InvoiceTools, ToolError
 
 CASES = {row["case_id"]: row for row in load_answers("dev")}
 
@@ -70,11 +70,31 @@ def run(*replies: Reply, conn=None, facts: Invoice | None = None) -> tuple:
 
 
 TOTALS = ("check_totals", {})
+ALL_CHECKS = {
+    "find_vendor": {"name": "x", "tax_id": None},
+    "find_purchase_order": {"vendor_id": "V-01", "po_number": None},
+    "check_duplicate": {"vendor_id": "V-01"},
+    "check_totals": {},
+    "get_goods_receipts": {"po_id": "PO-1"},
+    "compare_invoice_to_po": {"po_id": "PO-1"},
+}
+
+
+@pytest.fixture
+def tools_succeed(monkeypatch):
+    """Every tool works, except for an order called PO-BAD."""
+
+    def call(self, name, arguments):
+        if getattr(arguments, "po_id", None) == "PO-BAD":
+            raise ToolError("There is no order 'PO-BAD'.")
+        return {"passages": [{"policy_id": "GEN-01", "text": "..."}]}
+
+    monkeypatch.setattr(Agent, "call_tool", call)
 
 
 def test_the_model_gets_each_result_and_ends_the_run_by_submitting():
-    result, llm, log = run(reply(TOTALS), reply(submit()))
-    assert (result.decision, result.forced_reason) == ("APPROVE", None)
+    result, llm, log = run(reply(TOTALS), reply(submit("HOLD")))
+    assert (result.decision, result.forced_reason) == ("HOLD", None)
     answer = llm.seen[1][-1]
     assert (answer["role"], answer["tool_call_id"]) == ("tool", "call-0")
     assert json.loads(answer["content"])["checks"]
@@ -84,7 +104,54 @@ def test_the_model_gets_each_result_and_ends_the_run_by_submitting():
         (2, "model", None),
         (2, "tool", "submit_recommendation"),
     ]
-    assert log.result["decision"] == "APPROVE"
+    assert log.result["decision"] == "HOLD"
+
+
+def test_approve_is_accepted_after_every_check(tools_succeed):
+    result, _, log = run(reply(*ALL_CHECKS.items()), reply(submit()))
+    assert (result.decision, result.forced_reason) == ("APPROVE", None)
+    assert log.rows[-1]["error"] is None
+
+
+def test_approve_without_checks_is_refused_and_the_agent_carries_on(tools_succeed):
+    """The same APPROVE is accepted once the checks are done. It is not a repeated call."""
+    result, llm, log = run(reply(submit()), reply(*ALL_CHECKS.items()), reply(submit()))
+    assert (result.decision, result.forced_reason) == ("APPROVE", None)
+    error = json.loads(llm.seen[1][-1]["content"])["error"]
+    assert all(name in error for name in ALL_CHECKS)
+    refused = log.rows[1]
+    assert refused["output"]["refused"] == "missing checks"
+    assert len(refused["output"]["missing"]) == 5  # the two order checks are one entry
+
+
+@pytest.mark.parametrize("left_out", ALL_CHECKS)
+def test_every_single_check_is_needed_for_an_approve(tools_succeed, left_out):
+    made = [(name, args) for name, args in ALL_CHECKS.items() if name != left_out]
+    result, _, log = run(reply(*made), reply(submit()), reply(submit("HOLD")))
+    assert (result.decision, result.forced_reason) == ("HOLD", None)
+    [missing] = [row["output"]["missing"] for row in log.rows if row.get("output", {}) and
+                 row["output"].get("refused")]  # fmt: skip
+    assert len(missing) == 1 and left_out in missing[0]
+
+
+def test_both_order_checks_must_be_for_the_same_order(tools_succeed):
+    made = ALL_CHECKS | {"compare_invoice_to_po": {"po_id": "PO-2"}}
+    last = ("compare_invoice_to_po", {"po_id": "PO-1"})
+    result, llm, _ = run(reply(*made.items()), reply(submit()), reply(last), reply(submit()))
+    error = json.loads(llm.seen[2][-1]["content"])["error"]
+    assert "compare_invoice_to_po for PO-1 or get_goods_receipts for PO-2" in error
+    assert (result.decision, result.forced_reason) == ("APPROVE", None)
+
+
+def test_a_check_that_failed_does_not_count(tools_succeed):
+    made = ALL_CHECKS | {"get_goods_receipts": {"po_id": "PO-BAD"}}
+    _, llm, _ = run(reply(*made.items()), reply(submit()), reply(submit("HOLD")))
+    assert "get_goods_receipts for PO-1" in llm.seen[2][-1]["content"]
+
+
+def test_hold_may_come_before_any_check():
+    result, _, _ = run(reply(submit("HOLD", ["UNKNOWN_VENDOR"])))
+    assert (result.decision, result.forced_reason) == ("HOLD", None)
 
 
 def test_repeating_a_call_is_a_forced_hold():
@@ -104,20 +171,17 @@ def test_running_out_of_steps_is_a_forced_hold():
 
 def test_the_last_step_may_still_submit():
     wrong = [reply(("find_vendor", {"name": str(i)})) for i in range(MAX_STEPS - 1)]
-    assert run(*wrong, reply(submit()))[0].forced_reason is None
+    assert run(*wrong, reply(submit("HOLD")))[0].forced_reason is None
 
 
-def test_citing_a_policy_it_never_read_is_a_forced_hold(monkeypatch):
-    def found(self, name, arguments):
-        return {"passages": [{"policy_id": "GEN-01", "text": "..."}]}
-
-    monkeypatch.setattr(Agent, "call_tool", found)
+def test_citing_a_policy_it_never_read_is_a_forced_hold(tools_succeed):
+    checks = reply(*ALL_CHECKS.items())
     search = reply(("search_policy", {"question": "price?", "vendor_id": None}))
     hold = submit("HOLD", ["PRICE_OVER_LIMIT"], ["GEN-01"])
     assert run(search, reply(hold))[0].policy_ids == ["GEN-01"]
 
     for invented in (["GEN-01", "VEN-02"], ["GEN-99"]):
-        result = run(search, reply(submit("APPROVE", policies=invented)))[0]
+        result = run(search, checks, reply(submit("APPROVE", policies=invented)))[0]
         assert result.decision == "HOLD"
         assert invented[-1] in result.forced_reason
 
@@ -135,23 +199,23 @@ def test_citing_a_policy_it_never_read_is_a_forced_hold(monkeypatch):
     ],
 )
 def test_wrong_input_is_explained_to_the_model_and_the_run_goes_on(call, message):
-    result, llm, log = run(reply(call), reply(submit()))
+    result, llm, log = run(reply(call), reply(submit("HOLD")))
     assert message in json.loads(llm.seen[1][-1]["content"])["error"]
     assert message in log.rows[1]["error"]
     assert result.forced_reason is None
 
 
 def test_a_reply_without_a_tool_call_or_a_rejected_one_gets_a_reminder():
-    result, llm, _ = run(reply(text="It looks fine."), reply(rejected=True), reply(submit()))
-    assert result.decision == "APPROVE"
+    result, llm, _ = run(reply(text="It looks fine."), reply(rejected=True), reply(submit("HOLD")))
+    assert (result.decision, result.forced_reason) == ("HOLD", None)
     assert [seen[-1]["role"] for seen in llm.seen] == ["user"] * 3
     assert "submit_recommendation" in llm.seen[1][-1]["content"]
 
 
 def test_submitting_together_with_another_call_is_refused():
-    """The model has not seen the result of the other call yet."""
-    result, llm, _ = run(reply(TOTALS, submit()), reply(submit("HOLD")))
-    assert result.decision == "HOLD"
+    """The model has not seen the other result yet. It may then send the same submission alone."""
+    result, llm, _ = run(reply(TOTALS, submit("HOLD")), reply(submit("HOLD")))
+    assert (result.decision, result.forced_reason) == ("HOLD", None)
     assert "of its own" in llm.seen[1][-1]["content"]
 
 

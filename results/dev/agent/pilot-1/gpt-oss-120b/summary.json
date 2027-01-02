@@ -42,6 +42,36 @@
    }
   }
  },
+ "policies": {
+  "precision": [
+   1,
+   1
+  ],
+  "recall": [
+   1,
+   1
+  ],
+  "every_expected_policy_cited": [
+   1,
+   1
+  ],
+  "exactly_the_expected_policies": [
+   1,
+   1
+  ]
+ },
+ "reports": {
+  "approvals_refused_for_missing_checks": {
+   "times": 0,
+   "runs": [
+    0,
+    1
+   ],
+   "cases": {}
+  },
+  "approved_differences_without_a_policy": {},
+  "cited_contracts_of_another_vendor": {}
+ },
  "usage": {
   "dev-07": {
    "requests": 8,
@@ -82,7 +112,10 @@
    "expected_policies": [
     "VEN-02"
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "approvals_refused_for_missing_checks": [],
+   "approved_differences_without_a_policy": [],
+   "cited_contracts_of_another_vendor": []
   }
  ]
 }
