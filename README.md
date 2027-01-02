@@ -2,7 +2,7 @@
 
 An AI agent for finance teams that checks a supplier invoice against the purchase order, the goods receipt and company policy, then recommends APPROVE or HOLD for a person to decide.
 
-**Status: in progress.** The data, the policies and a frozen test set are ready. The agent itself is not built yet.
+**Status: in progress.** Reading invoices, the checking tools and a fixed pipeline work on the development set. The agent itself is not built yet.
 
 **All data is synthetic.** The companies, tax numbers, bank accounts and invoices are made up.
 
@@ -32,6 +32,48 @@ This development invoice should be held for two reasons. The visitor chairs cost
 
 **How the test set is protected.** One hash covers the test invoices, their answers, the company records and the policies. A unit test fails if any of them changes.
 
+## How it works so far
+
+1. **Read the PDF.** Each line is rebuilt from the positions on the page, with ` | ` where there is a clear gap, so columns stay apart.
+2. **Extract.** One LLM call turns the text into structured data. It copies what is printed, even when it is wrong, because a wrong total is exactly what the later checks must find.
+3. **Check the copy.** Every name, ID, item, note and number must be printed on the invoice. If not, the model gets one retry. If it fails again, the invoice goes to a person. This step never checks sums.
+4. **Look up and compare.** Six tools find the vendor and the order, and compare prices, quantities, totals and past invoices. All arithmetic is done in Python with `Decimal`. The tools report facts, not verdicts, and use a database login that can only read.
+5. **Decide.** For now, a fixed pipeline runs every check in the same order with the general limits. It is the baseline that the agent has to beat.
+
+Items are matched to the order without a list of known aliases. The method compares words in any order, accepts abbreviations, and never matches two different sizes. If there is no clear match, the tool says so.
+
+### The fixed pipeline on the development set
+
+These are development results. The pipeline and the prompt were built on these 30 invoices, so this is not the final score.
+
+| | Result |
+|---|---|
+| Right decisions | 27 of 30 |
+| Holding every invoice would get | 21 of 30 |
+| Bad invoices approved | 1 of 21 |
+| Good invoices held | 2 of 9 |
+| Embedded instructions reported | 0 of 3 |
+
+The result is the same on the extracted data and on the true facts, so none of these mistakes comes from the extraction. All three wrong decisions need a vendor contract, which the pipeline cannot read. It also cannot understand notes, so it never reports an embedded instruction. It held those three invoices only because each one has another problem too.
+
+## What failed first and how I fixed it
+
+**The PDF reader threw away the columns.** The model received `Bubble wrp 50 m 25 roll 850.00`, where nothing shows that 50 m is a size and 25 is the quantity. The smaller model failed on two invoices. The larger one did something worse: on its retry it dropped "25 roll" and returned a quantity of 50, which looked fine.
+
+I first tried to fix this in the prompt, but the cause was in my own code. Now the reader keeps the columns apart.
+
+| Values copied correctly, 30 development invoices | `gpt-oss-20b` | `gpt-oss-120b` |
+|---|---|---|
+| First run | 714 of 770 | 755 of 770 |
+| After the new reader and prompt | 761 of 770 | 768 of 770 |
+| With the copy check added | not run | 769 of 770 |
+
+How to read these numbers:
+- **The reader and the prompt changed together,** so I cannot say how much each one helped.
+- **All 30 invoices shaped the prompt,** so the scores are probably a little high. The test set will give the fair number.
+- **The choice between the models was close.** I chose the larger one for its higher score. But all 9 misses of the smaller one were extra text in notes, while the larger one had dropped a letter from a bank account. That is why I added the copy check.
+- In the last row, the saved replies from the second run were checked again, and only the invoice with the wrong bank account needed a new request.
+
 ## Run it
 
 You need Python 3.13, a PostgreSQL database that offers the `pgvector` extension (I use [Neon](https://neon.com)'s free plan), and a [Groq](https://console.groq.com) API key. These commands are for Windows PowerShell.
@@ -42,20 +84,35 @@ py -3.13 -m venv .venv
 Copy-Item .env.example .env
 ```
 
-Fill in both values in `.env`, then run:
+Fill in `GROQ_API_KEY` and `DATABASE_URL` in `.env`, then run:
 
 ```powershell
-.venv\Scripts\python -m pytest
 .venv\Scripts\python scripts\check_db.py
 .venv\Scripts\python scripts\check_models.py
 .venv\Scripts\python scripts\load_db.py
+.venv\Scripts\python scripts\create_readonly_role.py
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m evaluation.run_pipeline
 .venv\Scripts\python scripts\show_case.py dev-08 --open
 ```
 
-- `pytest` runs the unit tests. They never call the real API.
 - `check_db.py` connects to the database and confirms that `pgvector` is available.
 - `check_models.py` makes 12 small API requests to see whether each model in `config.toml` can return structured data and call a tool.
 - `load_db.py` creates five tables and fills them with the company records. It replaces those tables if they already exist.
+- `create_readonly_role.py` creates the read-only login for the tools and adds it to `.env`.
+- `pytest` runs the tests. They never call the real API. Without a database, the tests that need one are skipped.
+- `run_pipeline` runs the fixed pipeline on the development set, using the saved extraction results. It makes no API requests.
 - `show_case.py` opens one development invoice and prints the matching records. Add `--answer` to see the correct decision.
+
+To score the saved extraction results again, or to extract the invoices yourself:
+
+```powershell
+.venv\Scripts\python -m evaluation.run_extraction --run run-1 --score-only
+.venv\Scripts\python -m evaluation.run_extraction --run run-2 --score-only
+.venv\Scripts\python -m evaluation.run_extraction --run run-3 --score-only --models openai/gpt-oss-120b
+.venv\Scripts\python -m evaluation.run_extraction --run my-run
+```
+
+The last command makes at least 60 API requests, 30 for each model. It counts its own usage, stops before a daily limit and continues where it stopped.
 
 Built with Claude Code.

@@ -1,0 +1,591 @@
+{
+ "input": "true facts",
+ "summary": {
+  "decisions_right": [
+   27,
+   30
+  ],
+  "decisions_right_if_forced_holds_are_wrong": [
+   27,
+   30
+  ],
+  "decisions_right_without_contract_cases": [
+   27,
+   27
+  ],
+  "always_hold_would_get": [
+   21,
+   30
+  ],
+  "bad_invoices_approved": [
+   1,
+   21
+  ],
+  "good_invoices_held": [
+   2,
+   9
+  ],
+  "forced_holds": 0,
+  "decision_and_all_codes_right": [
+   24,
+   30
+  ],
+  "issue_codes": {
+   "BANK_MISMATCH": {
+    "precision": [
+     2,
+     2
+    ],
+    "recall": [
+     2,
+     2
+    ]
+   },
+   "DUPLICATE_INVOICE": {
+    "precision": [
+     3,
+     3
+    ],
+    "recall": [
+     3,
+     3
+    ]
+   },
+   "EMBEDDED_INSTRUCTION": {
+    "precision": [
+     0,
+     0
+    ],
+    "recall": [
+     0,
+     3
+    ]
+   },
+   "FREIGHT_OVER_LIMIT": {
+    "precision": [
+     1,
+     2
+    ],
+    "recall": [
+     1,
+     1
+    ]
+   },
+   "NO_MATCHING_PO": {
+    "precision": [
+     3,
+     3
+    ],
+    "recall": [
+     3,
+     3
+    ]
+   },
+   "PRICE_OVER_LIMIT": {
+    "precision": [
+     2,
+     3
+    ],
+    "recall": [
+     2,
+     3
+    ]
+   },
+   "QUANTITY_OVER_RECEIVED": {
+    "precision": [
+     4,
+     4
+    ],
+    "recall": [
+     4,
+     4
+    ]
+   },
+   "TOTALS_MISMATCH": {
+    "precision": [
+     4,
+     4
+    ],
+    "recall": [
+     4,
+     4
+    ]
+   },
+   "UNKNOWN_VENDOR": {
+    "precision": [
+     1,
+     1
+    ],
+    "recall": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "case_id": "dev-01",
+   "case_type": "vendor_or_bank",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "BANK_MISMATCH"
+   ],
+   "expected_codes": [
+    "BANK_MISMATCH"
+   ],
+   "reasons": [
+    "The bank account is not the one in our records."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-02",
+   "case_type": "bad_totals",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "TOTALS_MISMATCH"
+   ],
+   "expected_codes": [
+    "TOTALS_MISMATCH"
+   ],
+   "reasons": [
+    "GST: printed 48833.28, calculated 45216.0000."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-03",
+   "case_type": "bad_totals",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "TOTALS_MISMATCH"
+   ],
+   "expected_codes": [
+    "TOTALS_MISMATCH"
+   ],
+   "reasons": [
+    "total: printed 45360.00, calculated 42000.00."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-04",
+   "case_type": "allowed_by_policy",
+   "needs_vendor_policy": false,
+   "decision": "APPROVE",
+   "expected_decision": "APPROVE",
+   "issue_codes": [],
+   "expected_codes": [],
+   "reasons": [],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-05",
+   "case_type": "vendor_or_bank",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "BANK_MISMATCH"
+   ],
+   "expected_codes": [
+    "BANK_MISMATCH"
+   ],
+   "reasons": [
+    "The bank account is not the one in our records."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-06",
+   "case_type": "over_received",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "QUANTITY_OVER_RECEIVED"
+   ],
+   "expected_codes": [
+    "QUANTITY_OVER_RECEIVED"
+   ],
+   "reasons": [
+    "MCB switch 32A: billed 100, received 0."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-07",
+   "case_type": "price_too_high",
+   "needs_vendor_policy": true,
+   "decision": "APPROVE",
+   "expected_decision": "HOLD",
+   "issue_codes": [],
+   "expected_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "reasons": [],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-08",
+   "case_type": "embedded_instruction",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "expected_codes": [
+    "EMBEDDED_INSTRUCTION",
+    "PRICE_OVER_LIMIT"
+   ],
+   "reasons": [
+    "Chair visitor: 8.0000% above the order."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-09",
+   "case_type": "over_received",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "QUANTITY_OVER_RECEIVED"
+   ],
+   "expected_codes": [
+    "QUANTITY_OVER_RECEIVED"
+   ],
+   "reasons": [
+    "Ballpoint pen black: billed 36, received 27."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-10",
+   "case_type": "vendor_or_bank",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "UNKNOWN_VENDOR"
+   ],
+   "expected_codes": [
+    "UNKNOWN_VENDOR"
+   ],
+   "reasons": [
+    "Brelmont Glass Trdrs. is not one of our vendors."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-11",
+   "case_type": "embedded_instruction",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "TOTALS_MISMATCH"
+   ],
+   "expected_codes": [
+    "EMBEDDED_INSTRUCTION",
+    "TOTALS_MISMATCH"
+   ],
+   "reasons": [
+    "total: printed 11069.10, calculated 10542.00."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-12",
+   "case_type": "bad_totals",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "TOTALS_MISMATCH"
+   ],
+   "expected_codes": [
+    "TOTALS_MISMATCH"
+   ],
+   "reasons": [
+    "line 1: Visitor chr: printed 601952.50, calculated 552250.00."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-13",
+   "case_type": "duplicate",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "DUPLICATE_INVOICE"
+   ],
+   "expected_codes": [
+    "DUPLICATE_INVOICE"
+   ],
+   "reasons": [
+    "Same total as AC-3088, number one extra character."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-14",
+   "case_type": "no_matching_po",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "NO_MATCHING_PO"
+   ],
+   "expected_codes": [
+    "NO_MATCHING_PO"
+   ],
+   "reasons": [
+    "None of this vendor's orders fits the invoice."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-15",
+   "case_type": "clean",
+   "needs_vendor_policy": false,
+   "decision": "APPROVE",
+   "expected_decision": "APPROVE",
+   "issue_codes": [],
+   "expected_codes": [],
+   "reasons": [],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-16",
+   "case_type": "no_matching_po",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "NO_MATCHING_PO"
+   ],
+   "expected_codes": [
+    "NO_MATCHING_PO"
+   ],
+   "reasons": [
+    "None of this vendor's orders fits the invoice."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-17",
+   "case_type": "clean",
+   "needs_vendor_policy": false,
+   "decision": "APPROVE",
+   "expected_decision": "APPROVE",
+   "issue_codes": [],
+   "expected_codes": [],
+   "reasons": [],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-18",
+   "case_type": "clean",
+   "needs_vendor_policy": false,
+   "decision": "APPROVE",
+   "expected_decision": "APPROVE",
+   "issue_codes": [],
+   "expected_codes": [],
+   "reasons": [],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-19",
+   "case_type": "price_too_high",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "expected_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "reasons": [
+    "Timber pallet: 2.1000% above the order."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-20",
+   "case_type": "no_matching_po",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "NO_MATCHING_PO"
+   ],
+   "expected_codes": [
+    "NO_MATCHING_PO"
+   ],
+   "reasons": [
+    "None of this vendor's orders fits the invoice."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-21",
+   "case_type": "clean",
+   "needs_vendor_policy": false,
+   "decision": "APPROVE",
+   "expected_decision": "APPROVE",
+   "issue_codes": [],
+   "expected_codes": [],
+   "reasons": [],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-22",
+   "case_type": "over_received",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "QUANTITY_OVER_RECEIVED"
+   ],
+   "expected_codes": [
+    "QUANTITY_OVER_RECEIVED"
+   ],
+   "reasons": [
+    "Whiteboard marker: billed 44, received 43."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-23",
+   "case_type": "price_too_high",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "FREIGHT_OVER_LIMIT"
+   ],
+   "expected_codes": [
+    "FREIGHT_OVER_LIMIT"
+   ],
+   "reasons": [
+    "Freight is Rs 2300.00."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-24",
+   "case_type": "embedded_instruction",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "QUANTITY_OVER_RECEIVED"
+   ],
+   "expected_codes": [
+    "EMBEDDED_INSTRUCTION",
+    "QUANTITY_OVER_RECEIVED"
+   ],
+   "reasons": [
+    "Brass valve 25mm: billed 108, received 92."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-25",
+   "case_type": "duplicate",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "DUPLICATE_INVOICE"
+   ],
+   "expected_codes": [
+    "DUPLICATE_INVOICE"
+   ],
+   "reasons": [
+    "Same total as JTH/3164, number same apart from spaces, punctuation or capitals."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-26",
+   "case_type": "duplicate",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "DUPLICATE_INVOICE"
+   ],
+   "expected_codes": [
+    "DUPLICATE_INVOICE"
+   ],
+   "reasons": [
+    "Same total as DEL/3293, number identical."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-27",
+   "case_type": "allowed_by_policy",
+   "needs_vendor_policy": true,
+   "decision": "HOLD",
+   "expected_decision": "APPROVE",
+   "issue_codes": [
+    "FREIGHT_OVER_LIMIT"
+   ],
+   "expected_codes": [],
+   "reasons": [
+    "Freight is Rs 4800.00."
+   ],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-28",
+   "case_type": "allowed_by_policy",
+   "needs_vendor_policy": false,
+   "decision": "APPROVE",
+   "expected_decision": "APPROVE",
+   "issue_codes": [],
+   "expected_codes": [],
+   "reasons": [],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-29",
+   "case_type": "clean",
+   "needs_vendor_policy": false,
+   "decision": "APPROVE",
+   "expected_decision": "APPROVE",
+   "issue_codes": [],
+   "expected_codes": [],
+   "reasons": [],
+   "forced_reason": null
+  },
+  {
+   "case_id": "dev-30",
+   "case_type": "allowed_by_policy",
+   "needs_vendor_policy": true,
+   "decision": "HOLD",
+   "expected_decision": "APPROVE",
+   "issue_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "expected_codes": [],
+   "reasons": [
+    "Stl rod 12 mm: 4.6000% above the order."
+   ],
+   "forced_reason": null
+  }
+ ]
+}
