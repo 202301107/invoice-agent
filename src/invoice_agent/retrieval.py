@@ -112,10 +112,22 @@ def with_vendor(question: str, name: str) -> str:
 
 
 def search_policy(conn: psycopg.Connection, question: str, vendor_id: str | None = None) -> dict:
-    """The tool: the top 3 passages from the general rules and this vendor's own contract."""
+    """The tool: the top 3 passages from the general rules and this vendor's own contract.
+
+    It also says whether the vendor has a contract at all. Otherwise the model cannot tell "there
+    is none" from "it was not in the top 3". Without a vendor_id the answer is unknown: None.
+    """
     if not question.strip():
         raise ToolError("The question is empty. Ask what you need to know about one rule.")
     passages = closest_passages(conn, question, vendor_id)
     if not passages:
         raise RuntimeError("policy_chunks is empty. Run scripts/embed_policies.py.")
-    return {"passages": [{"policy_id": p["policy_id"], "text": p["content"]} for p in passages]}
+    has_contract = None
+    if vendor_id is not None:
+        has_contract = conn.execute(
+            "SELECT EXISTS (SELECT 1 FROM policy_chunks WHERE vendor_id = %s)", [vendor_id]
+        ).fetchone()[0]
+    return {
+        "vendor_has_own_contract": has_contract,
+        "passages": [{"policy_id": p["policy_id"], "text": p["content"]} for p in passages],
+    }

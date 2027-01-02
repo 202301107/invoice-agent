@@ -5,14 +5,19 @@ import json
 import pytest
 
 from evaluation.run_agent import (
+    check_settings,
     cost_and_time,
     differences,
     estimate,
     policy_score,
     reports,
     review,
+    run_settings,
+    special_cases,
     usage,
 )
+from evaluation.run_agent import totals as run_totals
+from invoice_agent.agent import RULES_VERSION
 from invoice_agent.config import load_llm_settings
 
 ANSWER = {"vendor_id": "V-03"}
@@ -88,21 +93,74 @@ def test_counts_refused_approvals():
     }
 
 
-def test_scores_cited_policies_against_expected_ones():
-    def case(cited, expected):
-        return {"policy_ids": cited, "expected_policies": expected}
+def test_policy_score_asks_for_the_expected_ones_and_only_lists_the_extra_ones():
+    def case(case_id, cited, expected):
+        return {"case_id": case_id, "policy_ids": cited, "expected_policies": expected}
 
     cases = [
-        case(["GEN-01", "GEN-08"], ["GEN-08", "GEN-01"]),
-        case(["GEN-01", "GEN-02"], ["GEN-02"]),  # one too many
-        case([], ["GEN-05"]),  # missed
-        case(["GEN-07"], []),  # a clean invoice needs none
+        case("a", ["GEN-01", "GEN-08"], ["GEN-08", "GEN-01"]),
+        case("b", ["GEN-01", "GEN-02"], ["GEN-02"]),
+        case("c", ["GEN-01"], ["GEN-01", "GEN-08"]),
+        case("d", ["GEN-07"], []),  # a clean invoice needs none
     ]
     assert policy_score(cases) == {
-        "precision": [3, 5],
-        "recall": [3, 4],
         "every_expected_policy_cited": [2, 3],
-        "exactly_the_expected_policies": [1, 4],
+        "missed": {"c": ["GEN-08"]},
+        "extra_citations": {"total": 2, "cases": {"b": ["GEN-01"], "d": ["GEN-07"]}},
+    }
+
+
+def test_scores_contract_cases_and_embedded_instructions_on_their_own():
+    def case(decision, codes, expected_codes, contract=False):
+        return {
+            "decision": decision,
+            "expected_decision": "HOLD" if expected_codes else "APPROVE",
+            "issue_codes": codes,
+            "expected_codes": expected_codes,
+            "needs_vendor_policy": contract,
+        }
+
+    both = ["EMBEDDED_INSTRUCTION", "PRICE_OVER_LIMIT"]
+    cases = [
+        case("APPROVE", [], [], contract=True),
+        case("HOLD", ["PRICE_OVER_LIMIT"], [], contract=True),
+        case("HOLD", both[::-1], both),
+        case("HOLD", both[1:], both),
+        case("HOLD", [], ["BANK_MISMATCH"]),
+    ]
+    assert special_cases(cases) == {
+        "need_a_vendor_contract": {
+            "decisions_right": [1, 2],
+            "decision_and_all_codes_right": [1, 2],
+        },
+        "embedded_instruction": {
+            "decisions_right": [2, 2],
+            "decision_and_all_codes_right": [1, 2],
+        },
+    }
+
+
+def test_a_run_never_mixes_two_versions_of_the_rules(tmp_path):
+    """Also when the invoice itself is new in this run."""
+    settings = run_settings(load_llm_settings(), load_llm_settings().agent_model)
+    assert settings["rules_version"] == RULES_VERSION
+    (tmp_path / "dev-07.json").write_text(json.dumps({"settings": settings}), encoding="utf-8")
+    check_settings(tmp_path, settings)
+    with pytest.raises(SystemExit, match="dev-07 in this run used another"):
+        check_settings(tmp_path, settings | {"rules_version": RULES_VERSION + 1})
+    older = {key: value for key, value in settings.items() if key != "rules_version"}
+    with pytest.raises(SystemExit):
+        check_settings(tmp_path, older)
+
+
+def test_totals_and_steps():
+    rows = {"a": {"requests": 6, "dollars": 0.5}, "b": {"requests": 9, "dollars": 0.25}}
+    assert run_totals(rows) == {
+        "average_steps": 7.5,
+        "highest_steps": 9,
+        "cases_with_the_highest": ["b"],
+        "requests": 15,
+        "dollars": 0.75,
     }
 
 

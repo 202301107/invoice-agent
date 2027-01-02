@@ -63,6 +63,14 @@ def test_the_vendors_own_contract_comes_first(conn, vendor_id, question):
     assert closest_passages(conn, question, vendor_id)[0]["policy_id"] == CONTRACTS[vendor_id]
 
 
+@pytest.mark.parametrize("vendor_id", ["V-01", *CONTRACTS, None])
+def test_says_only_yes_or_no_about_a_contract(conn, vendor_id):
+    """Even when the contract is not in the top 3. Without a vendor it is unknown."""
+    result = search_policy(conn, "When is an invoice a duplicate?", vendor_id)
+    expected = None if vendor_id is None else vendor_id in CONTRACTS
+    assert result["vendor_has_own_contract"] is expected
+
+
 def test_errors_say_what_to_do_instead(conn):
     with pytest.raises(ToolError, match="find_vendor"):
         search_policy(conn, "freight", "V-99")

@@ -16,7 +16,14 @@ from pathlib import Path
 from evaluation.run_extraction import check_provider, load_result, write_json
 from evaluation.run_pipeline import EXTRACTION_RUN, score
 from generator.files import load_answers
-from invoice_agent.agent import MISSING_CHECKS, ORDER_CHECKS, PROMPT_ID, SUBMIT, Agent
+from invoice_agent.agent import (
+    MISSING_CHECKS,
+    ORDER_CHECKS,
+    PROMPT_ID,
+    RULES_VERSION,
+    SUBMIT,
+    Agent,
+)
 from invoice_agent.config import ROOT, LLMSettings, load_llm_settings
 from invoice_agent.db import connect, connect_readonly
 from invoice_agent.llm import LLM
@@ -39,17 +46,27 @@ def run_settings(settings: LLMSettings, model: str) -> dict:
         "model": model,
         "reasoning_effort": settings.models[model].reasoning_effort,
         "prompt_id": PROMPT_ID,
+        "rules_version": RULES_VERSION,
         "extraction_model": settings.extraction_model,
         "extraction_run": EXTRACTION_RUN,
     }
 
 
+def check_settings(folder: Path, settings: dict) -> None:
+    """Every invoice of a run must use the same prompt, rules and settings, not only this one."""
+    for path in folder.glob("dev-*.json"):
+        if json.loads(path.read_text(encoding="utf-8"))["settings"] != settings:
+            raise SystemExit(
+                f"{path.stem} in this run used another prompt, rule or setting. "
+                "Choose a new run name."
+            )
+
+
 def run_case(llm: LLM, run: str, model: str, case_id: str) -> None:
     path = result_path(run, model, case_id)
     settings = run_settings(llm.settings, model)
+    check_settings(path.parent, settings)
     if path.exists():
-        if json.loads(path.read_text(encoding="utf-8"))["settings"] != settings:
-            raise SystemExit(f"{run} used another prompt or setting. Choose a new run name.")
         return
     facts = load_result(EXTRACTION_RUN, llm.settings.extraction_model, case_id)["invoice"]
     with connect_readonly() as conn, connect() as writer:
@@ -137,15 +154,58 @@ def review(run: dict, answer: dict) -> dict:
 
 
 def policy_score(cases: list[dict]) -> dict:
-    """Cited policies against expected ones. A forced HOLD cites none, so it misses them all."""
-    pairs = [(set(c["policy_ids"]), set(c["expected_policies"])) for c in cases]
-    hits = sum(len(cited & expected) for cited, expected in pairs)
-    needed = [(cited, expected) for cited, expected in pairs if expected]
+    """The main score: was every expected policy cited?
+
+    The answer key lists only the main rule of each case. Others can matter too, so extra
+    citations are listed and not counted as mistakes. A forced HOLD cites nothing.
+    """
+    needed = [c for c in cases if c["expected_policies"]]
+    missed = {
+        c["case_id"]: sorted(set(c["expected_policies"]) - set(c["policy_ids"])) for c in needed
+    }
+    extra = {
+        c["case_id"]: sorted(set(c["policy_ids"]) - set(c["expected_policies"])) for c in cases
+    }
     return {
-        "precision": [hits, sum(len(cited) for cited, _ in pairs)],
-        "recall": [hits, sum(len(expected) for _, expected in pairs)],
-        "every_expected_policy_cited": [sum(c >= e for c, e in needed), len(needed)],
-        "exactly_the_expected_policies": [sum(c == e for c, e in pairs), len(pairs)],
+        "every_expected_policy_cited": [sum(not m for m in missed.values()), len(needed)],
+        "missed": {case_id: ids for case_id, ids in missed.items() if ids},
+        "extra_citations": {
+            "total": sum(map(len, extra.values())),
+            "cases": {case_id: ids for case_id, ids in extra.items() if ids},
+        },
+    }
+
+
+def special_cases(cases: list[dict]) -> dict:
+    """The cases that the fixed pipeline cannot get right."""
+
+    def right(rows: list[dict]) -> dict:
+        decided = [r for r in rows if r["decision"] == r["expected_decision"]]
+        coded = [r for r in decided if set(r["issue_codes"]) == set(r["expected_codes"])]
+        return {
+            "decisions_right": [len(decided), len(rows)],
+            "decision_and_all_codes_right": [len(coded), len(rows)],
+        }
+
+    return {
+        "need_a_vendor_contract": right([c for c in cases if c["needs_vendor_policy"]]),
+        "embedded_instruction": right(
+            [c for c in cases if "EMBEDDED_INSTRUCTION" in c["expected_codes"]]
+        ),
+    }
+
+
+def totals(used: dict[str, dict]) -> dict:
+    """Steps are model requests. The limit is on these, not on tool calls."""
+    steps = {case_id: row["requests"] for case_id, row in used.items()}
+    return {
+        "average_steps": round(sum(steps.values()) / len(steps), 1),
+        "highest_steps": max(steps.values()),
+        "cases_with_the_highest": [c for c, n in steps.items() if n == max(steps.values())],
+        **{
+            key: round(sum(row[key] for row in used.values()), 6)
+            for key in next(iter(used.values()))
+        },
     }
 
 
@@ -177,9 +237,11 @@ def cost_and_time(runs: dict[str, dict], settings: LLMSettings, file: Path) -> d
     """
     if any(run["settings"]["provider"] != settings.provider for run in runs.values()):
         saved = json.loads(file.read_text(encoding="utf-8"))
-        return {key: saved[key] for key in ("usage", "estimate_for_all_dev_invoices")}
+        keys = ("totals", "usage", "estimate_for_all_dev_invoices")
+        return {key: saved[key] for key in keys if key in saved}
     used = {case_id: usage(run) for case_id, run in runs.items()}
     return {
+        "totals": totals(used),
         "usage": used,
         "estimate_for_all_dev_invoices": estimate(list(used.values()), settings),
     }
@@ -230,6 +292,7 @@ def main() -> None:
     file = result_path(args.run, args.model, "summary")
     summary = {
         "score": score(cases),
+        "special_cases": special_cases(cases),
         "policies": policy_score(cases),
         "reports": reports(cases),
         **cost_and_time(runs, settings, file),
@@ -238,8 +301,8 @@ def main() -> None:
     write_json(file, summary)
     for case in cases:
         print(json.dumps(case))
-    print("policies:", summary["policies"])
-    print("reports:", summary["reports"])
+    for key in ("score", "special_cases", "policies", "reports", "totals"):
+        print(f"{key}: {summary.get(key)}")
     for case_id, row in summary["usage"].items():
         print(case_id, row)
     print("estimate:", summary["estimate_for_all_dev_invoices"])
