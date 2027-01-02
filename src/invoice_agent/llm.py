@@ -1,21 +1,24 @@
 """A thin wrapper around the LLM provider. The rest of the code uses only this file.
 
-It keeps to the limits, waits when the provider says so, and retries when the provider fails.
+It keeps to the limits and the budget, records the cost of every request, and retries when the
+provider is busy or fails.
 """
 
 import json
 import time
 from dataclasses import dataclass
 
-from openai import APIConnectionError, APIStatusError, BadRequestError, OpenAI, RateLimitError
+from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI, RateLimitError
 
 from invoice_agent.config import ROOT, get_secret, load_llm_settings
-from invoice_agent.quota import DailyLimitReached, Quota
+from invoice_agent.quota import Quota, StopRun
 
 USAGE_FILE = ROOT / "usage.jsonl"
-RETRY_WAITS = [5, 20, 60]  # seconds before each new try when the provider fails
-LONGEST_WAIT = 300  # a longer retry-after means that a daily limit ran out
+RETRY_WAITS = [5, 20, 60]  # seconds before each new try when the provider is busy or fails
+LONGEST_WAIT = 300  # do not sit and wait longer than this. Stop, and continue later.
 REPLY_TOKENS = 1500  # room to leave for the reply when pacing
+MAX_REPLY_TOKENS = 16_000  # reasoning included. It also caps what one request can cost.
+TIMEOUT = 240  # seconds. Long enough for a full reply at about 70 tokens a second.
 
 
 @dataclass(frozen=True)
@@ -29,13 +32,33 @@ class ToolCall:
 class Reply:
     text: str | None
     tool_calls: list[ToolCall]
-    input_tokens: int
+    input_tokens: int  # cached ones included
     cached_tokens: int
-    output_tokens: int
+    output_tokens: int  # reasoning included
     seconds: float
-    rate_limits: dict[str, str]
-    rejected: bool = False  # the provider refused the model's JSON and reported no token counts
-    reasoning: str | None = None  # what the model wrote while thinking, for the run log
+    dollars: float
+    reasoning: str | None = None  # what the model wrote while thinking
+    cut_off: bool = False  # it reached MAX_REPLY_TOKENS, so it may be incomplete
+
+
+def assistant_message(reply: Reply) -> dict:
+    """The model's own reply, as it has to be sent back in the next request.
+
+    The reasoning goes back too, so that the model remembers why it made its tool calls.
+    """
+    message = {"role": "assistant", "content": reply.text or ""}
+    if reply.reasoning:
+        message["reasoning_content"] = reply.reasoning
+    if reply.tool_calls:
+        message["tool_calls"] = [
+            {
+                "id": call.id,
+                "type": "function",
+                "function": {"name": call.name, "arguments": call.arguments},
+            }
+            for call in reply.tool_calls
+        ]
+    return message
 
 
 class LLM:
@@ -47,7 +70,7 @@ class LLM:
             base_url=self.settings.base_url,
             api_key=get_secret(self.settings.api_key_env),
             max_retries=0,
-            timeout=60,
+            timeout=TIMEOUT,
         )
 
     def chat(
@@ -59,12 +82,13 @@ class LLM:
     ) -> Reply:
         """Ask the model once. Pass tools or a JSON schema, not both."""
         if tools and schema:
-            raise ValueError("The provider cannot combine tools with structured output.")
+            raise ValueError("We have not checked tools together with structured output.")
 
         request = {
             "model": model,
             "messages": messages,
-            "reasoning_effort": self.settings.reasoning_effort,
+            "reasoning_effort": self.settings.models[model].reasoning_effort,
+            "max_tokens": MAX_REPLY_TOKENS,
         }
         if tools:
             request["tools"] = tools
@@ -74,67 +98,71 @@ class LLM:
                 "json_schema": {"name": "output", "strict": True, "schema": schema},
             }
 
-        # About 4 characters per token. An estimate is enough, because it only sets the pace.
-        tokens_needed = len(json.dumps(request)) // 4 + REPLY_TOKENS
-        start = time.perf_counter()
-        try:
-            raw, seconds = self._send(request, tokens_needed)
-        except BadRequestError as error:
-            # The model wrote bad JSON or called a tool that does not exist. Even strict mode
-            # sometimes fails. This is a bad reply for the caller to handle, not a broken request.
-            if "failed_generation" not in (error.body or {}):
-                raise
-            self.quota.record(model, tokens_needed, error.response.headers, "rejected JSON")
-            text = error.body["failed_generation"]
-            return Reply(text, [], 0, 0, 0, time.perf_counter() - start, {}, rejected=True)
+        raw, seconds = self._send(request)
         response = raw.parse()
-        message = response.choices[0].message
-        details = response.usage.prompt_tokens_details
+        choice, usage = response.choices[0], response.usage
+        details = usage.prompt_tokens_details
         cached_tokens = (details.cached_tokens or 0) if details else 0
-        # Cached tokens do not count towards the limits.
-        counted = response.usage.prompt_tokens - cached_tokens + response.usage.completion_tokens
-        self.quota.record(model, counted, raw.headers)
+        dollars = self.settings.models[model].cost(
+            usage.prompt_tokens, cached_tokens, usage.completion_tokens
+        )
+        self._record(model, usage.prompt_tokens + usage.completion_tokens, dollars, raw.headers)
         return Reply(
-            text=message.content,
+            text=choice.message.content,
             tool_calls=[
                 ToolCall(call.id, call.function.name, call.function.arguments)
-                for call in message.tool_calls or []
+                for call in choice.message.tool_calls or []
             ],
-            input_tokens=response.usage.prompt_tokens,
+            input_tokens=usage.prompt_tokens,
             cached_tokens=cached_tokens,
-            output_tokens=response.usage.completion_tokens,
+            output_tokens=usage.completion_tokens,
             seconds=seconds,
-            reasoning=getattr(message, "reasoning", None),
-            rate_limits={k: v for k, v in raw.headers.items() if k.startswith("x-ratelimit-")},
+            dollars=dollars,
+            reasoning=getattr(choice.message, "reasoning_content", None),
+            cut_off=choice.finish_reason == "length",
         )
 
-    def _send(self, request: dict, tokens_needed: int):
+    def _record(self, model: str, tokens: int, dollars: float, headers, error=None) -> None:
+        self.quota.record(self.settings.provider, model, tokens, dollars, headers, error)
+
+    def _send(self, request: dict):
         """Send a request, with waits and retries. The time covers only the try that worked."""
         model = request["model"]
+        # About 4 characters per token. An estimate is enough for the pace and the budget.
+        tokens = len(json.dumps(request)) // 4
+        highest_cost = self.settings.models[model].cost(tokens, 0, MAX_REPLY_TOKENS)
         waits = iter(RETRY_WAITS)
         while True:
-            self.quota.wait_for_room(model, tokens_needed)
+            self.quota.wait_for_room(model, tokens + REPLY_TOKENS, highest_cost)
             start = time.perf_counter()
             try:
                 raw = self.client.chat.completions.with_raw_response.create(**request)
                 return raw, time.perf_counter() - start
-            except BadRequestError:
-                raise  # our request or the model's JSON is wrong, so the caller must handle it
-            except (APIConnectionError, APIStatusError) as error:
-                status = getattr(error, "status_code", "no connection")
-                self.quota.record(model, 0, {}, str(status))
+            except APITimeoutError:
+                # We may still pay for it and never learn how much, so count the most it can be.
+                self._record(model, tokens + MAX_REPLY_TOKENS, highest_cost, {}, "timeout")
                 wait = next(waits, None)
-                if isinstance(error, RateLimitError):
-                    retry_after = float(error.response.headers.get("retry-after", 60))
+                if wait is None:
+                    raise
+            except APIConnectionError:
+                self._record(model, 0, 0, {}, "no connection")
+                wait = next(waits, None)
+                if wait is None:
+                    raise
+            except APIStatusError as error:
+                headers = error.response.headers
+                self._record(model, 0, 0, headers, str(error.status_code))
+                if error.status_code < 500 and not isinstance(error, RateLimitError):
+                    raise  # our request is wrong, so sending it again cannot help
+                wait = next(waits, None)
+                if wait is None:
+                    raise  # out of tries
+                if "retry-after" in headers:  # it may be missing, and then our own waits apply
+                    retry_after = float(headers["retry-after"])
                     if retry_after > LONGEST_WAIT:
-                        raise DailyLimitReached(
+                        raise StopRun(
                             f"The provider says to wait {retry_after:.0f} seconds for {model}. "
                             "Run this again later to continue."
                         ) from error
-                    if wait is not None:
-                        wait = retry_after + 1
-                elif isinstance(error, APIStatusError) and error.status_code < 500:
-                    raise  # our request is wrong, so sending it again cannot help
-                if wait is None:
-                    raise  # out of tries
-                self.quota.sleep(wait)
+                    wait = retry_after + 1
+            self.quota.sleep(wait)

@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from openai import APIError
 
-from invoice_agent.llm import LLM, Reply
+from invoice_agent.llm import LLM, Reply, assistant_message
 
 INVOICE = """Tax Invoice
 Banyan Test Traders
@@ -62,7 +62,8 @@ TOOL = {
 def describe(reply: Reply) -> str:
     return (
         f"{reply.input_tokens} in ({reply.cached_tokens} cached), "
-        f"{reply.output_tokens} out, {reply.seconds:.1f}s"
+        f"{reply.output_tokens} out, {reply.seconds:.1f}s, ${reply.dollars:.6f}, "
+        f"reasoning {'received' if reply.reasoning else 'NOT RECEIVED'}"
     )
 
 
@@ -75,7 +76,10 @@ def check_extraction(llm: LLM, model: str) -> str:
 
 
 def check_tool_call(llm: LLM, model: str) -> str:
-    """One full round trip: the model calls the tool, we answer, it uses the answer."""
+    """One full round trip: the model calls the tool, we answer, it uses the answer.
+
+    The reasoning of the first reply goes back with it, as in the agent.
+    """
     messages = [{"role": "user", "content": "How many steel rods were delivered for PO-1001?"}]
     first = llm.chat(model, messages, tools=[TOOL])
     if len(first.tool_calls) != 1:
@@ -85,16 +89,7 @@ def check_tool_call(llm: LLM, model: str) -> str:
         return f"FAIL: wrong call {call.name}({call.arguments})"
 
     messages += [
-        {
-            "role": "assistant",
-            "tool_calls": [
-                {
-                    "id": call.id,
-                    "type": "function",
-                    "function": {"name": call.name, "arguments": call.arguments},
-                }
-            ],
-        },
+        assistant_message(first),
         {
             "role": "tool",
             "tool_call_id": call.id,
@@ -103,7 +98,8 @@ def check_tool_call(llm: LLM, model: str) -> str:
     ]
     second = llm.chat(model, messages, tools=[TOOL])
     used_answer = "17" in (second.text or "")
-    return f"{'PASS' if used_answer else 'FAIL: ignored the tool result'} | {describe(second)}"
+    result = "PASS" if used_answer else "FAIL: ignored the tool result"
+    return f"{result} | first: {describe(first)} | second: {describe(second)}"
 
 
 def check_two_calls(llm: LLM, model: str) -> str:
@@ -113,7 +109,7 @@ def check_two_calls(llm: LLM, model: str) -> str:
 
 
 def check_model(llm: LLM, model: str) -> str:
-    lines = [model]
+    lines = [f"{model}, reasoning effort: {llm.settings.models[model].reasoning_effort}"]
     for name, check in [
         ("strict extraction", check_extraction),
         ("tool round trip", check_tool_call),
@@ -131,11 +127,12 @@ def main() -> None:
     llm = LLM()
     settings = llm.settings
     models = list(dict.fromkeys(settings.extraction_candidates + settings.agent_candidates))
-    print(f"Provider: {settings.provider}, reasoning effort: {settings.reasoning_effort}")
+    print(f"Provider: {settings.provider}")
     # Each model has its own rate limit, so the models can be checked at the same time.
     with ThreadPoolExecutor() as pool:
         for report in pool.map(lambda model: check_model(llm, model), models):
             print(f"\n{report}")
+    print(f"\nSpent so far, all requests together: ${llm.quota.spent():.4f}")
 
 
 if __name__ == "__main__":

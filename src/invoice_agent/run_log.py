@@ -94,6 +94,8 @@ def timeline(run: dict) -> str:
                 f"{row['seconds']:.1f}s"
             )
             reply = row["output"] or {}
+            if "dollars" in reply:
+                lines[-1] += f", ${reply['dollars']:.5f}"
             if reply.get("reasoning"):
                 lines.append(block("thinks", reply["reasoning"]))
             if reply.get("text"):

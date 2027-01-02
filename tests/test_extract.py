@@ -55,7 +55,7 @@ class FakeLLM:
 
     def chat(self, model, messages, tools=None, schema=None):
         self.requests.append(messages)
-        return Reply(self.replies.pop(0), [], 10, 0, 5, 0.1, {})
+        return Reply(self.replies.pop(0), [], 10, 0, 5, 0.1, 0.0)
 
 
 def test_wrong_sums_and_spelling_are_kept_without_a_retry():
@@ -91,16 +91,16 @@ def test_gives_up_after_the_second_bad_reply(bad):
     assert len(llm.requests) == 2
 
 
-def test_rejected_json_gets_one_retry_with_the_same_question():
+def test_a_reply_that_was_cut_off_gets_one_retry_with_the_same_question():
     llm = FakeLLM(PRINTED)
     good = llm.chat("fake", [])
     llm = FakeLLM()
-    answers = [replace(good, text="{", rejected=True), good]
+    answers = [replace(good, text="{", cut_off=True), good]
     llm.chat = lambda model, messages, schema: llm.requests.append(messages) or answers.pop(0)
     attempts = []
     result = extract_invoice(llm, "fake", TEXT, attempts.append)
     assert result.invoice is not None
-    assert [attempt.reply.rejected for attempt in attempts] == [True, False]
+    assert [attempt.reply.cut_off for attempt in attempts] == [True, False]
     assert llm.requests[0] == llm.requests[1]
 
 

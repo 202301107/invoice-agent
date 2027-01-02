@@ -2,7 +2,8 @@
 
 import pytest
 
-from evaluation.run_agent import differences, policy_score, reports, review
+from evaluation.run_agent import differences, estimate, policy_score, reports, review, usage
+from invoice_agent.config import load_llm_settings
 
 ANSWER = {"vendor_id": "V-03"}
 
@@ -92,4 +93,35 @@ def test_scores_cited_policies_against_expected_ones():
         "recall": [3, 4],
         "every_expected_policy_cited": [2, 3],
         "exactly_the_expected_policies": [1, 4],
+    }
+
+
+def test_cost_and_time_of_a_run_and_of_all_dev_invoices():
+    request = {
+        "kind": "model",
+        "tool": None,
+        "input_tokens": 9_000,
+        "cached_tokens": 4_000,
+        "output_tokens": 1_000,
+        "seconds": 2.0,
+        "output": {"dollars": 0.01},
+    }
+    used = usage(
+        {
+            "steps": [request, totals(), request],
+            "started_at": "2027-01-02 10:00:00+00:00",
+            "finished_at": "2027-01-02 10:00:30.500000+00:00",
+        }
+    )
+    assert (used["requests"], used["tool_calls"], used["dollars"]) == (2, 1, 0.02)
+    assert (used["model_seconds"], used["total_seconds"]) == (4.0, 30.5)
+    limits = load_llm_settings().limits
+    assert estimate([used, used], load_llm_settings()) == {
+        "invoices": 30,
+        "requests": 60,
+        "tokens": 600_000,
+        "minutes_by_requests": round(60 / limits.requests_per_minute, 1),
+        "minutes_by_tokens": round(600_000 / limits.tokens_per_minute, 1),
+        "minutes_like_these_runs": 15.2,
+        "dollars": 0.6,
     }

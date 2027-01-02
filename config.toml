@@ -2,26 +2,32 @@
 # To switch provider, change this file and add the new key to .env.
 
 [llm]
-provider = "groq"
-base_url = "https://api.groq.com/openai/v1"
-api_key_env = "GROQ_API_KEY"
-# Set explicitly because the default differs between models.
-reasoning_effort = "medium"
-extraction_model = "openai/gpt-oss-120b"  # chosen on the dev set
-extraction_candidates = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]
-agent_candidates = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
+provider = "baseten"
+base_url = "https://inference.baseten.co/v1"
+api_key_env = "BASETEN_API_KEY"
+# Chosen on the dev set with the earlier provider. The saved extraction results come from there.
+extraction_model = "openai/gpt-oss-120b"
+# The main model comes first.
+extraction_candidates = ["deepseek-ai/DeepSeek-V4.1-Flash-1214", "openai/gpt-oss-120b"]
+agent_candidates = ["deepseek-ai/DeepSeek-V4.1-Flash-1214", "openai/gpt-oss-120b"]
 
-# Free-plan limits. They apply to each model separately.
+# Limits of an unverified account. They apply to each model. Cached tokens count too.
 [llm.limits]
-requests_per_minute = 10
-requests_per_day = 100
-tokens_per_minute = 8000
-tokens_per_day = 200000
-stop_at = 0.9  # stop cleanly at this share of a daily limit
+requests_per_minute = 15
+tokens_per_minute = 100000
+dollars = 5.0  # stop before all recorded spending together passes this
 
-# Listed paid prices in US dollars for a million tokens, read on 2027-01-02 from
-# https://console.groq.com/docs/model/openai/gpt-oss-120b. Used only to estimate the cost.
-[llm.prices."openai/gpt-oss-120b"]
-input = 0.33
-cached = 0.17
-output = 0.71
+# Prices are in US dollars for a million tokens, read on 2027-01-02 from
+# https://www.baseten.co/pricing/. Reasoning counts as output.
+# Supported reasoning efforts: https://docs.baseten.co/inference/model-apis/reasoning
+[llm.models."deepseek-ai/DeepSeek-V4.1-Flash-1214"]
+reasoning_effort = "high"  # its default. "medium" is not in its list and would run as "high".
+input = 0.25
+cached = 0.005
+output = 1.00
+
+[llm.models."openai/gpt-oss-120b"]
+reasoning_effort = "medium"  # its default
+input = 0.10
+cached = 0.10  # no cached price is listed, so cached tokens are counted at the full price
+output = 0.50

@@ -20,13 +20,13 @@ def invoice(case_id: str = "dev-15", **changes) -> Invoice:
     return Invoice.model_validate(deepcopy(CASES[case_id]["invoice"]) | changes)
 
 
-def reply(*calls: tuple, text: str | None = None, rejected: bool = False) -> Reply:
+def reply(*calls: tuple, text: str | None = None, cut_off: bool = False) -> Reply:
     """Each call is (tool name, arguments). Arguments may be a dict or raw text."""
     made = [
         ToolCall(f"call-{i}", name, args if isinstance(args, str) else json.dumps(args))
         for i, (name, args) in enumerate(calls)
     ]
-    return Reply(text, made, 100, 0, 10, 0.5, {}, rejected=rejected, reasoning="hmm")
+    return Reply(text, made, 100, 0, 10, 0.5, 0.001, reasoning="hmm", cut_off=cut_off)
 
 
 def submit(decision: str = "APPROVE", codes=(), policies=()) -> tuple:
@@ -205,11 +205,43 @@ def test_wrong_input_is_explained_to_the_model_and_the_run_goes_on(call, message
     assert result.forced_reason is None
 
 
-def test_a_reply_without_a_tool_call_or_a_rejected_one_gets_a_reminder():
-    result, llm, _ = run(reply(text="It looks fine."), reply(rejected=True), reply(submit("HOLD")))
+def test_a_reply_without_a_tool_call_or_one_that_was_cut_off_gets_a_reminder():
+    result, llm, _ = run(
+        reply(text="It looks fine."), reply(TOTALS, cut_off=True), reply(submit("HOLD"))
+    )
     assert (result.decision, result.forced_reason) == ("HOLD", None)
     assert [seen[-1]["role"] for seen in llm.seen] == ["user"] * 3
     assert "submit_recommendation" in llm.seen[1][-1]["content"]
+
+
+def test_several_calls_in_one_reply_are_one_step_and_all_get_an_answer(tools_succeed):
+    """The step limit counts model requests. Every call is run, logged and answered in order."""
+    many = reply(*ALL_CHECKS.items())
+    result, llm, log = run(many, reply(submit()))
+    assert result.decision == "APPROVE"
+    *_, asked = [m for m in llm.seen[1] if m["role"] == "assistant"]
+    answers = [m["tool_call_id"] for m in llm.seen[1] if m["role"] == "tool"]
+    assert answers == [call["id"] for call in asked["tool_calls"]]
+    assert asked["reasoning_content"] == "hmm"
+    tools = [(row["step"], row["tool"]) for row in log.rows if row["kind"] == "tool"]
+    assert tools == [(1, name) for name in ALL_CHECKS] + [(2, "submit_recommendation")]
+
+
+def test_the_step_limit_holds_when_every_reply_has_several_calls(tools_succeed):
+    searches = [
+        reply(*[("search_policy", {"question": f"{i} {j}", "vendor_id": None}) for j in range(3)])
+        for i in range(MAX_STEPS)
+    ]
+    result, llm, log = run(*searches)
+    assert str(MAX_STEPS) in result.forced_reason
+    assert len(llm.seen) == MAX_STEPS
+    assert sum(row["kind"] == "tool" for row in log.rows) == 3 * MAX_STEPS
+
+
+def test_the_same_call_twice_in_one_reply_is_a_repeat(tools_succeed):
+    result, _, log = run(reply(TOTALS, TOTALS))
+    assert "repeated" in result.forced_reason
+    assert [row["error"] for row in log.rows[1:]] == [None, "Repeated call, not run."]
 
 
 def test_submitting_together_with_another_call_is_refused():

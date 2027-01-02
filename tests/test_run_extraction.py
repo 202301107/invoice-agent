@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from evaluation.run_extraction import compare
+from evaluation.run_extraction import check_provider, compare, write_json
 from generator.files import load_answers
 
 
@@ -46,3 +46,14 @@ def test_a_missing_or_extra_line_is_a_miss():
 def test_a_failed_extraction_scores_nothing_for_printed_values():
     invoice = load_answers("dev")[0]["invoice"]
     assert all(want != got for _, want, got in compare(invoice, None) if want is not None)
+
+
+@pytest.mark.parametrize("record", [{"provider": "old"}, {"settings": {"provider": "old"}}])
+def test_a_run_never_mixes_two_providers(tmp_path, record):
+    """Both providers have a model called gpt-oss-120b, so the folder names would be the same."""
+    check_provider(tmp_path / "not-made-yet", "new")
+    write_json(tmp_path / "gpt-oss-120b" / "dev-07.json", record)
+    write_json(tmp_path / "gpt-oss-120b" / "summary.json", {})
+    check_provider(tmp_path, "old")
+    with pytest.raises(SystemExit, match="results from old"):
+        check_provider(tmp_path, "new")

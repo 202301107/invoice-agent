@@ -13,19 +13,24 @@ ROOT = Path(__file__).resolve().parents[2]
 @dataclass(frozen=True)
 class Limits:
     requests_per_minute: int
-    requests_per_day: int
     tokens_per_minute: int
-    tokens_per_day: int
-    stop_at: float
+    dollars: float  # the budget for everything together
 
 
 @dataclass(frozen=True)
-class Price:
-    """US dollars for a million tokens on the paid plan. We pay nothing on the free one."""
+class Model:
+    """How to call a model, and its price in US dollars for a million tokens."""
 
+    reasoning_effort: str
     input: float
     cached: float
     output: float
+
+    def cost(self, input_tokens: int, cached_tokens: int, output_tokens: int) -> float:
+        """Dollars for one request. The cached tokens are part of the input tokens."""
+        new_tokens = input_tokens - cached_tokens
+        total = new_tokens * self.input + cached_tokens * self.cached + output_tokens * self.output
+        return total / 1_000_000
 
 
 @dataclass(frozen=True)
@@ -33,19 +38,18 @@ class LLMSettings:
     provider: str
     base_url: str
     api_key_env: str
-    reasoning_effort: str
     extraction_model: str
     extraction_candidates: list[str]
     agent_candidates: list[str]
     limits: Limits
-    prices: dict[str, Price]
+    models: dict[str, Model]
 
 
 def load_llm_settings() -> LLMSettings:
     with open(ROOT / "config.toml", "rb") as f:
         settings = tomllib.load(f)["llm"]
-    prices = {model: Price(**price) for model, price in settings["prices"].items()}
-    return LLMSettings(**settings | {"limits": Limits(**settings["limits"]), "prices": prices})
+    models = {name: Model(**values) for name, values in settings["models"].items()}
+    return LLMSettings(**settings | {"limits": Limits(**settings["limits"]), "models": models})
 
 
 def get_secret(name: str) -> str:

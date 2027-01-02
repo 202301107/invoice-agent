@@ -100,8 +100,8 @@ def problems(error: ValidationError) -> str:
 
 def check(reply: Reply, text: str) -> tuple[Invoice | None, str | None]:
     """The invoice, or what is wrong with the reply."""
-    if reply.rejected:
-        return None, "- reply: the provider rejected it as invalid JSON"
+    if reply.cut_off:
+        return None, "- reply: it was too long and was cut off"
     try:
         invoice = Invoice.model_validate_json(reply.text or "")
     except ValidationError as error:
@@ -128,7 +128,7 @@ def extract_invoice(
         save(Attempt(reply, error))
         if invoice:
             break
-        if not reply.rejected:  # a rejected reply gives us nothing to correct, so just ask again
+        if not reply.cut_off:  # half a reply gives us nothing to correct, so just ask again
             messages = question + [
                 {"role": "assistant", "content": reply.text or ""},
                 {"role": "user", "content": RETRY.format(error=error)},

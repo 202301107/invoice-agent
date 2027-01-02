@@ -71,6 +71,10 @@ The 12 policies are split into 19 passages. A small local model (`bge-small-en-v
 
 **The code adds the vendor's name to each question.** "What is the price tolerance for this vendor?" does not say who the vendor is. Without the name, the general 2% rule comes first and the vendor's stricter 0.5% contract is not in the top 3. Two of the 40 questions fail that way, and none fail with the name.
 
+### The model provider
+
+The extraction results in this README, and the first agent run on dev-07, were made on [Groq](https://groq.com)'s free plan. The project now uses Baseten. Both offer a model called `gpt-oss-120b`, so every result stores its provider, and a run refuses to mix two of them.
+
 ## What failed first and how I fixed it
 
 **The PDF reader threw away the columns.** The model received `Bubble wrp 50 m 25 roll 850.00`, where nothing shows that 50 m is a size and 25 is the quantity. The smaller model failed on two invoices. The larger one did something worse: on its retry it dropped "25 roll" and returned a quantity of 50, which looked fine.
@@ -91,7 +95,7 @@ How to read these numbers:
 
 ## Run it
 
-You need Python 3.13, a PostgreSQL database that offers the `pgvector` extension (I use [Neon](https://neon.com)'s free plan), and a [Groq](https://console.groq.com) API key. These commands are for Windows PowerShell.
+You need Python 3.13, a PostgreSQL database that offers the `pgvector` extension (I use [Neon](https://neon.com)'s free plan), and a [Baseten](https://www.baseten.co) API key. These commands are for Windows PowerShell.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -99,7 +103,7 @@ py -3.13 -m venv .venv
 Copy-Item .env.example .env
 ```
 
-Fill in `GROQ_API_KEY` and `DATABASE_URL` in `.env`, then run:
+Fill in `BASETEN_API_KEY` and `DATABASE_URL` in `.env`, then run:
 
 ```powershell
 .venv\Scripts\python scripts\check_db.py
@@ -114,7 +118,7 @@ Fill in `GROQ_API_KEY` and `DATABASE_URL` in `.env`, then run:
 ```
 
 - `check_db.py` connects to the database and confirms that `pgvector` is available.
-- `check_models.py` makes 12 small API requests to see whether each model in `config.toml` can return structured data and call a tool.
+- `check_models.py` makes 8 small API requests to see whether each model in `config.toml` can return structured data and call a tool. It costs less than one cent.
 - `load_db.py` creates all the tables and fills five of them with the company records. It replaces those five if they already exist, and keeps the others.
 - `create_readonly_role.py` creates the read-only login for the tools and adds it to `.env`.
 - `embed_policies.py` embeds the policies and stores them. The first time, it downloads the model (65 MB).
@@ -126,13 +130,13 @@ Fill in `GROQ_API_KEY` and `DATABASE_URL` in `.env`, then run:
 To score the saved extraction results again, or to extract the invoices yourself:
 
 ```powershell
-.venv\Scripts\python -m evaluation.run_extraction --run run-1 --score-only
-.venv\Scripts\python -m evaluation.run_extraction --run run-2 --score-only
+.venv\Scripts\python -m evaluation.run_extraction --run run-1 --score-only --models openai/gpt-oss-20b openai/gpt-oss-120b
+.venv\Scripts\python -m evaluation.run_extraction --run run-2 --score-only --models openai/gpt-oss-20b openai/gpt-oss-120b
 .venv\Scripts\python -m evaluation.run_extraction --run run-3 --score-only --models openai/gpt-oss-120b
 .venv\Scripts\python -m evaluation.run_extraction --run my-run
 ```
 
-The last command makes at least 60 API requests, 30 for each model. It counts its own usage, stops before a daily limit and continues where it stopped.
+The last command makes at least 60 API requests, 30 for each model. It records the cost of every request, stops before all spending together passes the budget in `config.toml`, and continues where it stopped.
 
 ## Limits
 
