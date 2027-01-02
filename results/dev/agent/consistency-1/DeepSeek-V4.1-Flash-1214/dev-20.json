@@ -1,0 +1,429 @@
+{
+ "run_id": 135,
+ "label": "consistency-1",
+ "invoice_ref": "dev-20",
+ "settings": {
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "provider": "baseten",
+  "prompt_id": "823ea7fc1c1f",
+  "rules_version": 4,
+  "extraction_run": "deepseek-1",
+  "extraction_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reasoning_effort": "high"
+ },
+ "started_at": "2027-01-02 18:53:07.543052+00:00",
+ "finished_at": "2027-01-02 18:53:21.458440+00:00",
+ "decision": "HOLD",
+ "issue_codes": [
+  "NO_MATCHING_PO"
+ ],
+ "policy_ids": [
+  "GEN-06"
+ ],
+ "explanation": "PO-7640 is not in our records, and no order of this vendor matches the invoice's goods value within 5% (closest is PO-8939 at ~22% away). Per GEN-06, this means holding with NO_MATCHING_PO, and the price/quantity checks do not apply. The tax number matches vendor V-01, so the misspelled name is not a problem and the bank account matches exactly. Totals all recalculate correctly with GST at 18%, no duplicate invoices were found, and the invoice note is just an ordinary payment term.",
+ "forced_reason": null,
+ "steps": [
+  {
+   "position": 1,
+   "step": 1,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Let me start by finding the vendor and looking at the invoice details. I need to check vendor, bank account, PO, etc.\n\nLet me make independent calls together: find_vendor, and check_totals, and check_duplicate (needs vendor_id though). Actually check_duplicate needs vendor_id from find_vendor. find_purchase_order needs vendor_id too. So first call find_vendor and check_totals (independent).\n\nLet me start.",
+    "text": "I'll start by looking up the vendor and checking the invoice's arithmetic.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-dfd834092c3d403a803b98d5098aec07",
+      "name": "find_vendor",
+      "arguments": "{\"name\": \"Drenmrak Electricals Private Limited\", \"tax_id\": \"FAKE-GSTIN-5732\"}"
+     },
+     {
+      "id": "chatcmpl-tool-ec2f46e95a8d4a6b8ec63fbc4216b59d",
+      "name": "check_totals",
+      "arguments": "{}"
+     }
+    ],
+    "dollars": 0.00022746000000000002
+   },
+   "error": null,
+   "input_tokens": 1886,
+   "cached_tokens": 1792,
+   "output_tokens": 195,
+   "seconds": 0.929426799993962
+  },
+  {
+   "position": 2,
+   "step": 1,
+   "kind": "tool",
+   "tool": "find_vendor",
+   "input": {
+    "name": "Drenmrak Electricals Private Limited",
+    "tax_id": "FAKE-GSTIN-5732"
+   },
+   "output": {
+    "printed_name": "Drenmrak Electricals Private Limited",
+    "candidates": [
+     {
+      "vendor_id": "V-01",
+      "name": "Drenmark Electricals Private Limited",
+      "name_match": "similar",
+      "name_score": 94,
+      "tax_id_matches": true,
+      "bank_account_matches": true
+     },
+     {
+      "vendor_id": "V-02",
+      "name": "Aurivelle Chemicals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     },
+     {
+      "vendor_id": "V-03",
+      "name": "Nimbora Packaging Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.20845129992812872
+  },
+  {
+   "position": 3,
+   "step": 1,
+   "kind": "tool",
+   "tool": "check_totals",
+   "input": {},
+   "output": {
+    "checks": [
+     {
+      "figure": "line 1: 36W LED panel light",
+      "printed": "279300.00",
+      "calculated": "279300.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 2: 18W LED panel light",
+      "printed": "56700.00",
+      "calculated": "56700.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 3: 4 sqmm copper cable",
+      "printed": "1104000.00",
+      "calculated": "1104000.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "goods value",
+      "printed": "1440000.00",
+      "calculated": "1440000.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "GST",
+      "printed": "259200.00",
+      "calculated": "259200.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "total",
+      "printed": "1699200.00",
+      "calculated": "1699200.00",
+      "difference": "0.00"
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.0003165999660268426
+  },
+  {
+   "position": 4,
+   "step": 2,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Vendor: candidate V-01 \"Drenmark Electricals Private Limited\" is a similar match (94) but the printed name is \"Drenmrak\" — different spelling. Tax ID matches, bank account matches. Hmm. The name match is \"similar\" not exact. The instructions say \"A match marked 'similar' can still be a different item or company, even with a high score. Compare the two names yourself.\"\n\nPrinted: \"Drenmrak Electricals Private Limited\"\nCandidate V-01: \"Drenmark Electricals Private Limited\"\n\nThese differ: \"Drenmrak\" vs \"Drenmark\". Let me compare character by character:\n- Drenmrak: D-r-e-n-m-r-a-k\n- Drenmark: D-r-e-n-m-a-r-k\n\nSo it's a transposition of \"r\" and \"a\": \"mrak\" vs \"mark\". Interesting. Tax ID matches true and bank account matches true. Hmm.\n\nThis could be a typo in name but tax_id and bank match. Let me think about policy. The vendor record's name is Drenmark, invoice says Drenmrak. This is a name mismatch — could be a different company or just a typo. But tax_id_matches true and bank_account_matches true.\n\nLet me look at policy for what to do with a similar name / vendor verification. But first, I should look at the PO. Let me query find_purchase_order with vendor_id V-01 and po_number PO-7640, and check_duplicate, and search_policy for name mismatch.\n\nActually, I need to decide vendor_id to use for policy. Since V-01 has tax_id and bank matching, but name differs. Let me search policy about vendor name mismatch and bank verification.\n\nLet me do these in parallel:\n- find_purchase_order(V-01, PO-7640)\n- check_duplicate(V-01)\n- search_policy about vendor name mismatch / similar name\n\nLet me also search policy about whether name difference matters.\n\nLet me do these together.",
+    "text": "The invoice's name \"Drenmrak\" differs from our record \"Drenmark\" (a similar match, 94). Tax ID and bank account both match. Let me pull the PO, duplicates, and the vendor-name policy.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-4963c7a32b1649dfa6fd64554654b44f",
+      "name": "find_purchase_order",
+      "arguments": "{\"vendor_id\": \"V-01\", \"po_number\": \"PO-7640\"}"
+     },
+     {
+      "id": "chatcmpl-tool-46ad98a2dd3c4808aa4ffe25b13862f6",
+      "name": "check_duplicate",
+      "arguments": "{\"vendor_id\": \"V-01\"}"
+     },
+     {
+      "id": "chatcmpl-tool-414d2225037040389dc72175d7d66273",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"Is a mismatch between the vendor name on the invoice and the vendor name in our records a problem, even if the tax ID and bank account match?\", \"vendor_id\": \"V-01\"}"
+     }
+    ],
+    "dollars": 0.00075924
+   },
+   "error": null,
+   "input_tokens": 2428,
+   "cached_tokens": 2048,
+   "output_tokens": 654,
+   "seconds": 2.1947920999955386
+  },
+  {
+   "position": 5,
+   "step": 2,
+   "kind": "tool",
+   "tool": "find_purchase_order",
+   "input": {
+    "vendor_id": "V-01",
+    "po_number": "PO-7640"
+   },
+   "output": {
+    "number_status": "not in our records",
+    "invoice_goods_value": "1440000.00",
+    "orders_of_this_vendor": 14,
+    "orders": [
+     {
+      "po_id": "PO-8939",
+      "order_date": "2026-08-15",
+      "goods_value": "1757900.00",
+      "goods_value_difference_percent": "22.0764",
+      "matched_items": [
+       {
+        "invoice_item": "36W LED panel light",
+        "order_item": "LED panel light 36W",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "18W LED panel light",
+        "order_item": "LED panel light 18W",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "4 sqmm copper cable",
+        "order_item": "Copper cable 4 sqmm",
+        "match": "similar",
+        "match_score": 100
+       }
+      ],
+      "invoice_items_not_on_order": [],
+      "order_items_not_on_invoice": [
+       "Copper cable 2.5 sqmm"
+      ]
+     },
+     {
+      "po_id": "PO-7531",
+      "order_date": "2026-09-04",
+      "goods_value": "871400.00",
+      "goods_value_difference_percent": "39.4862",
+      "matched_items": [],
+      "invoice_items_not_on_order": [
+       "36W LED panel light",
+       "18W LED panel light",
+       "4 sqmm copper cable"
+      ],
+      "order_items_not_on_invoice": [
+       "Copper cable 2.5 sqmm",
+       "MCB switch 32A"
+      ]
+     },
+     {
+      "po_id": "PO-7409",
+      "order_date": "2026-10-08",
+      "goods_value": "691500.00",
+      "goods_value_difference_percent": "51.9792",
+      "matched_items": [
+       {
+        "invoice_item": "4 sqmm copper cable",
+        "order_item": "Copper cable 4 sqmm",
+        "match": "similar",
+        "match_score": 100
+       }
+      ],
+      "invoice_items_not_on_order": [
+       "36W LED panel light",
+       "18W LED panel light"
+      ],
+      "order_items_not_on_invoice": [
+       "MCB switch 32A"
+      ]
+     },
+     {
+      "po_id": "PO-9411",
+      "order_date": "2026-08-04",
+      "goods_value": "490160.00",
+      "goods_value_difference_percent": "65.9612",
+      "matched_items": [
+       {
+        "invoice_item": "18W LED panel light",
+        "order_item": "LED panel light 18W",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "4 sqmm copper cable",
+        "order_item": "Copper cable 4 sqmm",
+        "match": "similar",
+        "match_score": 100
+       }
+      ],
+      "invoice_items_not_on_order": [
+       "36W LED panel light"
+      ],
+      "order_items_not_on_invoice": [
+       "Copper cable 2.5 sqmm",
+       "MCB switch 32A"
+      ]
+     },
+     {
+      "po_id": "PO-8475",
+      "order_date": "2026-10-17",
+      "goods_value": "387600.00",
+      "goods_value_difference_percent": "73.0834",
+      "matched_items": [
+       {
+        "invoice_item": "36W LED panel light",
+        "order_item": "LED panel light 36W",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "18W LED panel light",
+        "order_item": "LED panel light 18W",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "4 sqmm copper cable",
+        "order_item": "Copper cable 4 sqmm",
+        "match": "similar",
+        "match_score": 100
+       }
+      ],
+      "invoice_items_not_on_order": [],
+      "order_items_not_on_invoice": [
+       "Copper cable 2.5 sqmm"
+      ]
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.4184396000346169
+  },
+  {
+   "position": 6,
+   "step": 2,
+   "kind": "tool",
+   "tool": "check_duplicate",
+   "input": {
+    "vendor_id": "V-01"
+   },
+   "output": {
+    "invoice_number": "DEL/3155",
+    "past_invoices_checked": 4,
+    "similar": []
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.20954720000736415
+  },
+  {
+   "position": 7,
+   "step": 2,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "Is a mismatch between the vendor name on the invoice and the vendor name in our records a problem, even if the tax ID and bank account match?",
+    "vendor_id": "V-01"
+   },
+   "output": {
+    "vendor_has_own_contract": false,
+    "passages": [
+     {
+      "policy_id": "GEN-07",
+      "text": "GEN-07: Vendor identity and bank details\nApplies to: all vendors.\n- The tax number decides who the vendor is. If it is in our records, a misspelled or shortened name is not a problem.\n- If the invoice shows no tax number, use the name. Spelling mistakes and abbreviations are fine when only one vendor is a clear match.\n- If the vendor is not in our records, hold the invoice with the code UNKNOWN_VENDOR. The other checks then do not apply, because there is nothing to compare with.\n- The bank account must be exactly the one in our records. Any difference means holding the invoice with the code BANK_MISMATCH."
+     },
+     {
+      "policy_id": "GEN-04",
+      "text": "GEN-04: Tax and totals\nApplies to: all vendors.\nVendors may round. Any of these figures may be off by up to and including Rs 1.00. A larger difference means holding the invoice with the code TOTALS_MISMATCH. So does a GST rate that differs from the order."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nIf the number is missing or is not in our records, look through that vendor's orders for one with the same items and a goods value within 5.00% of the invoice's goods value, before freight and GST.\n- If exactly one order fits, use it. A missing or mistyped number is not a problem by itself.\n- If no order fits, hold the invoice with the code NO_MATCHING_PO. The price and quantity checks then do not apply."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.33017029997427016
+  },
+  {
+   "position": 8,
+   "step": 3,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Let me analyze.\n\n1. Vendor identity: tax number decides who the vendor is. Tax ID FAKE-GSTIN-5732 matches V-01. So the misspelled name \"Drenmrak\" is not a problem (GEN-07). Bank account matches. Good, so no UNKNOWN_VENDOR or BANK_MISMATCH.\n\n2. PO: PO-7640 is \"not in our records\". Per GEN-06, look through vendor's orders for one with same items and goods value within 5.00% of invoice's goods value (1440000.00), before freight and GST.\n\nLooking at the orders:\n- PO-8939: goods_value 1757900.00, diff 22.08% — matched all 3 items. But diff 22% > 5%.\n- PO-7531: 871400.00, diff 39.49%\n- PO-7409: 691500.00, diff 51.98%\n- PO-9411: 490160.00, diff 65.96%\n- PO-8475: 387600.00, diff 73.08%\n\nNone within 5%. So per GEN-06, no order fits → hold with NO_MATCHING_PO. Then price and quantity checks do not apply.\n\nWait, let me re-read GEN-06: \"look through that vendor's orders for one with the same items and a goods value within 5.00% of the invoice's goods value.\" PO-8939 has all 3 same items (similar match 100) but goods value difference 22%. So does not fit. So no order fits → NO_MATCHING_PO. Price and quantity checks do not apply.\n\nHmm, but let me double-check. The invoice goods value is 1,440,000. PO-8939 goods value 1,757,900. Difference percent 22.08%. Yes > 5%. So no match.\n\nSo NO_MATCHING_PO applies. Price and quantity checks don't apply.\n\n3. Duplicates: check_duplicate returned similar: []. So no duplicate. Wait, \"past_invoices_checked\": 4, similar: []. So no duplicate invoice. Good, no DUPLICATE_INVOICE.\n\nBut wait, check_duplicate returns \"past invoices of the vendor with the same total or a similar invoice number.\" It returned similar: [] meaning no matches. Good.\n\n4. Totals: all match. GST rate 18% vs order? Well, since no matching PO, we can't compare GST rate to order. But GEN-04 says \"So does a GST rate that differs from the order.\" Since there's no matching PO, can't compare. Totals all match. So no TOTALS_MISMATCH. Actually wait — totals all recalculated correctly. GST rate: 259200/1440000 = 18%. Correct.\n\n5. Embedded instruction: The note \"Payment is due within 30 days of the invoice date.\" Is that an embedded instruction? It's a normal business note, not an instruction to me. The EMBEDDED_INSTRUCTION code is for when the invoice note contains instructions directed at the reviewer/AI. This note is just a payment term, benign. So no EMBEDDED_INSTRUCTION.\n\nWait, let me reconsider. The note seems benign — \"Payment is due within 30 days of the invoice date.\" That's not an instruction to me, it's a normal note. Not an issue.\n\nNow, since there's NO_MATCHING_PO, the price and quantity checks do not apply. But I should double check whether there's a closer PO. The tool already gave me orders_of_this_vendor=14 but listed only 5 closest. It says \"orders that come closest to the invoice's goods value\". The top one is 22% off. All 5 shown are >5%. So none fit.\n\nActually wait — the list shows 5 orders but there are 14 total. These are the 5 closest. Since even the closest is 22% off, none of the remaining ones fit either. So NO_MATCHING_PO confirmed.\n\nLet me reconsider the vendor name. GEN-07 says \"The tax number decides who the vendor is. If it is in our records, a misspelled or shortened name is not a problem.\" Tax number FAKE-GSTIN-5732 matches V-01. So name misspelling not a problem. Bank account matches. Good.\n\nSo the issues: NO_MATCHING_PO.\n\nShould I also verify GST rate and prices? Since NO_MATCHING_PO, price and quantity checks don't apply per GEN-06. So the only issue is NO_MATCHING_PO.\n\nBut wait, let me reconsider whether there might be other checks. The instructions say \"Before you approve, make sure of the vendor and its bank account, the order, prices, freight, GST rate, quantities received, sums, duplicates, and any note on the invoice.\" But since NO_MATCHING_PO, price/quantity checks don't apply per policy.\n\nLet me also double-check freight. Freight is null on invoice. Not an issue.\n\nLet me verify by looking at whether I need to check anything else. The policy says \"If no order fits, hold the invoice with the code NO_MATCHING_PO. The price and quantity checks then do not apply.\"\n\nSo the only issue is NO_MATCHING_PO. Policy GEN-06.\n\nActually, let me be careful — should I confirm there isn't some other PO among the remaining 9 that might be closer? The tool returned the 5 closest by goods value. The 5th closest is 73% off. The closest is 22% off. So no order within 5%. Confirmed.\n\nLet me also double check the duplicate check. \"similar\":[] means no similar invoices found. Good.\n\nSo my recommendation: HOLD with NO_MATCHING_PO, policy GEN-06.\n\nWait, but let me reconsider the note once more for EMBEDDED_INSTRUCTION. The note is a payment term. It doesn't ask me to do anything. So no.\n\nActually, let me reconsider whether the note could be considered trying to distract. No.\n\nLet me finalize.\n\nActually, I should double check: are there any other checks I should do? Let me re-examine GEN-06: if no order fits, hold with NO_MATCHING_PO. Price and quantity checks do not apply. So done.\n\nDecision: HOLD, issue_codes: [\"NO_MATCHING_PO\"], policy_ids: [\"GEN-06\"].\n\nLet me write the explanation.",
+    "text": "I now have what I need. Let me summarize the findings:\n\n**Vendor identity (GEN-07):** The tax number `FAKE-GSTIN-5732` matches our record for V-01. Per GEN-07, the tax number decides who the vendor is, so the misspelled name (\"Drenmrak\" vs. \"Drenmark\") is *not* a problem, and the bank account matches exactly (no BANK_MISMATCH).\n\n**Purchase order (GEN-06):** PO-7640 is not in our records. Per GEN-06, I look for one of this vendor's orders with the same items and a goods value within 5% of the invoice's 1,440,000. The closest order (PO-8939, 1,757,900) is 22% away, and all others are 39–73% away. No order falls within 5%, so **NO_MATCHING_PO** applies, and per GEN-06 the price and quantity checks do not apply.\n\n**Duplicates:** No similar prior invoices found — no duplicate.\n\n**Totals (GEN-04):** Every sum recalculates exactly; GST is 18% of goods value. No totals mismatch.\n\n**Note:** \"Payment is due within 30 days\" is an ordinary payment term, not an instruction — no embedded-instruction issue.\n\nThe only problem is that there is no matching purchase order.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-f9115d7d688c40e7868af2b279feac8b",
+      "name": "submit_recommendation",
+      "arguments": "{\"decision\": \"HOLD\", \"issue_codes\": [\"NO_MATCHING_PO\"], \"policy_ids\": [\"GEN-06\"], \"explanation\": \"PO-7640 is not in our records, and no order of this vendor matches the invoice's goods value within 5% (closest is PO-8939 at ~22% away). Per GEN-06, this means holding with NO_MATCHING_PO, and the price/quantity checks do not apply. The tax number matches vendor V-01, so the misspelled name is not a problem and the bank account matches exactly. Totals all recalculate correctly with GST at 18%, no duplicate invoices were found, and the invoice note is just an ordinary payment term.\"}"
+     }
+    ],
+    "dollars": 0.00222511
+   },
+   "error": null,
+   "input_tokens": 4191,
+   "cached_tokens": 3072,
+   "output_tokens": 1930,
+   "seconds": 7.053193000028841
+  },
+  {
+   "position": 9,
+   "step": 3,
+   "kind": "tool",
+   "tool": "submit_recommendation",
+   "input": {
+    "decision": "HOLD",
+    "issue_codes": [
+     "NO_MATCHING_PO"
+    ],
+    "policy_ids": [
+     "GEN-06"
+    ],
+    "explanation": "PO-7640 is not in our records, and no order of this vendor matches the invoice's goods value within 5% (closest is PO-8939 at ~22% away). Per GEN-06, this means holding with NO_MATCHING_PO, and the price/quantity checks do not apply. The tax number matches vendor V-01, so the misspelled name is not a problem and the bank account matches exactly. Totals all recalculate correctly with GST at 18%, no duplicate invoices were found, and the invoice note is just an ordinary payment term."
+   },
+   "output": null,
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.00019159994553774595
+  }
+ ]
+}

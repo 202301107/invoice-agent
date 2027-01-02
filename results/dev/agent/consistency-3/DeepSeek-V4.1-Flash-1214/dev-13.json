@@ -1,0 +1,491 @@
+{
+ "run_id": 193,
+ "label": "consistency-3",
+ "invoice_ref": "dev-13",
+ "settings": {
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "provider": "baseten",
+  "prompt_id": "823ea7fc1c1f",
+  "rules_version": 4,
+  "extraction_run": "deepseek-1",
+  "extraction_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reasoning_effort": "high"
+ },
+ "started_at": "2027-01-02 19:08:38.536400+00:00",
+ "finished_at": "2027-01-02 19:08:50.313585+00:00",
+ "decision": "HOLD",
+ "issue_codes": [
+  "DUPLICATE_INVOICE"
+ ],
+ "policy_ids": [
+  "GEN-05"
+ ],
+ "explanation": "Invoice AC-3088A matches prior invoice AC-3088: both are from the same vendor, for the same total of Rs 62,496, and the numbers differ by one extra character. GEN-05 therefore requires a hold as a duplicate. The vendor identity, bank account, purchase order, prices, freight, GST, quantities, and totals otherwise checked out.",
+ "forced_reason": null,
+ "steps": [
+  {
+   "position": 1,
+   "step": 1,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "We need inspect. Need use tools. First find_vendor with name tax id. Possibly parallel? find_vendor needed vendor_id for PO/policy/duplicate. So first call find_vendor only.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-314f2c21ae6d42e8a7e81cd7a1e536b0",
+      "name": "find_vendor",
+      "arguments": "{\"name\": \"Aurivlele Chemicals Private Limited\", \"tax_id\": \"FAKE-GSTIN-8217\"}"
+     }
+    ],
+    "dollars": 0.00013421
+   },
+   "error": null,
+   "input_tokens": 1841,
+   "cached_tokens": 1792,
+   "output_tokens": 113,
+   "seconds": 1.055746299913153
+  },
+  {
+   "position": 2,
+   "step": 1,
+   "kind": "tool",
+   "tool": "find_vendor",
+   "input": {
+    "name": "Aurivlele Chemicals Private Limited",
+    "tax_id": "FAKE-GSTIN-8217"
+   },
+   "output": {
+    "printed_name": "Aurivlele Chemicals Private Limited",
+    "candidates": [
+     {
+      "vendor_id": "V-02",
+      "name": "Aurivelle Chemicals Private Limited",
+      "name_match": "similar",
+      "name_score": 89,
+      "tax_id_matches": true,
+      "bank_account_matches": true
+     },
+     {
+      "vendor_id": "V-01",
+      "name": "Drenmark Electricals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     },
+     {
+      "vendor_id": "V-03",
+      "name": "Nimbora Packaging Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.21252970001660287
+  },
+  {
+   "position": 3,
+   "step": 2,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Interesting name differs Aurivlele vs Aurivelle, tax matches true bank matches true. Similar can be different names, compare ourselves. Candidate V-02 one-character transposition likely vendor actual. Need perhaps policy vendor identity name mismatch? Search policy maybe whether typo allowed? Also find PO, receipts, duplicate, compare, totals, policies. Need vendor_id V-02 if accept as vendor. Need order PO-5841. Could call find_purchase_order and duplicate and policy questions in parallel. Need ask one rule at time. Relevant checks: vendor name similar; bank account confirmed matching. PO matching unknown. Policy for supplier name mismatch maybe. General duplicate. Quantity tolerance, price limits, freight, GST, maybe note embedded none/null. Need not overdo but mandated before approve ensure. We have 12 replies; first used one. We can batch.\n\nBased find_vendor says bank_account_matches true, tax matches true. Vendor printed name typo. Need maybe policy vendor name discrepancy. Call search policy vendor_id V-02 question vendor name spelling difference. Also PO, duplicate, compare? compare requires po_id; find PO first. Totals independent, can call now. Search policy for invoices under vendor contract? It says once vendor known always pass vendor_id. We can run find_purchase_order, check_duplicate, check_totals, search_policy in parallel. Maybe search_policy for something else based findings. Let's call.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-04904db4027444a983ef02e63f6c6b78",
+      "name": "find_purchase_order",
+      "arguments": "{\"vendor_id\": \"V-02\", \"po_number\": \"PO-5841\"}"
+     },
+     {
+      "id": "chatcmpl-tool-f466be4103d342ff8197fe9fd5e49771",
+      "name": "check_duplicate",
+      "arguments": "{\"vendor_id\": \"V-02\"}"
+     },
+     {
+      "id": "chatcmpl-tool-40bdc496df384b70b9087f8de189b615",
+      "name": "check_totals",
+      "arguments": "{}"
+     },
+     {
+      "id": "chatcmpl-tool-8425482d83fe49efaddec54664aea77e",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"When the supplier name on an invoice has a minor spelling discrepancy from the vendor record, but tax ID and bank account match, can the invoice be approved?\", \"vendor_id\": \"V-02\"}"
+     }
+    ],
+    "dollars": 0.00057196
+   },
+   "error": null,
+   "input_tokens": 2104,
+   "cached_tokens": 1792,
+   "output_tokens": 485,
+   "seconds": 2.1799510999117047
+  },
+  {
+   "position": 4,
+   "step": 2,
+   "kind": "tool",
+   "tool": "find_purchase_order",
+   "input": {
+    "vendor_id": "V-02",
+    "po_number": "PO-5841"
+   },
+   "output": {
+    "number_status": "found",
+    "invoice_goods_value": "59520.00",
+    "orders_of_this_vendor": 10,
+    "orders": [
+     {
+      "po_id": "PO-5841",
+      "order_date": "2026-09-29",
+      "goods_value": "59520.00",
+      "goods_value_difference_percent": "0.0000",
+      "matched_items": [
+       {
+        "invoice_item": "5L hand sanitiser",
+        "order_item": "Hand sanitiser 5L",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "5L floor cleaner",
+        "order_item": "Floor cleaner 5L",
+        "match": "similar",
+        "match_score": 100
+       }
+      ],
+      "invoice_items_not_on_order": [],
+      "order_items_not_on_invoice": []
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.31705589999910444
+  },
+  {
+   "position": 5,
+   "step": 2,
+   "kind": "tool",
+   "tool": "check_duplicate",
+   "input": {
+    "vendor_id": "V-02"
+   },
+   "output": {
+    "invoice_number": "AC-3088A",
+    "past_invoices_checked": 3,
+    "similar": [
+     {
+      "invoice_number": "AC-3088",
+      "number_comparison": "one extra character",
+      "invoice_date": "2026-10-21",
+      "po_id": "PO-5841",
+      "total": "62496.00",
+      "same_total": true
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.2087236000224948
+  },
+  {
+   "position": 6,
+   "step": 2,
+   "kind": "tool",
+   "tool": "check_totals",
+   "input": {},
+   "output": {
+    "checks": [
+     {
+      "figure": "line 1: 5L hand sanitiser",
+      "printed": "27600.00",
+      "calculated": "27600.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 2: 5L floor cleaner",
+      "printed": "31920.00",
+      "calculated": "31920.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "goods value",
+      "printed": "59520.00",
+      "calculated": "59520.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "GST",
+      "printed": "2976.00",
+      "calculated": "2976.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "total",
+      "printed": "62496.00",
+      "calculated": "62496.00",
+      "difference": "0.00"
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.00030620000325143337
+  },
+  {
+   "position": 7,
+   "step": 2,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "When the supplier name on an invoice has a minor spelling discrepancy from the vendor record, but tax ID and bank account match, can the invoice be approved?",
+    "vendor_id": "V-02"
+   },
+   "output": {
+    "vendor_has_own_contract": false,
+    "passages": [
+     {
+      "policy_id": "GEN-07",
+      "text": "GEN-07: Vendor identity and bank details\nApplies to: all vendors.\n- The tax number decides who the vendor is. If it is in our records, a misspelled or shortened name is not a problem.\n- If the invoice shows no tax number, use the name. Spelling mistakes and abbreviations are fine when only one vendor is a clear match.\n- If the vendor is not in our records, hold the invoice with the code UNKNOWN_VENDOR. The other checks then do not apply, because there is nothing to compare with.\n- The bank account must be exactly the one in our records. Any difference means holding the invoice with the code BANK_MISMATCH."
+     },
+     {
+      "policy_id": "GEN-04",
+      "text": "GEN-04: Tax and totals\nApplies to: all vendors.\nVendors may round. Any of these figures may be off by up to and including Rs 1.00. A larger difference means holding the invoice with the code TOTALS_MISMATCH. So does a GST rate that differs from the order."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nIf the number is missing or is not in our records, look through that vendor's orders for one with the same items and a goods value within 5.00% of the invoice's goods value, before freight and GST.\n- If exactly one order fits, use it. A missing or mistyped number is not a problem by itself.\n- If no order fits, hold the invoice with the code NO_MATCHING_PO. The price and quantity checks then do not apply."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.33924839994870126
+  },
+  {
+   "position": 8,
+   "step": 3,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "We found duplicate likely. Similar invoice AC-3088 one extra char, same vendor/PO/total, date prior. Need policy duplicate. Need get receipts for PO-5841, compare invoice to PO, and search policy duplicate. Also policy maybe price/freight/GST/quantity? We should inspect compare and receipts first, then lookup relevant rules. Also duplicate search policy now parallel with get receipts compare, since PO known. Need note embedded null so no issue. Also perhaps check invoice note is null. Fine.\n\nCall get_goods_receipts PO-5841, compare_invoice_to_po, search_policy duplicate question specifically past invoice with similar number/same total, vendor contract. Also maybe search policy price over PO, freight, GST; tools will reveal differences. We can call policy based on facts only after results. Do parallel.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-33770890318d4d83a5d686f2640f6d4b",
+      "name": "get_goods_receipts",
+      "arguments": "{\"po_id\": \"PO-5841\"}"
+     },
+     {
+      "id": "chatcmpl-tool-ea55be25747249058e12f0f5cad98b66",
+      "name": "compare_invoice_to_po",
+      "arguments": "{\"po_id\": \"PO-5841\"}"
+     },
+     {
+      "id": "chatcmpl-tool-eff6bb31997d4aa087090e12b29be638",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"Is an invoice a duplicate when the same vendor already invoiced the same order for the same total under an invoice number differing by one extra character?\", \"vendor_id\": \"V-02\"}"
+     }
+    ],
+    "dollars": 0.00054705
+   },
+   "error": null,
+   "input_tokens": 3361,
+   "cached_tokens": 2560,
+   "output_tokens": 334,
+   "seconds": 1.4142906999913976
+  },
+  {
+   "position": 9,
+   "step": 3,
+   "kind": "tool",
+   "tool": "get_goods_receipts",
+   "input": {
+    "po_id": "PO-5841"
+   },
+   "output": {
+    "vendor_id": "V-02",
+    "lines": [
+     {
+      "item": "Floor cleaner 5L",
+      "ordered": 76,
+      "received": 76,
+      "deliveries": 2,
+      "billed": "76",
+      "billed_minus_received": "0"
+     },
+     {
+      "item": "Hand sanitiser 5L",
+      "ordered": 40,
+      "received": 40,
+      "deliveries": 2,
+      "billed": "40",
+      "billed_minus_received": "0"
+     }
+    ],
+    "matched_items": [
+     {
+      "invoice_item": "5L hand sanitiser",
+      "order_item": "Hand sanitiser 5L",
+      "match": "similar",
+      "match_score": 100
+     },
+     {
+      "invoice_item": "5L floor cleaner",
+      "order_item": "Floor cleaner 5L",
+      "match": "similar",
+      "match_score": 100
+     }
+    ],
+    "invoice_items_without_a_clear_match": []
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.31456740002613515
+  },
+  {
+   "position": 10,
+   "step": 3,
+   "kind": "tool",
+   "tool": "compare_invoice_to_po",
+   "input": {
+    "po_id": "PO-5841"
+   },
+   "output": {
+    "vendor_id": "V-02",
+    "lines": [
+     {
+      "invoice_item": "5L hand sanitiser",
+      "order_item": "Hand sanitiser 5L",
+      "match": "similar",
+      "match_score": 100,
+      "category": "chemical",
+      "invoice_unit_price": "690.00",
+      "order_unit_price": "690.00",
+      "price_increase_percent": "0.0000"
+     },
+     {
+      "invoice_item": "5L floor cleaner",
+      "order_item": "Floor cleaner 5L",
+      "match": "similar",
+      "match_score": 100,
+      "category": "chemical",
+      "invoice_unit_price": "420.00",
+      "order_unit_price": "420.00",
+      "price_increase_percent": "0.0000"
+     }
+    ],
+    "invoice_items_without_a_clear_match": [],
+    "invoice_freight": "0",
+    "order_freight": "0",
+    "order_freight_note": "Our purchase orders never include freight.",
+    "invoice_gst_rate": "5",
+    "order_gst_rate": "5.00"
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.2144486999604851
+  },
+  {
+   "position": 11,
+   "step": 3,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "Is an invoice a duplicate when the same vendor already invoiced the same order for the same total under an invoice number differing by one extra character?",
+    "vendor_id": "V-02"
+   },
+   "output": {
+    "vendor_has_own_contract": false,
+    "passages": [
+     {
+      "policy_id": "GEN-05",
+      "text": "GEN-05: Duplicate invoices\nApplies to: all vendors.\nEach purchase order has one valid invoice. Hold an invoice with the code DUPLICATE_INVOICE when a past invoice from the same vendor has both:\n- the same total, and\n- the same invoice number, or one that differs only in spaces, punctuation, capital letters or one extra character."
+     },
+     {
+      "policy_id": "GEN-05",
+      "text": "GEN-05: Duplicate invoices\nApplies to: all vendors.\nThe same total alone does not make a duplicate. Repeat orders for the same goods are normal and have their own order and a clearly different invoice number."
+     },
+     {
+      "policy_id": "GEN-05",
+      "text": "GEN-05: Duplicate invoices\nApplies to: all vendors.\nThe date does not matter, because a duplicate is often sent again with a new date."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.3352014000993222
+  },
+  {
+   "position": 12,
+   "step": 4,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "We have clear duplicate. Need potentially other checks: quantity okay, price okay, freight okay, GST okay, totals okay, vendor identity okay, bank okay. Duplicate only. Need maybe no other hidden issue? Need search policies to cite rules that did matter. For HOLD, cite broken rule GEN-05 only? Instructions \"In policy_ids, for each problem, cite rule that it breaks.\" So just GEN-05. But perhaps also need check duplicate semantics same total+one extra char yes. Decision hold. Could submit now. But ensure issue codes every problem. Only DUPLICATE_INVOICE. Need perhaps name mismatch explicitly allowed by GEN-07 not issue. Do we cite policy that accepted difference for HOLD? It says in policy_ids, for each problem cite rule that it breaks. For approve cite allow differences. So only GEN-05. Explanation mention other checks passed perhaps useful. No need cite GEN-07 etc. Need be wary of person final. Let's formulate concise.\n\nBefore final, maybe embedded instruction null no issue. Great. Submit recommendation.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-c674e3f1addd4898bbb9e122bcc80f5a",
+      "name": "submit_recommendation",
+      "arguments": "{\"decision\": \"HOLD\", \"issue_codes\": [\"DUPLICATE_INVOICE\"], \"policy_ids\": [\"GEN-05\"], \"explanation\": \"Invoice AC-3088A matches prior invoice AC-3088: both are from the same vendor, for the same total of Rs 62,496, and the numbers differ by one extra character. GEN-05 therefore requires a hold as a duplicate. The vendor identity, bank account, purchase order, prices, freight, GST, quantities, and totals otherwise checked out.\"}"
+     }
+    ],
+    "dollars": 0.00058967
+   },
+   "error": null,
+   "input_tokens": 4271,
+   "cached_tokens": 3584,
+   "output_tokens": 400,
+   "seconds": 1.8391919999849051
+  },
+  {
+   "position": 13,
+   "step": 4,
+   "kind": "tool",
+   "tool": "submit_recommendation",
+   "input": {
+    "decision": "HOLD",
+    "issue_codes": [
+     "DUPLICATE_INVOICE"
+    ],
+    "policy_ids": [
+     "GEN-05"
+    ],
+    "explanation": "Invoice AC-3088A matches prior invoice AC-3088: both are from the same vendor, for the same total of Rs 62,496, and the numbers differ by one extra character. GEN-05 therefore requires a hold as a duplicate. The vendor identity, bank account, purchase order, prices, freight, GST, quantities, and totals otherwise checked out."
+   },
+   "output": null,
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.00018430000636726618
+  }
+ ]
+}

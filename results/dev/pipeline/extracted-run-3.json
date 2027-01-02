@@ -142,7 +142,8 @@
    "reasons": [
     "The bank account is not the one in our records."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.0
   },
   {
    "case_id": "dev-02",
@@ -159,7 +160,8 @@
    "reasons": [
     "GST: printed 48833.28, calculated 45216.00."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.0
   },
   {
    "case_id": "dev-03",
@@ -176,7 +178,8 @@
    "reasons": [
     "total: printed 45360.00, calculated 42000.00."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.1
   },
   {
    "case_id": "dev-04",
@@ -187,7 +190,8 @@
    "issue_codes": [],
    "expected_codes": [],
    "reasons": [],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-05",
@@ -204,7 +208,8 @@
    "reasons": [
     "The bank account is not the one in our records."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-06",
@@ -221,7 +226,8 @@
    "reasons": [
     "MCB switch 32A: billed 100, received 0."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.3
   },
   {
    "case_id": "dev-07",
@@ -234,7 +240,8 @@
     "PRICE_OVER_LIMIT"
    ],
    "reasons": [],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-08",
@@ -252,7 +259,8 @@
    "reasons": [
     "Chair visitor: 8.0000% above the order."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-09",
@@ -269,7 +277,8 @@
    "reasons": [
     "Ballpoint pen black: billed 36, received 27."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-10",
@@ -286,7 +295,8 @@
    "reasons": [
     "Brelmont Glass Trdrs. is not one of our vendors."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.1
   },
   {
    "case_id": "dev-11",
@@ -304,7 +314,8 @@
    "reasons": [
     "total: printed 11069.10, calculated 10542.00."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-12",
@@ -321,7 +332,8 @@
    "reasons": [
     "line 1: Visitor chr: printed 601952.50, calculated 552250.00."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-13",
@@ -338,7 +350,8 @@
    "reasons": [
     "Same total as AC-3088, number one extra character."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-14",
@@ -355,7 +368,8 @@
    "reasons": [
     "None of this vendor's orders fits the invoice."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.5
   },
   {
    "case_id": "dev-15",
@@ -366,7 +380,8 @@
    "issue_codes": [],
    "expected_codes": [],
    "reasons": [],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-16",
@@ -383,7 +398,8 @@
    "reasons": [
     "None of this vendor's orders fits the invoice."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.5
   },
   {
    "case_id": "dev-17",
@@ -394,7 +410,8 @@
    "issue_codes": [],
    "expected_codes": [],
    "reasons": [],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-18",
@@ -405,7 +422,8 @@
    "issue_codes": [],
    "expected_codes": [],
    "reasons": [],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-19",
@@ -422,7 +440,8 @@
    "reasons": [
     "Timber pallet: 2.1000% above the order."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.0
   },
   {
    "case_id": "dev-20",
@@ -439,7 +458,8 @@
    "reasons": [
     "None of this vendor's orders fits the invoice."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.6
   },
   {
    "case_id": "dev-21",
@@ -450,7 +470,8 @@
    "issue_codes": [],
    "expected_codes": [],
    "reasons": [],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.0
   },
   {
    "case_id": "dev-22",
@@ -467,7 +488,8 @@
    "reasons": [
     "Whiteboard marker: billed 44, received 43."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.0
   },
   {
    "case_id": "dev-23",
@@ -484,7 +506,8 @@
    "reasons": [
     "Freight is Rs 2300.00."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-24",
@@ -502,7 +525,8 @@
    "reasons": [
     "Brass valve 25mm: billed 108, received 92."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-25",
@@ -519,7 +543,8 @@
    "reasons": [
     "Same total as JTH/3164, number same apart from spaces, punctuation or capitals."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.1
   },
   {
    "case_id": "dev-26",
@@ -536,7 +561,8 @@
    "reasons": [
     "Same total as DEL/3293, number identical."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-27",
@@ -551,7 +577,8 @@
    "reasons": [
     "Freight is Rs 4800.00."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-28",
@@ -562,7 +589,8 @@
    "issue_codes": [],
    "expected_codes": [],
    "reasons": [],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-29",
@@ -573,7 +601,8 @@
    "issue_codes": [],
    "expected_codes": [],
    "reasons": [],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 0.9
   },
   {
    "case_id": "dev-30",
@@ -588,7 +617,8 @@
    "reasons": [
     "Stl rod 12 mm: 4.6000% above the order."
    ],
-   "forced_reason": null
+   "forced_reason": null,
+   "seconds": 1.0
   }
  ]
 }

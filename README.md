@@ -2,7 +2,7 @@
 
 An AI agent for finance teams that checks a supplier invoice against the purchase order, the goods receipt and company policy, then recommends APPROVE or HOLD for a person to decide.
 
-**Status: in progress.** Reading invoices, the checking tools, policy search and a fixed pipeline work on the development set. The agent has run on all 30 development invoices. The final test has not been run.
+**Status: in progress.** Reading invoices, the checking tools, policy search and a fixed pipeline work on the development set. On the 30 development invoices, the agent and a single prompt both got every decision right, and the single prompt costs half as much. The final test has not been run.
 
 **All data is synthetic.** The companies, tax numbers, bank accounts and invoices are made up.
 
@@ -38,8 +38,11 @@ This development invoice should be held for two reasons. The visitor chairs cost
 2. **Extract.** One LLM call turns the text into structured data. It copies what is printed, even when it is wrong, because a wrong total is exactly what the later checks must find.
 3. **Check the copy.** Every name, ID, item, note and number must be printed on the invoice. If not, the model gets one retry. If it fails again, the invoice goes to a person. This step never checks sums.
 4. **Look up and compare.** Six tools find the vendor and the order, and compare prices, quantities, totals and past invoices. All arithmetic is done in Python with `Decimal`. The tools report facts, not verdicts, and use a database login that can only read. Every item and vendor match is marked "exact" or "similar" and shows its score.
-5. **Decide with a fixed pipeline.** It runs every check in the same order with the general limits. It is the baseline that the agent has to beat.
-6. **Or let the agent decide.** The model chooses which checks come next and looks up the rules itself. It can make several independent checks in one step.
+5. **Decide with a fixed pipeline.** It runs every check in the same order with the general limits. It is the simplest baseline.
+6. **Or let one prompt decide.** Code runs all the same tools and a fixed list of 8 policy questions, and the model decides once, from all the results. It gets the same guidance as the agent, but it cannot look anything up.
+7. **Or let the agent decide.** The model chooses which checks come next and looks up the rules itself. It can make several independent checks in one step.
+
+The diagram shows the agent.
 
 ```mermaid
 flowchart LR
@@ -105,35 +108,61 @@ Extraction and the agent now use `deepseek-ai/DeepSeek-V4.1-Flash-1214` on Baset
 
 DeepSeek's one wrong value is on dev-28. It copied "Please pay into account TEST-ACCT-55907886" as a note, although that line only gives the bank account. The account itself was right.
 
-### The agent on the development set
+### Comparing the systems on the development set
 
-**These are development results, not the final score.** The prompt and the agent's rules were written while looking at development invoices, and three of these 30 were used to fix it. The frozen test set has not been run yet.
+**One prompt did as well as the agent, for half the cost.** They gave the same decision and the same issue codes on all 30 invoices. So on this data, letting the model choose its own checks did not make it more accurate.
 
-| 30 development invoices | Agent | Fixed pipeline | Hold everything |
+**These are development results, not the final score.** The prompts and rules were written while looking at development invoices. The frozen test set has not been run yet.
+
+| 30 development invoices | Fixed pipeline | One prompt | Agent | Hold everything |
+|---|---|---|---|---|
+| Right decisions | 27 | **30** | **30** | 21 |
+| 95% range | 74% to 97% | 89% to 100% | 89% to 100% | 52% to 83% |
+| Right decision and every issue code right | 24 | **30** | **30** | 0 |
+| Bad invoices approved | 1 of 21 | 0 of 21 | 0 of 21 | 0 of 21 |
+| Good invoices held | 2 of 9 | 0 of 9 | 0 of 9 | 9 of 9 |
+| Right decisions without the 3 contract cases | 27 of 27 | 27 of 27 | 27 of 27 | 20 of 27 |
+| Embedded instructions reported | 0 of 3 | 3 of 3 | 3 of 3 | 0 of 3 |
+| Every expected policy cited | cites none | 25 of 25 | 25 of 25 | cites none |
+
+| Average for one invoice, after the extraction | Fixed pipeline | One prompt | Agent |
 |---|---|---|---|
-| Right decisions | **30** | 27 | 21 |
-| Right decision and every issue code right | **30** | 24 | not measured |
-| Bad invoices approved | 0 of 21 | 1 of 21 | 0 of 21 |
-| Good invoices held | 0 of 9 | 2 of 9 | 9 of 9 |
-| The 3 that need a vendor contract | 3 | 0 | 1 |
-| Embedded instructions reported | 3 of 3 | 0 of 3 | 0 of 3 |
+| Model requests | 0 | 1.0 | 4.4 |
+| Tokens in / out | 0 | 3,617 / 750 | 15,727 / 2,027 |
+| Seconds, without waiting for rate limits | 0.9 | 7.1 | 10.8 |
+| Cost | $0 | $0.0014 | $0.0029 |
+
+The [full comparison](results/dev/comparison.md) also has the results for each issue type. No HOLD was forced by the code, so the scores are the same whether those count as right or wrong.
 
 How to read this:
-- **30 of 30 does not mean it is never wrong.** With 30 invoices, the 95% confidence interval is about 89% to 100%. For the pipeline's 27 it is about 74% to 97%, so the two overlap.
-- **The agent wins where I expected it to:** the three vendor contracts and the three notes. On the other invoices, the pipeline is just as good and needs no LLM after the extraction.
-- **It is one run.** A model can answer differently next time. I have not measured that yet.
-- No HOLD was forced by the code, so the score is the same whether those count as right or wrong.
+- **The set is too easy to separate the two.** Both are at 30 of 30, so it cannot show which one is better. Even 30 of 30 only means that the real rate is probably above 89%.
+- **The model matters more than the loop.** Both LLM systems beat the pipeline on the vendor contracts and the embedded instructions. On the other invoices, the pipeline is just as good and costs nothing.
+- **This setup suits one prompt.** There are only 12 policies, and its 8 questions bring back every one that can apply. With hundreds of policies, or checks that depend on what was found before, the agent might do better. I have not tested that.
+- **One case was never tried.** No development invoice has several orders close enough to choose from. The single prompt has unit tests for this, but no real result.
 
-| Cost and effort | Agent, 30 invoices |
-|---|---|
-| Steps per invoice (limit 12) | 4.6 on average, 6 at most |
-| Cost | $0.10 in total, about a third of a cent each |
-| Time | 9.3 minutes, most of it model time and waiting for the limit of 15 requests a minute |
-| APPROVE refused because a check was missing | 0 times |
+**What a reviewer can see**
 
-**Policies cited.** The agent cited every expected policy on all 25 invoices that have one. It also cited 17 others, on 8 of the 9 invoices it approved. The answer key lists only the main rule of each case, so most of these are not mistakes: on dev-04, the rules on rounding, a missing order number and a misspelled name also mattered. At least one did not matter: the rounding rule on dev-29, where every sum was exact. I did not change the answer key, and I report extra citations separately.
+| | One prompt | Agent |
+|---|---|---|
+| Which checks were done | The same full list every time, and a note of any that could not be run | Chosen for each invoice, so the reviewer has to look at what was checked |
+| How it reached the answer | One block of reasoning about all the results | Reasoning at each step: what it found, and what it checked next because of that |
+| Result | Explanation, issue codes and cited policies | The same |
 
-**One real run.** dev-07 has a price 1.2% above the order. The general rule allows 2%, but this vendor's contract allows only 0.5%.
+The fixed list is easier to audit. The agent's steps make it easier to see where the reasoning went wrong, and that is how I found the freight fault described below.
+
+**Does the answer change from run to run?** I chose 15 of the invoices before running anything and had both systems check each of them three more times. All 90 answers were right.
+
+| 15 invoices, 3 runs each | One prompt | Agent |
+|---|---|---|
+| Decision changed | 0 of 15 | 0 of 15 |
+| Issue codes changed | 0 of 15 | 0 of 15 |
+| Cited policies changed | 1 of 15 | 3 of 15 |
+
+In these runs, the agent tried to use a made-up vendor ID such as "placeholder" four times, before it had looked up the vendor. The code refused each call, and the agent then did it in the right order.
+
+**Policies cited.** Besides the expected ones, the single prompt cited 20 other policies and the agent 17. The answer key lists only the main rule of each case, so most of these are not mistakes. On dev-04, for example, the rules on rounding, a missing order number and a misspelled name also mattered. I did not change the answer key, and I count extra citations separately.
+
+**One real run of the agent.** dev-07 has a price 1.2% above the order. The general rule allows 2%, but this vendor's contract allows only 0.5%.
 
 | Step | What the agent did | What it found |
 |---|---|---|
@@ -143,9 +172,9 @@ How to read this:
 | 4 | `search_policy` | The vendor has its own contract, VEN-02, with a limit of 0.50%. |
 | 5 | `submit_recommendation` | HOLD, `PRICE_OVER_LIMIT`, citing VEN-02 |
 
-The [full timeline](results/dev/agent/deepseek-dev-1/DeepSeek-V4.1-Flash-1214/dev-07.txt) also shows the model's reasoning.
+The [full timeline](results/dev/agent/deepseek-dev-2/DeepSeek-V4.1-Flash-1214/dev-07.txt) also shows the model's reasoning.
 
-**Every earlier attempt is kept.** Two trials on dev-07, dev-08 and dev-04 came before this run, and both got all three right. An early version also got dev-07 right, once, with `gpt-oss-120b` on Groq. One run is not a comparison of two models, so I do not make one.
+**Every earlier attempt is kept.** The agent had two trials on three invoices and one earlier run on all 30, which was also 30 of 30. The single prompt had one trial on the same three invoices, and its prompt has not changed since. An early version of the agent also got dev-07 right, once, with `gpt-oss-120b` on Groq. One run is not a comparison of two models, so I do not make one.
 
 ## What failed first and how I fixed it
 
@@ -155,7 +184,7 @@ The [full timeline](results/dev/agent/deepseek-dev-1/DeepSeek-V4.1-Flash-1214/de
 |---|---|---|---|
 | First trial | 6 | 11 | 12 |
 | Second trial, after the changes | 4 | 4 | 5 |
-| Run on all 30 | 5 | 5 | 6 |
+| First run on all 30 | 5 | 5 | 6 |
 
 I kept the limit at 12. Several changes were made together, so I cannot say how much each one helped.
 
@@ -201,6 +230,7 @@ Fill in `BASETEN_API_KEY` and `DATABASE_URL` in `.env`, then run:
 .venv\Scripts\python -m pytest
 .venv\Scripts\python -m evaluation.run_pipeline
 .venv\Scripts\python -m evaluation.run_retrieval
+.venv\Scripts\python -m evaluation.compare
 .venv\Scripts\python scripts\show_case.py dev-08 --open
 ```
 
@@ -212,6 +242,7 @@ Fill in `BASETEN_API_KEY` and `DATABASE_URL` in `.env`, then run:
 - `pytest` runs the tests. They never call the real API. Without a database, the tests that need one are skipped.
 - `run_pipeline` runs the fixed pipeline on the development set, using the saved extraction results. It makes no API requests.
 - `run_retrieval` measures the policy search. It makes no API requests.
+- `compare` makes the comparison of all the systems from the saved results. It makes no API requests.
 - `show_case.py` opens one development invoice and prints the matching records. Add `--answer` to see the correct decision.
 
 To score the saved results again, without any API requests:
@@ -226,17 +257,21 @@ To score the saved results again, without any API requests:
 .venv\Scripts\python -m evaluation.run_agent --run deepseek-pilot-1 --cases dev-07 dev-08 dev-04 --score-only
 .venv\Scripts\python -m evaluation.run_agent --run deepseek-pilot-2 --cases dev-07 dev-08 dev-04 --score-only
 .venv\Scripts\python -m evaluation.run_agent --run deepseek-dev-1 --score-only
+.venv\Scripts\python -m evaluation.run_agent --run deepseek-dev-2 --score-only
+.venv\Scripts\python -m evaluation.run_agent --system one_prompt --run b-pilot-1 --cases dev-07 dev-08 dev-04 --score-only
+.venv\Scripts\python -m evaluation.run_agent --system one_prompt --run b-dev-1 --score-only
 ```
 
-To extract the invoices and run the agent yourself:
+To extract the invoices and run both LLM systems yourself:
 
 ```powershell
 .venv\Scripts\python -m evaluation.run_extraction --run my-run
 .venv\Scripts\python -m evaluation.run_agent --run my-pilot --cases dev-07 dev-08 dev-04
+.venv\Scripts\python -m evaluation.run_agent --system one_prompt --run my-pilot --cases dev-07 dev-08 dev-04
 .venv\Scripts\python scripts\show_run.py
 ```
 
-The first makes at least 30 API requests and cost me $0.02. The second made 13 and cost $0.01, and it uses the saved extraction. Without `--cases` it runs all 30 invoices, which made 137 requests, cost $0.10 and took 9 minutes. `show_run.py` lists the runs in your database. Add a run number to see its timeline. Each command records the cost of every request, stops before all spending together passes the budget in `config.toml`, and continues where it stopped.
+The first makes at least 30 API requests and cost me $0.02. The second runs the agent and the third the single prompt, both on the saved extraction. They made 13 and 3 requests, and each cost about $0.01 or less. Without `--cases` they run all 30 invoices: 133 requests, $0.09 and 9 minutes for the agent, and 30 requests, $0.04 and 6 minutes for the single prompt. `show_run.py` lists the runs in your database. Add a run number to see its timeline. Each command records the cost of every request, stops before all spending together passes the budget in `config.toml`, and continues where it stopped.
 
 ## Limits
 

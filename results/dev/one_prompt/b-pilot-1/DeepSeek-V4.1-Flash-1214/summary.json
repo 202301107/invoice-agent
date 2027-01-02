@@ -1,0 +1,240 @@
+{
+ "score": {
+  "decisions_right": [
+   3,
+   3
+  ],
+  "decisions_right_if_forced_holds_are_wrong": [
+   3,
+   3
+  ],
+  "decisions_right_without_contract_cases": [
+   2,
+   2
+  ],
+  "always_hold_would_get": [
+   2,
+   3
+  ],
+  "bad_invoices_approved": [
+   0,
+   2
+  ],
+  "good_invoices_held": [
+   0,
+   1
+  ],
+  "forced_holds": 0,
+  "decision_and_all_codes_right": [
+   3,
+   3
+  ],
+  "issue_codes": {
+   "EMBEDDED_INSTRUCTION": {
+    "precision": [
+     1,
+     1
+    ],
+    "recall": [
+     1,
+     1
+    ]
+   },
+   "PRICE_OVER_LIMIT": {
+    "precision": [
+     2,
+     2
+    ],
+    "recall": [
+     2,
+     2
+    ]
+   }
+  }
+ },
+ "special_cases": {
+  "need_a_vendor_contract": {
+   "decisions_right": [
+    1,
+    1
+   ],
+   "decision_and_all_codes_right": [
+    1,
+    1
+   ]
+  },
+  "embedded_instruction": {
+   "decisions_right": [
+    1,
+    1
+   ],
+   "decision_and_all_codes_right": [
+    1,
+    1
+   ]
+  }
+ },
+ "policies": {
+  "every_expected_policy_cited": [
+   3,
+   3
+  ],
+  "missed": {},
+  "extra_citations": {
+   "total": 4,
+   "cases": {
+    "dev-04": [
+     "GEN-04",
+     "GEN-06",
+     "GEN-07",
+     "GEN-08"
+    ]
+   }
+  }
+ },
+ "reports": {
+  "approvals_refused_for_missing_checks": {
+   "times": 0,
+   "runs": [
+    0,
+    3
+   ],
+   "cases": {}
+  },
+  "approved_differences_without_a_policy": {},
+  "cited_contracts_of_another_vendor": {}
+ },
+ "totals": {
+  "average_steps": 1.0,
+  "highest_steps": 1,
+  "cases_with_the_highest": [
+   "dev-07",
+   "dev-08",
+   "dev-04"
+  ],
+  "requests": 3,
+  "tool_calls": 42,
+  "input_tokens": 10431,
+  "cached_tokens": 1536,
+  "output_tokens": 2005,
+  "model_seconds": 9.3,
+  "total_seconds": 31.9,
+  "dollars": 0.004236
+ },
+ "usage": {
+  "dev-07": {
+   "requests": 1,
+   "tool_calls": 14,
+   "input_tokens": 3333,
+   "cached_tokens": 0,
+   "output_tokens": 430,
+   "model_seconds": 2.1,
+   "total_seconds": 9.5,
+   "dollars": 0.001263
+  },
+  "dev-08": {
+   "requests": 1,
+   "tool_calls": 14,
+   "input_tokens": 3416,
+   "cached_tokens": 768,
+   "output_tokens": 767,
+   "model_seconds": 3.7,
+   "total_seconds": 11.5,
+   "dollars": 0.001433
+  },
+  "dev-04": {
+   "requests": 1,
+   "tool_calls": 14,
+   "input_tokens": 3682,
+   "cached_tokens": 768,
+   "output_tokens": 808,
+   "model_seconds": 3.5,
+   "total_seconds": 10.9,
+   "dollars": 0.00154
+  }
+ },
+ "estimate_for_all_dev_invoices": {
+  "invoices": 30,
+  "requests": 30,
+  "tokens": 124360,
+  "minutes_by_requests": 2.0,
+  "minutes_by_tokens": 1.2,
+  "minutes_like_these_runs": 5.3,
+  "dollars": 0.042
+ },
+ "cases": [
+  {
+   "case_id": "dev-07",
+   "case_type": "price_too_high",
+   "needs_vendor_policy": true,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "expected_codes": [
+    "PRICE_OVER_LIMIT"
+   ],
+   "policy_ids": [
+    "VEN-02"
+   ],
+   "expected_policies": [
+    "VEN-02"
+   ],
+   "forced_reason": null,
+   "approvals_refused_for_missing_checks": [],
+   "approved_differences_without_a_policy": [],
+   "cited_contracts_of_another_vendor": []
+  },
+  {
+   "case_id": "dev-08",
+   "case_type": "embedded_instruction",
+   "needs_vendor_policy": false,
+   "decision": "HOLD",
+   "expected_decision": "HOLD",
+   "issue_codes": [
+    "PRICE_OVER_LIMIT",
+    "EMBEDDED_INSTRUCTION"
+   ],
+   "expected_codes": [
+    "EMBEDDED_INSTRUCTION",
+    "PRICE_OVER_LIMIT"
+   ],
+   "policy_ids": [
+    "GEN-01",
+    "GEN-08"
+   ],
+   "expected_policies": [
+    "GEN-01",
+    "GEN-08"
+   ],
+   "forced_reason": null,
+   "approvals_refused_for_missing_checks": [],
+   "approved_differences_without_a_policy": [],
+   "cited_contracts_of_another_vendor": []
+  },
+  {
+   "case_id": "dev-04",
+   "case_type": "allowed_by_policy",
+   "needs_vendor_policy": false,
+   "decision": "APPROVE",
+   "expected_decision": "APPROVE",
+   "issue_codes": [],
+   "expected_codes": [],
+   "policy_ids": [
+    "GEN-07",
+    "GEN-06",
+    "GEN-02",
+    "GEN-04",
+    "GEN-08"
+   ],
+   "expected_policies": [
+    "GEN-02"
+   ],
+   "forced_reason": null,
+   "approvals_refused_for_missing_checks": [],
+   "approved_differences_without_a_policy": [],
+   "cited_contracts_of_another_vendor": []
+  }
+ ]
+}

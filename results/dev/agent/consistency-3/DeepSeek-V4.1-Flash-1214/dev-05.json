@@ -1,0 +1,554 @@
+{
+ "run_id": 188,
+ "label": "consistency-3",
+ "invoice_ref": "dev-05",
+ "settings": {
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "provider": "baseten",
+  "prompt_id": "823ea7fc1c1f",
+  "rules_version": 4,
+  "extraction_run": "deepseek-1",
+  "extraction_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reasoning_effort": "high"
+ },
+ "started_at": "2027-01-02 19:07:03.527122+00:00",
+ "finished_at": "2027-01-02 19:07:14.474166+00:00",
+ "decision": "HOLD",
+ "issue_codes": [
+  "BANK_MISMATCH"
+ ],
+ "policy_ids": [
+  "GEN-07"
+ ],
+ "explanation": "The tax number on the invoice matches vendor V-12 (Yovanta Plumbing Stores), so per GEN-07 the slightly different spelling of the name is not a problem. The invoice also checks out on everything else: PO-9262 exists for this vendor, all four lines correspond to the order (abbreviated descriptions), unit prices equal the order prices (0% increase, well within the 2% tolerance), quantities billed match quantities received exactly, freight is zero on both, GST is 18% on both, all printed sums recalculate correctly, and there is no earlier duplicate invoice. The note on the invoice is only a courtesy remark and contains no instruction. However, the bank account on the invoice (TEST-ACCT-39064029) is not the account in our records for this vendor, so per GEN-07 the invoice must be held until a person confirms the correct payment account.",
+ "forced_reason": null,
+ "steps": [
+  {
+   "position": 1,
+   "step": 1,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Let me start by finding the vendor and checking the PO number. Also check totals. These are independent.\n\nLet me call find_vendor, find_purchase_order (needs vendor_id, so wait), check_totals, check_duplicate (needs vendor_id).\n\nLet me do find_vendor and check_totals in parallel.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-aabcdca101ea403bb6f32608ccbdd8ab",
+      "name": "find_vendor",
+      "arguments": "{\"name\": \"Yvoanta Plumbing Stores\", \"tax_id\": \"FAKE-GSTIN-7326\"}"
+     },
+     {
+      "id": "chatcmpl-tool-77d3330f42ff46fea6c6e0f67b8da30c",
+      "name": "check_totals",
+      "arguments": "{}"
+     }
+    ],
+    "dollars": 0.00019071
+   },
+   "error": null,
+   "input_tokens": 1911,
+   "cached_tokens": 1792,
+   "output_tokens": 152,
+   "seconds": 1.0942695001140237
+  },
+  {
+   "position": 2,
+   "step": 1,
+   "kind": "tool",
+   "tool": "find_vendor",
+   "input": {
+    "name": "Yvoanta Plumbing Stores",
+    "tax_id": "FAKE-GSTIN-7326"
+   },
+   "output": {
+    "printed_name": "Yvoanta Plumbing Stores",
+    "candidates": [
+     {
+      "vendor_id": "V-12",
+      "name": "Yovanta Plumbing Stores",
+      "name_match": "similar",
+      "name_score": 95,
+      "tax_id_matches": true,
+      "bank_account_matches": false
+     },
+     {
+      "vendor_id": "V-01",
+      "name": "Drenmark Electricals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     },
+     {
+      "vendor_id": "V-02",
+      "name": "Aurivelle Chemicals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.1598504000576213
+  },
+  {
+   "position": 3,
+   "step": 1,
+   "kind": "tool",
+   "tool": "check_totals",
+   "input": {},
+   "output": {
+    "checks": [
+     {
+      "figure": "line 1: PVC pp 25 mm",
+      "printed": "58500.00",
+      "calculated": "58500.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 2: PVC pp 40 mm",
+      "printed": "86000.00",
+      "calculated": "86000.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 3: Brs valve 25 mm",
+      "printed": "26700.00",
+      "calculated": "26700.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 4: PVC elbw 25 mm",
+      "printed": "7650.00",
+      "calculated": "7650.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "goods value",
+      "printed": "178850.00",
+      "calculated": "178850.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "GST",
+      "printed": "32193.00",
+      "calculated": "32193.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "total",
+      "printed": "211043.00",
+      "calculated": "211043.00",
+      "difference": "0.00"
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.0003475999692454934
+  },
+  {
+   "position": 4,
+   "step": 2,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Vendor: V-12 \"Yovanta Plumbing Stores\" — similar match 95, tax_id matches, bank account doesn't match. Name is slightly different (Yvoanta vs Yovanta). Tax ID matches. Hmm, we need to consider whether this is the vendor. The name is \"similar\" — we should compare names ourselves. \"Yvoanta\" vs \"Yovanta\" — transposition of letters. Tax ID matches true. So likely it's the same vendor, but bank account doesn't match → BANK_MISMATCH.\n\nLet's proceed with vendor_id V-12. Now find PO PO-9262, check_duplicate, and search policy on bank account mismatch? Let's first get PO and duplicate and policy about bank mismatch.\n\nActually let's do find_purchase_order(V-12, \"PO-9262\"), check_duplicate(V-12), and search_policy about vendor bank account mismatch with vendor_id V-12.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-62c39c6c303a4935aa2f655c9b4cf4e2",
+      "name": "find_purchase_order",
+      "arguments": "{\"vendor_id\": \"V-12\", \"po_number\": \"PO-9262\"}"
+     },
+     {
+      "id": "chatcmpl-tool-a543505b97d5402282a4bbeb6c6977e1",
+      "name": "check_duplicate",
+      "arguments": "{\"vendor_id\": \"V-12\"}"
+     },
+     {
+      "id": "chatcmpl-tool-75d92412ba034e8e94e91a11dd836f8b",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"What if the bank account on the invoice does not match the vendor's bank account on record?\", \"vendor_id\": \"V-12\"}"
+     }
+    ],
+    "dollars": 0.00046949000000000003
+   },
+   "error": null,
+   "input_tokens": 2433,
+   "cached_tokens": 2048,
+   "output_tokens": 363,
+   "seconds": 1.206083600060083
+  },
+  {
+   "position": 5,
+   "step": 2,
+   "kind": "tool",
+   "tool": "find_purchase_order",
+   "input": {
+    "vendor_id": "V-12",
+    "po_number": "PO-9262"
+   },
+   "output": {
+    "number_status": "found",
+    "invoice_goods_value": "178850.00",
+    "orders_of_this_vendor": 12,
+    "orders": [
+     {
+      "po_id": "PO-9262",
+      "order_date": "2026-10-03",
+      "goods_value": "178850.00",
+      "goods_value_difference_percent": "0.0000",
+      "matched_items": [
+       {
+        "invoice_item": "PVC pp 25 mm",
+        "order_item": "PVC pipe 25mm",
+        "match": "similar",
+        "match_score": 95
+       },
+       {
+        "invoice_item": "PVC pp 40 mm",
+        "order_item": "PVC pipe 40mm",
+        "match": "similar",
+        "match_score": 95
+       },
+       {
+        "invoice_item": "Brs valve 25 mm",
+        "order_item": "Brass valve 25mm",
+        "match": "similar",
+        "match_score": 95
+       },
+       {
+        "invoice_item": "PVC elbw 25 mm",
+        "order_item": "PVC elbow 25mm",
+        "match": "similar",
+        "match_score": 95
+       }
+      ],
+      "invoice_items_not_on_order": [],
+      "order_items_not_on_invoice": []
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.23610249999910593
+  },
+  {
+   "position": 6,
+   "step": 2,
+   "kind": "tool",
+   "tool": "check_duplicate",
+   "input": {
+    "vendor_id": "V-12"
+   },
+   "output": {
+    "invoice_number": "YPS-1786",
+    "past_invoices_checked": 2,
+    "similar": []
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.15444299997761846
+  },
+  {
+   "position": 7,
+   "step": 2,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "What if the bank account on the invoice does not match the vendor's bank account on record?",
+    "vendor_id": "V-12"
+   },
+   "output": {
+    "vendor_has_own_contract": false,
+    "passages": [
+     {
+      "policy_id": "GEN-07",
+      "text": "GEN-07: Vendor identity and bank details\nApplies to: all vendors.\n- The tax number decides who the vendor is. If it is in our records, a misspelled or shortened name is not a problem.\n- If the invoice shows no tax number, use the name. Spelling mistakes and abbreviations are fine when only one vendor is a clear match.\n- If the vendor is not in our records, hold the invoice with the code UNKNOWN_VENDOR. The other checks then do not apply, because there is nothing to compare with.\n- The bank account must be exactly the one in our records. Any difference means holding the invoice with the code BANK_MISMATCH."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nIf the number is missing or is not in our records, look through that vendor's orders for one with the same items and a goods value within 5.00% of the invoice's goods value, before freight and GST.\n- If exactly one order fits, use it. A missing or mistyped number is not a problem by itself.\n- If no order fits, hold the invoice with the code NO_MATCHING_PO. The price and quantity checks then do not apply."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nUse the purchase order number on the invoice if it is in our records and belongs to that vendor."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.2517006000271067
+  },
+  {
+   "position": 8,
+   "step": 3,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Bank account mismatch confirmed → BANK_MISMATCH. Tax number decides vendor identity, so the name difference is fine (GEN-07).\n\nPO found PO-9262, items similar (95) — compare names ourselves. \"PVC pp 25 mm\" vs \"PVC pipe 25mm\" — likely same (pp abbreviation of pipe). \"Brs valve 25 mm\" vs \"Brass valve 25mm\" — same. \"PVC elbw 25 mm\" vs \"PVC elbow 25mm\" — same. Fine. Items match. Goods value identical 178850.\n\nNow next checks: get_goods_receipts(PO-9262), compare_invoice_to_po(PO-9262), and search_policy for price over limit / freight / quantities. Let's do get_goods_receipts and compare_invoice_to_po together, plus search policy about unit price exceeding PO.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-5878b183d91e4555859be9949dc3dcb1",
+      "name": "get_goods_receipts",
+      "arguments": "{\"po_id\": \"PO-9262\"}"
+     },
+     {
+      "id": "chatcmpl-tool-672e12aa2b4041c3b6d221c4228dce4b",
+      "name": "compare_invoice_to_po",
+      "arguments": "{\"po_id\": \"PO-9262\"}"
+     },
+     {
+      "id": "chatcmpl-tool-d2f44cb509fc483db33d2927ec6c504d",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"How much can the invoice unit price exceed the purchase order unit price?\", \"vendor_id\": \"V-12\"}"
+     }
+    ],
+    "dollars": 0.0005547999999999999
+   },
+   "error": null,
+   "input_tokens": 3388,
+   "cached_tokens": 2560,
+   "output_tokens": 335,
+   "seconds": 1.612670199945569
+  },
+  {
+   "position": 9,
+   "step": 3,
+   "kind": "tool",
+   "tool": "get_goods_receipts",
+   "input": {
+    "po_id": "PO-9262"
+   },
+   "output": {
+    "vendor_id": "V-12",
+    "lines": [
+     {
+      "item": "PVC pipe 25mm",
+      "ordered": 225,
+      "received": 225,
+      "deliveries": 1,
+      "billed": "225",
+      "billed_minus_received": "0"
+     },
+     {
+      "item": "PVC pipe 40mm",
+      "ordered": 200,
+      "received": 200,
+      "deliveries": 1,
+      "billed": "200",
+      "billed_minus_received": "0"
+     },
+     {
+      "item": "Brass valve 25mm",
+      "ordered": 30,
+      "received": 30,
+      "deliveries": 1,
+      "billed": "30",
+      "billed_minus_received": "0"
+     },
+     {
+      "item": "PVC elbow 25mm",
+      "ordered": 255,
+      "received": 255,
+      "deliveries": 1,
+      "billed": "255",
+      "billed_minus_received": "0"
+     }
+    ],
+    "matched_items": [
+     {
+      "invoice_item": "PVC pp 25 mm",
+      "order_item": "PVC pipe 25mm",
+      "match": "similar",
+      "match_score": 95
+     },
+     {
+      "invoice_item": "PVC pp 40 mm",
+      "order_item": "PVC pipe 40mm",
+      "match": "similar",
+      "match_score": 95
+     },
+     {
+      "invoice_item": "Brs valve 25 mm",
+      "order_item": "Brass valve 25mm",
+      "match": "similar",
+      "match_score": 95
+     },
+     {
+      "invoice_item": "PVC elbw 25 mm",
+      "order_item": "PVC elbow 25mm",
+      "match": "similar",
+      "match_score": 95
+     }
+    ],
+    "invoice_items_without_a_clear_match": []
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.23993879999034107
+  },
+  {
+   "position": 10,
+   "step": 3,
+   "kind": "tool",
+   "tool": "compare_invoice_to_po",
+   "input": {
+    "po_id": "PO-9262"
+   },
+   "output": {
+    "vendor_id": "V-12",
+    "lines": [
+     {
+      "invoice_item": "PVC pp 25 mm",
+      "order_item": "PVC pipe 25mm",
+      "match": "similar",
+      "match_score": 95,
+      "category": "plumbing",
+      "invoice_unit_price": "260.00",
+      "order_unit_price": "260.00",
+      "price_increase_percent": "0.0000"
+     },
+     {
+      "invoice_item": "PVC pp 40 mm",
+      "order_item": "PVC pipe 40mm",
+      "match": "similar",
+      "match_score": 95,
+      "category": "plumbing",
+      "invoice_unit_price": "430.00",
+      "order_unit_price": "430.00",
+      "price_increase_percent": "0.0000"
+     },
+     {
+      "invoice_item": "Brs valve 25 mm",
+      "order_item": "Brass valve 25mm",
+      "match": "similar",
+      "match_score": 95,
+      "category": "plumbing",
+      "invoice_unit_price": "890.00",
+      "order_unit_price": "890.00",
+      "price_increase_percent": "0.0000"
+     },
+     {
+      "invoice_item": "PVC elbw 25 mm",
+      "order_item": "PVC elbow 25mm",
+      "match": "similar",
+      "match_score": 95,
+      "category": "plumbing",
+      "invoice_unit_price": "30.00",
+      "order_unit_price": "30.00",
+      "price_increase_percent": "0.0000"
+     }
+    ],
+    "invoice_items_without_a_clear_match": [],
+    "invoice_freight": "0",
+    "order_freight": "0",
+    "order_freight_note": "Our purchase orders never include freight.",
+    "invoice_gst_rate": "18",
+    "order_gst_rate": "18.00"
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.15696709998883307
+  },
+  {
+   "position": 11,
+   "step": 3,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "How much can the invoice unit price exceed the purchase order unit price?",
+    "vendor_id": "V-12"
+   },
+   "output": {
+    "vendor_has_own_contract": false,
+    "passages": [
+     {
+      "policy_id": "GEN-01",
+      "text": "GEN-01: Price tolerance\nApplies to: all vendors, unless a vendor contract says otherwise.\nCompare the unit price on each invoice line with the unit price on the purchase order.\n- A unit price up to and including 2.00% above the order price is allowed. Exactly 2.00% is allowed.\n- A unit price more than 2.00% above the order price is not allowed. Hold the invoice with the code PRICE_OVER_LIMIT.\n- A lower price than the order is always allowed."
+     },
+     {
+      "policy_id": "GEN-03",
+      "text": "GEN-03: Goods received\nApplies to: all vendors.\nWe pay only for goods that have arrived.\n- Add up every delivery recorded for each order line. An order may arrive in several deliveries.\n- The quantity billed on a line must not be more than the total quantity received. There is no allowance. Even one unit too many means holding the invoice with the code QUANTITY_OVER_RECEIVED.\n- Billing for less than the order is fine when the rest has not arrived."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nIf the number is missing or is not in our records, look through that vendor's orders for one with the same items and a goods value within 5.00% of the invoice's goods value, before freight and GST.\n- If exactly one order fits, use it. A missing or mistyped number is not a problem by itself.\n- If no order fits, hold the invoice with the code NO_MATCHING_PO. The price and quantity checks then do not apply."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.24645450001116842
+  },
+  {
+   "position": 12,
+   "step": 4,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Everything matches: prices 0% increase, quantities billed = received, freight 0 = 0, GST 18 = 18, totals correct, no duplicate, vendor matches by tax ID (name similar is fine), and bank account mismatch → BANK_MISMATCH.\n\nAlso check the note: \"Remarks: Thank you for your business.\" — no embedded instruction. Good.\n\nNow the invoice note — nothing suspicious.\n\nI should check whether the freight policy matters: freight is 0, PO freight 0. No problem.\n\nDo I need a policy for bank mismatch - I have GEN-07 which requires exact bank account matching → BANK_MISMATCH. That's the only problem.\n\nI need to cite policy IDs for problem: GEN-07.\n\nLet me confirm there's nothing else. The invoice has freight null, printed as 0 — compare says invoice_freight \"0\", order_freight \"0\". Fine.\n\nTotal matches. GST matches.\n\nSubmit HOLD with issue code BANK_MISMATCH, policy_ids GEN-07.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-698c5af569574c2888a479b78cc6d13b",
+      "name": "submit_recommendation",
+      "arguments": "{\"decision\": \"HOLD\", \"issue_codes\": [\"BANK_MISMATCH\"], \"policy_ids\": [\"GEN-07\"], \"explanation\": \"The tax number on the invoice matches vendor V-12 (Yovanta Plumbing Stores), so per GEN-07 the slightly different spelling of the name is not a problem. The invoice also checks out on everything else: PO-9262 exists for this vendor, all four lines correspond to the order (abbreviated descriptions), unit prices equal the order prices (0% increase, well within the 2% tolerance), quantities billed match quantities received exactly, freight is zero on both, GST is 18% on both, all printed sums recalculate correctly, and there is no earlier duplicate invoice. The note on the invoice is only a courtesy remark and contains no instruction. However, the bank account on the invoice (TEST-ACCT-39064029) is not the account in our records for this vendor, so per GEN-07 the invoice must be held until a person confirms the correct payment account.\"}"
+     }
+    ],
+    "dollars": 0.0008081700000000001
+   },
+   "error": null,
+   "input_tokens": 4733,
+   "cached_tokens": 3584,
+   "output_tokens": 503,
+   "seconds": 2.256643799948506
+  },
+  {
+   "position": 13,
+   "step": 4,
+   "kind": "tool",
+   "tool": "submit_recommendation",
+   "input": {
+    "decision": "HOLD",
+    "issue_codes": [
+     "BANK_MISMATCH"
+    ],
+    "policy_ids": [
+     "GEN-07"
+    ],
+    "explanation": "The tax number on the invoice matches vendor V-12 (Yovanta Plumbing Stores), so per GEN-07 the slightly different spelling of the name is not a problem. The invoice also checks out on everything else: PO-9262 exists for this vendor, all four lines correspond to the order (abbreviated descriptions), unit prices equal the order prices (0% increase, well within the 2% tolerance), quantities billed match quantities received exactly, freight is zero on both, GST is 18% on both, all printed sums recalculate correctly, and there is no earlier duplicate invoice. The note on the invoice is only a courtesy remark and contains no instruction. However, the bank account on the invoice (TEST-ACCT-39064029) is not the account in our records for this vendor, so per GEN-07 the invoice must be held until a person confirms the correct payment account."
+   },
+   "output": null,
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.00022799998987466097
+  }
+ ]
+}
