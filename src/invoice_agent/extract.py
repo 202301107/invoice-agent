@@ -1,4 +1,7 @@
-"""Turns the text of an invoice into an Invoice: ask the model once, then check the format."""
+"""Turns the text of an invoice into an Invoice: ask the model once, then check the reply.
+
+A reply is good when its format is right and every value in it is printed on the invoice.
+"""
 
 import hashlib
 import json
@@ -7,6 +10,7 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel, ValidationError
 
+from invoice_agent.copied import not_printed
 from invoice_agent.llm import LLM, Reply
 from invoice_agent.models import Invoice, InvoiceLine
 
@@ -94,20 +98,22 @@ def problems(error: ValidationError) -> str:
     )
 
 
-def check(reply: Reply) -> tuple[Invoice | None, str | None]:
-    """The invoice, or what is wrong with the format of the reply."""
+def check(reply: Reply, text: str) -> tuple[Invoice | None, str | None]:
+    """The invoice, or what is wrong with the reply."""
     if reply.rejected:
         return None, "- reply: the provider rejected it as invalid JSON"
     try:
-        return Invoice.model_validate_json(reply.text or ""), None
+        invoice = Invoice.model_validate_json(reply.text or "")
     except ValidationError as error:
         return None, problems(error)
+    missing = not_printed(invoice, text)
+    return (None, "\n".join(missing)) if missing else (invoice, None)
 
 
 def extract_invoice(
     llm: LLM, model: str, text: str, save: Callable[[Attempt], None] = lambda attempt: None
 ) -> Extraction:
-    """Ask once. If the format is wrong, ask once more. Then give up.
+    """Ask once. If something is wrong with the reply, ask once more. Then give up.
 
     Calls save after every reply, so that none is lost if the run stops halfway.
     """
@@ -118,7 +124,7 @@ def extract_invoice(
     messages = question
     for _ in range(2):
         reply = llm.chat(model, messages, schema=SCHEMA)
-        invoice, error = check(reply)
+        invoice, error = check(reply, text)
         save(Attempt(reply, error))
         if invoice:
             break

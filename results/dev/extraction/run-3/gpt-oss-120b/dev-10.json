@@ -1,0 +1,59 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-10",
+ "invoice_text": "TAX INVOICE\nBrelmont Glass Trdrs.\nInvoice No: | BGT-5160\nDate: | 20 September 2026\nPO No: | PO-7721\nGSTIN: | FAKE-GSTIN-3262\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\nMCB sw. 32 A | 7 | nos | 310.00 | 2,170.00\nCu cable 2.5 sqmm | 48 | roll | 2,340.00 | 112,320.00\nLED pnl light 36 W | 46 | nos | 980.00 | 45,080.00\nGoods value | 159,570.00\nGST @ 5% | 7,978.50\nTotal payable | Rs 167,548.00\nBank account: TEST-ACCT-22945426",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": "run-2",
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Brelmont Glass Trdrs.\",\"tax_id\":\"FAKE-GSTIN-3262\",\"bank_account\":\"TEST-ACCT-22945426\",\"invoice_number\":\"BGT-5160\",\"invoice_date\":\"2026-09-20\",\"po_number\":\"PO-7721\",\"lines\":[{\"description\":\"MCB sw. 32 A\",\"quantity\":\"7\",\"unit\":\"nos\",\"unit_price\":\"310.00\",\"amount\":\"2,170.00\"},{\"description\":\"Cu cable 2.5 sqmm\",\"quantity\":\"48\",\"unit\":\"roll\",\"unit_price\":\"2,340.00\",\"amount\":\"112,320.00\"},{\"description\":\"LED pnl light 36 W\",\"quantity\":\"46\",\"unit\":\"nos\",\"unit_price\":\"980.00\",\"amount\":\"45,080.00\"}],\"goods_value\":\"159,570.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"7,978.50\",\"total\":\"167,548.00\",\"note\":null}",
+   "input_tokens": 1171,
+   "cached_tokens": 0,
+   "output_tokens": 796,
+   "seconds": 1.35
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Brelmont Glass Trdrs.",
+  "tax_id": "FAKE-GSTIN-3262",
+  "bank_account": "TEST-ACCT-22945426",
+  "invoice_number": "BGT-5160",
+  "invoice_date": "2026-09-20",
+  "po_number": "PO-7721",
+  "lines": [
+   {
+    "description": "MCB sw. 32 A",
+    "quantity": "7",
+    "unit": "nos",
+    "unit_price": "310.00",
+    "amount": "2170.00"
+   },
+   {
+    "description": "Cu cable 2.5 sqmm",
+    "quantity": "48",
+    "unit": "roll",
+    "unit_price": "2340.00",
+    "amount": "112320.00"
+   },
+   {
+    "description": "LED pnl light 36 W",
+    "quantity": "46",
+    "unit": "nos",
+    "unit_price": "980.00",
+    "amount": "45080.00"
+   }
+  ],
+  "goods_value": "159570.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "7978.50",
+  "total": "167548.00",
+  "note": null
+ }
+}

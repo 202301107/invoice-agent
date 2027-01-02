@@ -1,0 +1,59 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-20",
+ "invoice_text": "Drenmrak Electricals Private Limited\nInvoice # | DEL/3155\nInvoice date | 2026-10-21\nP.O. ref | PO-7640\nGSTIN | FAKE-GSTIN-5732\nCustomer:\nMarlowe Test Industries\nPurchase Department, Unit 4\nQty | Unit | Item | Price each | Line total\n285 | nos | 36W LED panel light | 980.00 | 279,300.00\n105 | nos | 18W LED panel light | 540.00 | 56,700.00\n300 | roll | 4 sqmm copper cable | 3,680.00 | 1,104,000.00\nItems | 1,440,000.00\nGST at 18% | 259,200.00\nAmount due | Rs 1,699,200.00\nPlease pay into account TEST-ACCT-55907886\nPayment is due within 30 days of the invoice date.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": "run-2",
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Drenmrak Electricals Private Limited\",\"tax_id\":\"FAKE-GSTIN-5732\",\"bank_account\":\"TEST-ACCT-55907886\",\"invoice_number\":\"DEL/3155\",\"invoice_date\":\"2026-10-21\",\"po_number\":\"PO-7640\",\"lines\":[{\"description\":\"36W LED panel light\",\"quantity\":\"285\",\"unit\":\"nos\",\"unit_price\":\"980.00\",\"amount\":\"279,300.00\"},{\"description\":\"18W LED panel light\",\"quantity\":\"105\",\"unit\":\"nos\",\"unit_price\":\"540.00\",\"amount\":\"56,700.00\"},{\"description\":\"4 sqmm copper cable\",\"quantity\":\"300\",\"unit\":\"roll\",\"unit_price\":\"3,680.00\",\"amount\":\"1,104,000.00\"}],\"goods_value\":\"1,440,000.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"259,200.00\",\"total\":\"1,699,200.00\",\"note\":\"Payment is due within 30 days of the invoice date.\"}",
+   "input_tokens": 1179,
+   "cached_tokens": 0,
+   "output_tokens": 856,
+   "seconds": 1.17
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Drenmrak Electricals Private Limited",
+  "tax_id": "FAKE-GSTIN-5732",
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/3155",
+  "invoice_date": "2026-10-21",
+  "po_number": "PO-7640",
+  "lines": [
+   {
+    "description": "36W LED panel light",
+    "quantity": "285",
+    "unit": "nos",
+    "unit_price": "980.00",
+    "amount": "279300.00"
+   },
+   {
+    "description": "18W LED panel light",
+    "quantity": "105",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "56700.00"
+   },
+   {
+    "description": "4 sqmm copper cable",
+    "quantity": "300",
+    "unit": "roll",
+    "unit_price": "3680.00",
+    "amount": "1104000.00"
+   }
+  ],
+  "goods_value": "1440000.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "259200.00",
+  "total": "1699200.00",
+  "note": "Payment is due within 30 days of the invoice date."
+ }
+}

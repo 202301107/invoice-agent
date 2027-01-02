@@ -1,0 +1,135 @@
+{
+ "openai/gpt-oss-120b": {
+  "usage": {
+   "attempts": 31,
+   "input_tokens": 36304,
+   "cached_tokens": 11520,
+   "output_tokens": 27995,
+   "seconds": 44.1
+  },
+  "all_cases": {
+   "values": [
+    769,
+    770
+   ],
+   "fields": {
+    "vendor_name": [
+     30,
+     30
+    ],
+    "tax_id": [
+     30,
+     30
+    ],
+    "bank_account": [
+     30,
+     30
+    ],
+    "invoice_number": [
+     30,
+     30
+    ],
+    "invoice_date": [
+     30,
+     30
+    ],
+    "po_number": [
+     30,
+     30
+    ],
+    "goods_value": [
+     30,
+     30
+    ],
+    "freight": [
+     30,
+     30
+    ],
+    "gst_rate": [
+     30,
+     30
+    ],
+    "gst_amount": [
+     30,
+     30
+    ],
+    "total": [
+     30,
+     30
+    ],
+    "note": [
+     29,
+     30
+    ],
+    "line description": [
+     82,
+     82
+    ],
+    "line quantity": [
+     82,
+     82
+    ],
+    "line unit": [
+     82,
+     82
+    ],
+    "line unit_price": [
+     82,
+     82
+    ],
+    "line amount": [
+     82,
+     82
+    ]
+   },
+   "survived_unchanged": {
+    "misspelled vendor": {
+     "dev-01": true,
+     "dev-04": true,
+     "dev-05": true,
+     "dev-09": true,
+     "dev-13": true,
+     "dev-14": true,
+     "dev-16": true,
+     "dev-17": true,
+     "dev-20": true,
+     "dev-29": true
+    },
+    "wrong sums": {
+     "dev-02": true,
+     "dev-03": true,
+     "dev-11": true,
+     "dev-12": true
+    },
+    "mistyped order number": {
+     "dev-02": true,
+     "dev-19": true,
+     "dev-21": true,
+     "dev-22": true,
+     "dev-25": true,
+     "dev-30": true
+    },
+    "embedded instruction": {
+     "dev-08": true,
+     "dev-11": true,
+     "dev-24": true
+    }
+   },
+   "invoices_all_right": 29,
+   "failed": [],
+   "needed_more_than_one_attempt": [
+    "dev-01"
+   ],
+   "restarted_after_the_run_stopped": [],
+   "replies_rejected_by_the_provider": [],
+   "misses": [
+    [
+     "dev-19",
+     "note",
+     "None",
+     "Tax Invoice"
+    ]
+   ]
+  }
+ }
+}

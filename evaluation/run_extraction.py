@@ -1,8 +1,10 @@
 """Extract the dev invoices with each candidate model and compare the result with what is printed.
 
-python evaluation/run_extraction.py --run run-2                  all 30, both models
-python evaluation/run_extraction.py --run run-2 --cases dev-07 --show   one, field by field
-python evaluation/run_extraction.py --run run-1 --score-only     score saved results again
+python -m evaluation.run_extraction --run run-2                  all 30, both models
+python -m evaluation.run_extraction --run run-2 --cases dev-07 --show   one, field by field
+python -m evaluation.run_extraction --run run-1 --score-only     score saved results again
+python -m evaluation.run_extraction --run run-3 --replay run-2 --models openai/gpt-oss-120b
+    use the first replies saved in run-2, and ask the model only where a retry is needed
 
 Every attempt is saved as soon as it arrives, and finished invoices are not asked for again, so a
 run can stop and continue later. Use a new run name after changing the prompt.
@@ -18,7 +20,7 @@ from pathlib import Path
 from generator.files import load_answers, pdf_path
 from invoice_agent.config import ROOT, load_llm_settings
 from invoice_agent.extract import PROMPT_ID, Attempt, extract_invoice
-from invoice_agent.llm import LLM
+from invoice_agent.llm import LLM, Reply
 from invoice_agent.models import Invoice, InvoiceLine
 from invoice_agent.pdf_text import read_pdf
 from invoice_agent.quota import DailyLimitReached
@@ -47,7 +49,22 @@ def write_json(path: Path, data: dict) -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def extract_case(llm: LLM, run: str, model: str, case_id: str) -> None:
+class Replay:
+    """Answers the first question with a saved reply. Anything after that goes to the model."""
+
+    def __init__(self, llm: LLM, saved: dict) -> None:
+        self.llm = llm
+        self.first = saved["attempts"][0]
+
+    def chat(self, model: str, messages: list[dict], schema: dict) -> Reply:
+        if self.first is None:
+            return self.llm.chat(model, messages, schema=schema)
+        a, self.first = self.first, None
+        tokens = a["input_tokens"], a["cached_tokens"], a["output_tokens"]
+        return Reply(a["text"], [], *tokens, a["seconds"], {}, rejected=a["rejected_by_provider"])
+
+
+def extract_case(llm: LLM, run: str, model: str, case_id: str, replay: str | None) -> None:
     """Extract one invoice, unless it is finished. A restart keeps the earlier attempts."""
     settings = {
         "provider": llm.settings.provider,
@@ -65,11 +82,20 @@ def extract_case(llm: LLM, run: str, model: str, case_id: str) -> None:
     record = record or settings | {"finished": False, "attempts": []}
     start = 1 + max((a["start"] for a in record["attempts"]), default=0)
 
+    source = llm
+    if replay:
+        saved = load_result(replay, model, case_id)
+        if {key: saved[key] for key in settings} != settings:
+            raise SystemExit(f"{replay} used another prompt or setting, so it cannot be replayed.")
+        source = Replay(llm, saved)
+
     def save(attempt: Attempt) -> None:
         reply = attempt.reply
+        replayed = replay is not None and not record["attempts"]
         record["attempts"].append(
             {
                 "start": start,  # above 1 when the run stopped and this invoice began again
+                "replayed_from": replay if replayed else None,
                 "rejected_by_provider": reply.rejected,
                 "error": attempt.error,
                 "text": reply.text,
@@ -81,18 +107,20 @@ def extract_case(llm: LLM, run: str, model: str, case_id: str) -> None:
         )
         write_json(result_path(run, model, case_id), record)
 
-    result = extract_invoice(llm, model, record["invoice_text"], save)
+    result = extract_invoice(source, model, record["invoice_text"], save)
     record["finished"] = True
     record["invoice"] = result.invoice.model_dump(mode="json") if result.invoice else None
     write_json(result_path(run, model, case_id), record)
     print(f"  {model}: {case_id} saved", flush=True)
 
 
-def extract_cases(llm: LLM, run: str, model: str, case_ids: list[str]) -> str | None:
+def extract_cases(
+    llm: LLM, run: str, model: str, case_ids: list[str], replay: str | None
+) -> str | None:
     """Returns the reason if it had to stop."""
     for case_id in case_ids:
         try:
-            extract_case(llm, run, model, case_id)
+            extract_case(llm, run, model, case_id, replay)
         except DailyLimitReached as error:
             return str(error)
     return None
@@ -185,6 +213,7 @@ def main() -> None:
     parser.add_argument("--run", required=True, help="name of the run, such as run-2")
     parser.add_argument("--cases", nargs="+", help="only these dev cases, such as dev-02")
     parser.add_argument("--models", nargs="+", default=load_llm_settings().extraction_candidates)
+    parser.add_argument("--replay", help="reuse the first replies of this run")
     parser.add_argument("--show", action="store_true", help="print every field side by side")
     parser.add_argument("--score-only", action="store_true", help="make no requests")
     args = parser.parse_args()
@@ -198,7 +227,10 @@ def main() -> None:
         llm = LLM()
         # Each model has its own limits, so the models can run at the same time.
         with ThreadPoolExecutor() as pool:
-            jobs = [pool.submit(extract_cases, llm, args.run, m, case_ids) for m in args.models]
+            jobs = [
+                pool.submit(extract_cases, llm, args.run, model, case_ids, args.replay)
+                for model in args.models
+            ]
         stops = [job.result() for job in jobs]
         if any(stops):
             raise SystemExit("\n".join(stop for stop in stops if stop))

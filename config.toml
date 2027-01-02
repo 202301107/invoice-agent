@@ -7,6 +7,7 @@ base_url = "https://api.groq.com/openai/v1"
 api_key_env = "GROQ_API_KEY"
 # Set explicitly because the default differs between models.
 reasoning_effort = "medium"
+extraction_model = "openai/gpt-oss-120b"  # chosen on the dev set
 extraction_candidates = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]
 agent_candidates = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
 

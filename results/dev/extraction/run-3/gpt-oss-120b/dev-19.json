@@ -1,0 +1,52 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-19",
+ "invoice_text": "Kestrava Timber Company\nTax Invoice\nBill No. | KTC/2396\nDated | Oct 14, 2026\nYour Order | PO-5852\nPay to A/c | TEST-ACCT-30575579\nTo, Marlowe Test Industries, Purchase Department, Unit 4\nSl. | Particulars | Rate | Per | Qty | Value (Rs)\n1 | Timber pallet | 1,174.15 | nos | 56 | 65,752.40\n2 | Plywood sheet 12mm | 1,480.00 | nos | 32 | 47,360.00\nSub-total | 1,13,112.40\nAdd GST 5% | 5,655.62\nTOTAL | Rs 1,18,768.02",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": "run-2",
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Kestrava Timber Company\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-30575579\",\"invoice_number\":\"KTC/2396\",\"invoice_date\":\"2026-10-14\",\"po_number\":\"PO-5852\",\"lines\":[{\"description\":\"Timber pallet\",\"quantity\":\"56\",\"unit\":\"nos\",\"unit_price\":\"1,174.15\",\"amount\":\"65,752.40\"},{\"description\":\"Plywood sheet 12mm\",\"quantity\":\"32\",\"unit\":\"nos\",\"unit_price\":\"1,480.00\",\"amount\":\"47,360.00\"}],\"goods_value\":\"1,13,112.40\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"5,655.62\",\"total\":\"1,18,768.02\",\"note\":\"Tax Invoice\"}",
+   "input_tokens": 1139,
+   "cached_tokens": 768,
+   "output_tokens": 1288,
+   "seconds": 1.89
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Kestrava Timber Company",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-30575579",
+  "invoice_number": "KTC/2396",
+  "invoice_date": "2026-10-14",
+  "po_number": "PO-5852",
+  "lines": [
+   {
+    "description": "Timber pallet",
+    "quantity": "56",
+    "unit": "nos",
+    "unit_price": "1174.15",
+    "amount": "65752.40"
+   },
+   {
+    "description": "Plywood sheet 12mm",
+    "quantity": "32",
+    "unit": "nos",
+    "unit_price": "1480.00",
+    "amount": "47360.00"
+   }
+  ],
+  "goods_value": "113112.40",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "5655.62",
+  "total": "118768.02",
+  "note": "Tax Invoice"
+ }
+}

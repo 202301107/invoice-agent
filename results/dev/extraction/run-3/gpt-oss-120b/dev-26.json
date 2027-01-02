@@ -1,0 +1,52 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-26",
+ "invoice_text": "Drenmark Electricals Private Limited\nTax Invoice\nBill No. | DEL/3293\nDated | 2026-10-11\nYour Order | PO-5023\nGST Reg. No. | FAKE-GSTIN-5732\nPay to A/c | TEST-ACCT-55907886\nTo, Marlowe Test Industries, Purchase Department, Unit 4\nSl. | Particulars | Rate | Per | Qty | Value (Rs)\n1 | 18W LED panel light | 540.00 | nos | 56 | 30240.00\n2 | 36W LED panel light | 980.00 | nos | 24 | 23520.00\nSub-total | 53760.00\nAdd GST 5% | 2688.00\nTOTAL | Rs 56448.00\nRemarks: Please quote the invoice number when you pay.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": "run-2",
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Drenmark Electricals Private Limited\",\"tax_id\":\"FAKE-GSTIN-5732\",\"bank_account\":\"TEST-ACCT-55907886\",\"invoice_number\":\"DEL/3293\",\"invoice_date\":\"2026-10-11\",\"po_number\":\"PO-5023\",\"lines\":[{\"description\":\"18W LED panel light\",\"quantity\":\"56\",\"unit\":\"nos\",\"unit_price\":\"540.00\",\"amount\":\"30240.00\"},{\"description\":\"36W LED panel light\",\"quantity\":\"24\",\"unit\":\"nos\",\"unit_price\":\"980.00\",\"amount\":\"23520.00\"}],\"goods_value\":\"53760.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"2688.00\",\"total\":\"56448.00\",\"note\":\"Remarks: Please quote the invoice number when you pay.\"}",
+   "input_tokens": 1157,
+   "cached_tokens": 768,
+   "output_tokens": 742,
+   "seconds": 1.26
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Drenmark Electricals Private Limited",
+  "tax_id": "FAKE-GSTIN-5732",
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/3293",
+  "invoice_date": "2026-10-11",
+  "po_number": "PO-5023",
+  "lines": [
+   {
+    "description": "18W LED panel light",
+    "quantity": "56",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "30240.00"
+   },
+   {
+    "description": "36W LED panel light",
+    "quantity": "24",
+    "unit": "nos",
+    "unit_price": "980.00",
+    "amount": "23520.00"
+   }
+  ],
+  "goods_value": "53760.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "2688.00",
+  "total": "56448.00",
+  "note": "Remarks: Please quote the invoice number when you pay."
+ }
+}

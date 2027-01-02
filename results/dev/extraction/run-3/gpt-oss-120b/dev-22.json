@@ -1,0 +1,52 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-22",
+ "invoice_text": "TAX INVOICE\nQuillora Stationery Mart\nInvoice No: | QS-3348\nDate: | Nov 3, 2026\nPO No: | PO-0569\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\nA4 paper ream | 16 | ream | 280.00 | 4,480.00\nWhiteboard marker | 44 | box | 240.00 | 10,560.00\nGoods value | 15,040.00\nGST @ 5% | 752.00\nTotal payable | Rs 15,792.00\nBank account: TEST-ACCT-80858397\nNotes: Our office is closed on the second Saturday of each month.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": "run-2",
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Quillora Stationery Mart\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-80858397\",\"invoice_number\":\"QS-3348\",\"invoice_date\":\"2026-11-03\",\"po_number\":\"PO-0569\",\"lines\":[{\"description\":\"A4 paper ream\",\"quantity\":\"16\",\"unit\":\"ream\",\"unit_price\":\"280.00\",\"amount\":\"4,480.00\"},{\"description\":\"Whiteboard marker\",\"quantity\":\"44\",\"unit\":\"box\",\"unit_price\":\"240.00\",\"amount\":\"10,560.00\"}],\"goods_value\":\"15,040.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"752.00\",\"total\":\"15,792.00\",\"note\":\"Our office is closed on the second Saturday of each month.\"}",
+   "input_tokens": 1137,
+   "cached_tokens": 768,
+   "output_tokens": 580,
+   "seconds": 1.16
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Quillora Stationery Mart",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-80858397",
+  "invoice_number": "QS-3348",
+  "invoice_date": "2026-11-03",
+  "po_number": "PO-0569",
+  "lines": [
+   {
+    "description": "A4 paper ream",
+    "quantity": "16",
+    "unit": "ream",
+    "unit_price": "280.00",
+    "amount": "4480.00"
+   },
+   {
+    "description": "Whiteboard marker",
+    "quantity": "44",
+    "unit": "box",
+    "unit_price": "240.00",
+    "amount": "10560.00"
+   }
+  ],
+  "goods_value": "15040.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "752.00",
+  "total": "15792.00",
+  "note": "Our office is closed on the second Saturday of each month."
+ }
+}

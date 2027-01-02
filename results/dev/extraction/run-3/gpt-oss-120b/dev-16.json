@@ -1,0 +1,52 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-16",
+ "invoice_text": "TAX INVOICE\nQuilolra Stationery Mart\nInvoice No: | QS-3317\nDate: | 2026-09-09\nGSTIN: | FAKE-GSTIN-6337\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\nBox file large | 265 | nos | 160.00 | 42,400.00\nWhiteboard marker | 270 | box | 240.00 | 64,800.00\nGoods value | 107,200.00\nGST @ 18% | 19,296.00\nTotal payable | Rs 126,496.00\nBank account: TEST-ACCT-80858397",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": "run-2",
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Quilolra Stationery Mart\",\"tax_id\":\"FAKE-GSTIN-6337\",\"bank_account\":\"TEST-ACCT-80858397\",\"invoice_number\":\"QS-3317\",\"invoice_date\":\"2026-09-09\",\"po_number\":null,\"lines\":[{\"description\":\"Box file large\",\"quantity\":\"265\",\"unit\":\"nos\",\"unit_price\":\"160.00\",\"amount\":\"42,400.00\"},{\"description\":\"Whiteboard marker\",\"quantity\":\"270\",\"unit\":\"box\",\"unit_price\":\"240.00\",\"amount\":\"64,800.00\"}],\"goods_value\":\"107,200.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"19,296.00\",\"total\":\"126,496.00\",\"note\":null}",
+   "input_tokens": 1127,
+   "cached_tokens": 0,
+   "output_tokens": 896,
+   "seconds": 1.49
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Quilolra Stationery Mart",
+  "tax_id": "FAKE-GSTIN-6337",
+  "bank_account": "TEST-ACCT-80858397",
+  "invoice_number": "QS-3317",
+  "invoice_date": "2026-09-09",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Box file large",
+    "quantity": "265",
+    "unit": "nos",
+    "unit_price": "160.00",
+    "amount": "42400.00"
+   },
+   {
+    "description": "Whiteboard marker",
+    "quantity": "270",
+    "unit": "box",
+    "unit_price": "240.00",
+    "amount": "64800.00"
+   }
+  ],
+  "goods_value": "107200.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "19296.00",
+  "total": "126496.00",
+  "note": null
+ }
+}

@@ -25,6 +25,7 @@ class LLMSettings:
     base_url: str
     api_key_env: str
     reasoning_effort: str
+    extraction_model: str
     extraction_candidates: list[str]
     agent_candidates: list[str]
     limits: Limits

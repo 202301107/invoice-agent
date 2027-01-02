@@ -1,0 +1,52 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "reasoning_effort": "medium",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-18",
+ "invoice_text": "Nimbora Pkg. Pvt. Ltd.\nTax Invoice\nBill No. | NPK-1615\nDated | 25.09.2026\nYour Order | PO-7398\nGST Reg. No. | FAKE-GSTIN-9108\nPay to A/c | TEST-ACCT-16131786\nTo, Marlowe Test Industries, Purchase Department, Unit 4\nSl. | Particulars | Rate | Per | Qty | Value (Rs)\n1 | Bubble wrap roll 50m | 850.00 | roll | 106 | 90100.00\n2 | Carton box 18x12x12 | 70.00 | nos | 90 | 6300.00\nSub-total | 96400.00\nAdd GST 5% | 4820.00\nTOTAL | Rs 101220.00",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": "run-2",
+   "rejected_by_provider": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Nimbora Pkg. Pvt. Ltd.\",\"tax_id\":\"FAKE-GSTIN-9108\",\"bank_account\":\"TEST-ACCT-16131786\",\"invoice_number\":\"NPK-1615\",\"invoice_date\":\"2026-09-25\",\"po_number\":\"PO-7398\",\"lines\":[{\"description\":\"Bubble wrap roll 50m\",\"quantity\":\"106\",\"unit\":\"roll\",\"unit_price\":\"850.00\",\"amount\":\"90100.00\"},{\"description\":\"Carton box 18x12x12\",\"quantity\":\"90\",\"unit\":\"nos\",\"unit_price\":\"70.00\",\"amount\":\"6300.00\"}],\"goods_value\":\"96400.00\",\"freight\":null,\"gst_rate\":\"5\",\"gst_amount\":\"4820.00\",\"total\":\"101220.00\",\"note\":null}",
+   "input_tokens": 1152,
+   "cached_tokens": 0,
+   "output_tokens": 903,
+   "seconds": 1.22
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Nimbora Pkg. Pvt. Ltd.",
+  "tax_id": "FAKE-GSTIN-9108",
+  "bank_account": "TEST-ACCT-16131786",
+  "invoice_number": "NPK-1615",
+  "invoice_date": "2026-09-25",
+  "po_number": "PO-7398",
+  "lines": [
+   {
+    "description": "Bubble wrap roll 50m",
+    "quantity": "106",
+    "unit": "roll",
+    "unit_price": "850.00",
+    "amount": "90100.00"
+   },
+   {
+    "description": "Carton box 18x12x12",
+    "quantity": "90",
+    "unit": "nos",
+    "unit_price": "70.00",
+    "amount": "6300.00"
+   }
+  ],
+  "goods_value": "96400.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "4820.00",
+  "total": "101220.00",
+  "note": null
+ }
+}
