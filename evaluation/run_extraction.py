@@ -1,8 +1,9 @@
-"""Extract the dev invoices with each candidate model and compare the result with what is printed.
+"""Extract the dev invoices and compare the result with what is printed.
 
-python -m evaluation.run_extraction --run run-2                  all 30, both models
+python -m evaluation.run_extraction --run run-2                  all 30
 python -m evaluation.run_extraction --run run-2 --cases dev-07 --show   one, field by field
-python -m evaluation.run_extraction --run run-1 --score-only     score saved results again
+python -m evaluation.run_extraction --run run-3 --score-only --models openai/gpt-oss-120b
+    score saved results again, also those of a model we no longer call
 python -m evaluation.run_extraction --run run-3 --replay run-2 --models openai/gpt-oss-120b
     use the first replies saved in run-2, and ask the model only where a retry is needed
 
@@ -230,7 +231,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True, help="name of the run, such as run-2")
     parser.add_argument("--cases", nargs="+", help="only these dev cases, such as dev-02")
-    parser.add_argument("--models", nargs="+", default=load_llm_settings().extraction_candidates)
+    parser.add_argument("--models", nargs="+", default=[load_llm_settings().extraction_model])
     parser.add_argument("--replay", help="reuse the first replies of this run")
     parser.add_argument("--show", action="store_true", help="print every field side by side")
     parser.add_argument("--score-only", action="store_true", help="make no requests")

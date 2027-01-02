@@ -1,0 +1,67 @@
+{
+ "provider": "baseten",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "reasoning_effort": "high",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-28",
+ "invoice_text": "Drenmark Electricals Private Limited\nInvoice # | DEL/3357\nInvoice date | Sep 5, 2026\nP.O. ref | PO-8939\nCustomer:\nMarlowe Test Industries\nPurchase Department, Unit 4\nQty | Unit | Item | Price each | Line total\n65 | nos | LED pnl light 18 W | 540.00 | 35100.00\n270 | nos | LED pnl light 36 W | 999.60 | 269892.00\n250 | roll | Cu cable 4 sqmm | 3680.00 | 920000.00\n230 | roll | Cu cable 2.5 sqmm | 2340.00 | 538200.00\nItems | 1763192.00\nGST at 18% | 317374.56\nAmount due | Rs 2080566.56\nPlease pay into account TEST-ACCT-55907886",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": null,
+   "cut_off": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Drenmark Electricals Private Limited\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-55907886\",\"invoice_number\":\"DEL/3357\",\"invoice_date\":\"2026-09-05\",\"po_number\":\"PO-8939\",\"lines\":[{\"description\":\"LED pnl light 18 W\",\"quantity\":\"65\",\"unit\":\"nos\",\"unit_price\":\"540.00\",\"amount\":\"35100.00\"},{\"description\":\"LED pnl light 36 W\",\"quantity\":\"270\",\"unit\":\"nos\",\"unit_price\":\"999.60\",\"amount\":\"269892.00\"},{\"description\":\"Cu cable 4 sqmm\",\"quantity\":\"250\",\"unit\":\"roll\",\"unit_price\":\"3680.00\",\"amount\":\"920000.00\"},{\"description\":\"Cu cable 2.5 sqmm\",\"quantity\":\"230\",\"unit\":\"roll\",\"unit_price\":\"2340.00\",\"amount\":\"538200.00\"}],\"goods_value\":\"1763192.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"317374.56\",\"total\":\"2080566.56\",\"note\":\"Please pay into account TEST-ACCT-55907886\"}",
+   "input_tokens": 1185,
+   "cached_tokens": 768,
+   "output_tokens": 812,
+   "seconds": 3.08,
+   "dollars": 0.00092009
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Drenmark Electricals Private Limited",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/3357",
+  "invoice_date": "2026-09-05",
+  "po_number": "PO-8939",
+  "lines": [
+   {
+    "description": "LED pnl light 18 W",
+    "quantity": "65",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "35100.00"
+   },
+   {
+    "description": "LED pnl light 36 W",
+    "quantity": "270",
+    "unit": "nos",
+    "unit_price": "999.60",
+    "amount": "269892.00"
+   },
+   {
+    "description": "Cu cable 4 sqmm",
+    "quantity": "250",
+    "unit": "roll",
+    "unit_price": "3680.00",
+    "amount": "920000.00"
+   },
+   {
+    "description": "Cu cable 2.5 sqmm",
+    "quantity": "230",
+    "unit": "roll",
+    "unit_price": "2340.00",
+    "amount": "538200.00"
+   }
+  ],
+  "goods_value": "1763192.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "317374.56",
+  "total": "2080566.56",
+  "note": "Please pay into account TEST-ACCT-55907886"
+ }
+}

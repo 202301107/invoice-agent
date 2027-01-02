@@ -1,0 +1,60 @@
+{
+ "provider": "baseten",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "reasoning_effort": "high",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-01",
+ "invoice_text": "Cinrdal Paints and Coatings\nTax Invoice\nBill No. | CPC-2077\nDated | Sep 16, 2026\nYour Order | PO-5367\nPay to A/c | TEST-ACCT-17448791\nTo, Marlowe Test Industries, Purchase Department, Unit 4\nSl. | Particulars | Rate | Per | Qty | Value (Rs)\n1 | 5L thinner | 730.00 | can | 8 | 5,840.00\n2 | Grey wall paint 20L | 4,050.00 | bucket | 39 | 1,57,950.00\n3 | 9in paint roller | 210.00 | nos | 14 | 2,940.00\nSub-total | 1,66,730.00\nAdd GST 5% | 8,336.50\nTOTAL | Rs 1,75,066.00\nRemarks: Damaged goods can be returned within 7 days.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": null,
+   "cut_off": false,
+   "error": null,
+   "text": "{\n  \"vendor_name\": \"Cinrdal Paints and Coatings\",\n  \"tax_id\": null,\n  \"bank_account\": \"TEST-ACCT-17448791\",\n  \"invoice_number\": \"CPC-2077\",\n  \"invoice_date\": \"2026-09-16\",\n  \"po_number\": \"PO-5367\",\n  \"lines\": [\n    {\n      \"description\": \"5L thinner\",\n      \"quantity\": \"8\",\n      \"unit\": \"can\",\n      \"unit_price\": \"730.00\",\n      \"amount\": \"5,840.00\"\n    },\n    {\n      \"description\": \"Grey wall paint 20L\",\n      \"quantity\": \"39\",\n      \"unit\": \"bucket\",\n      \"unit_price\": \"4,050.00\",\n      \"amount\": \"1,57,950.00\"\n    },\n    {\n      \"description\": \"9in paint roller\",\n      \"quantity\": \"14\",\n      \"unit\": \"nos\",\n      \"unit_price\": \"210.00\",\n      \"amount\": \"2,940.00\"\n    }\n  ],\n  \"goods_value\": \"1,66,730.00\",\n  \"freight\": null,\n  \"gst_rate\": \"5\",\n  \"gst_amount\": \"8,336.50\",\n  \"total\": \"1,75,066.00\",\n  \"note\": \"Remarks: Damaged goods can be returned within 7 days.\"\n}",
+   "input_tokens": 1197,
+   "cached_tokens": 768,
+   "output_tokens": 753,
+   "seconds": 3.06,
+   "dollars": 0.0008640900000000001
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Cinrdal Paints and Coatings",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-17448791",
+  "invoice_number": "CPC-2077",
+  "invoice_date": "2026-09-16",
+  "po_number": "PO-5367",
+  "lines": [
+   {
+    "description": "5L thinner",
+    "quantity": "8",
+    "unit": "can",
+    "unit_price": "730.00",
+    "amount": "5840.00"
+   },
+   {
+    "description": "Grey wall paint 20L",
+    "quantity": "39",
+    "unit": "bucket",
+    "unit_price": "4050.00",
+    "amount": "157950.00"
+   },
+   {
+    "description": "9in paint roller",
+    "quantity": "14",
+    "unit": "nos",
+    "unit_price": "210.00",
+    "amount": "2940.00"
+   }
+  ],
+  "goods_value": "166730.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "8336.50",
+  "total": "175066.00",
+  "note": "Remarks: Damaged goods can be returned within 7 days."
+ }
+}

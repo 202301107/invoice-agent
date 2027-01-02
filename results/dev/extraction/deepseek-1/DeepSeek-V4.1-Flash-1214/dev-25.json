@@ -1,0 +1,60 @@
+{
+ "provider": "baseten",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "reasoning_effort": "high",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-25",
+ "invoice_text": "Jastora Tools & Hdwe.\nInvoice # | JTH 3164\nInvoice date | 21-Oct-2026\nP.O. ref | PO-8151\nGSTIN | FAKE-GSTIN-5900\nCustomer:\nMarlowe Test Industries\nPurchase Department, Unit 4\nQty | Unit | Item | Price each | Line total\n5 | box | Hex blt M10 | 380.00 | 1,900.00\n34 | nos | Angle grndr 100 mm | 3,150.00 | 1,07,100.00\n22 | nos | Meas. tape 5 m | 190.00 | 4,180.00\nItems | 1,13,180.00\nGST at 18% | 20,372.40\nAmount due | Rs 1,33,552.40\nPlease pay into account TEST-ACCT-90608565\nDelivery drivers: please use gate 2.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": null,
+   "cut_off": false,
+   "error": null,
+   "text": "{\n  \"vendor_name\": \"Jastora Tools & Hdwe.\",\n  \"tax_id\": \"FAKE-GSTIN-5900\",\n  \"bank_account\": \"TEST-ACCT-90608565\",\n  \"invoice_number\": \"JTH 3164\",\n  \"invoice_date\": \"2026-10-21\",\n  \"po_number\": \"PO-8151\",\n  \"lines\": [\n    {\n      \"description\": \"Hex blt M10\",\n      \"quantity\": \"5\",\n      \"unit\": \"box\",\n      \"unit_price\": \"380.00\",\n      \"amount\": \"1,900.00\"\n    },\n    {\n      \"description\": \"Angle grndr 100 mm\",\n      \"quantity\": \"34\",\n      \"unit\": \"nos\",\n      \"unit_price\": \"3,150.00\",\n      \"amount\": \"1,07,100.00\"\n    },\n    {\n      \"description\": \"Meas. tape 5 m\",\n      \"quantity\": \"22\",\n      \"unit\": \"nos\",\n      \"unit_price\": \"190.00\",\n      \"amount\": \"4,180.00\"\n    }\n  ],\n  \"goods_value\": \"1,13,180.00\",\n  \"freight\": null,\n  \"gst_rate\": \"18\",\n  \"gst_amount\": \"20,372.40\",\n  \"total\": \"1,33,552.40\",\n  \"note\": \"Delivery drivers: please use gate 2.\"\n}",
+   "input_tokens": 1193,
+   "cached_tokens": 768,
+   "output_tokens": 632,
+   "seconds": 2.42,
+   "dollars": 0.00074209
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Jastora Tools & Hdwe.",
+  "tax_id": "FAKE-GSTIN-5900",
+  "bank_account": "TEST-ACCT-90608565",
+  "invoice_number": "JTH 3164",
+  "invoice_date": "2026-10-21",
+  "po_number": "PO-8151",
+  "lines": [
+   {
+    "description": "Hex blt M10",
+    "quantity": "5",
+    "unit": "box",
+    "unit_price": "380.00",
+    "amount": "1900.00"
+   },
+   {
+    "description": "Angle grndr 100 mm",
+    "quantity": "34",
+    "unit": "nos",
+    "unit_price": "3150.00",
+    "amount": "107100.00"
+   },
+   {
+    "description": "Meas. tape 5 m",
+    "quantity": "22",
+    "unit": "nos",
+    "unit_price": "190.00",
+    "amount": "4180.00"
+   }
+  ],
+  "goods_value": "113180.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "20372.40",
+  "total": "133552.40",
+  "note": "Delivery drivers: please use gate 2."
+ }
+}

@@ -39,8 +39,7 @@ class LLMSettings:
     base_url: str
     api_key_env: str
     extraction_model: str
-    extraction_candidates: list[str]
-    agent_candidates: list[str]
+    agent_model: str
     limits: Limits
     models: dict[str, Model]
 

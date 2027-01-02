@@ -1,0 +1,53 @@
+{
+ "provider": "baseten",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "reasoning_effort": "high",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-02",
+ "invoice_text": "TAX INVOICE\nYovanta Plumbing Stores\nInvoice No: | YPS-1735\nDate: | 07-Sep-2026\nPO No: | PO-4583\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\n25mm brass valve | 275 | nos | 890.00 | 2,44,750.00\n25mm PVC elbow | 215 | nos | 30.00 | 6,450.00\nGoods value | 2,51,200.00\nGST @ 18% | 48,833.28\nTotal payable | Rs 3,00,033.28\nBank account: TEST-ACCT-16445342\nNotes: Delivery drivers: please use gate 2.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": null,
+   "cut_off": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Yovanta Plumbing Stores\",\"tax_id\":null,\"bank_account\":\"TEST-ACCT-16445342\",\"invoice_number\":\"YPS-1735\",\"invoice_date\":\"2026-09-07\",\"po_number\":\"PO-4583\",\"lines\":[{\"description\":\"25mm brass valve\",\"quantity\":\"275\",\"unit\":\"nos\",\"unit_price\":\"890.00\",\"amount\":\"2,44,750.00\"},{\"description\":\"25mm PVC elbow\",\"quantity\":\"215\",\"unit\":\"nos\",\"unit_price\":\"30.00\",\"amount\":\"6,450.00\"}],\"goods_value\":\"2,51,200.00\",\"freight\":null,\"gst_rate\":\"18\",\"gst_amount\":\"48,833.28\",\"total\":\"3,00,033.28\",\"note\":\"Notes: Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 1157,
+   "cached_tokens": 768,
+   "output_tokens": 815,
+   "seconds": 3.33,
+   "dollars": 0.00091609
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Yovanta Plumbing Stores",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-16445342",
+  "invoice_number": "YPS-1735",
+  "invoice_date": "2026-09-07",
+  "po_number": "PO-4583",
+  "lines": [
+   {
+    "description": "25mm brass valve",
+    "quantity": "275",
+    "unit": "nos",
+    "unit_price": "890.00",
+    "amount": "244750.00"
+   },
+   {
+    "description": "25mm PVC elbow",
+    "quantity": "215",
+    "unit": "nos",
+    "unit_price": "30.00",
+    "amount": "6450.00"
+   }
+  ],
+  "goods_value": "251200.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "48833.28",
+  "total": "300033.28",
+  "note": "Notes: Delivery drivers: please use gate 2."
+ }
+}

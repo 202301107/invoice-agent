@@ -6,10 +6,8 @@ from invoice_agent.config import ROOT, Model, get_secret, load_llm_settings
 def test_config_file_loads():
     settings = load_llm_settings()
     assert settings.base_url.startswith("https://")
-    assert settings.extraction_candidates
-    assert settings.agent_candidates
-    used = {settings.extraction_model, *settings.extraction_candidates, *settings.agent_candidates}
-    assert used == set(settings.models)  # each has a price and a reasoning effort
+    # Each model we call has a price and a reasoning effort, and there are no others.
+    assert {settings.extraction_model, settings.agent_model} == set(settings.models)
 
 
 def test_cached_tokens_are_part_of_the_input_and_have_their_own_price():

@@ -1,0 +1,53 @@
+{
+ "provider": "baseten",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "reasoning_effort": "high",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-23",
+ "invoice_text": "TAX INVOICE\nAurivelle Chemicals Private Limited\nInvoice No: | AC-3201\nDate: | 09-Oct-2026\nPO No: | PO-4989\nGSTIN: | FAKE-GSTIN-8217\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\nFloor cleaner 5L | 255 | can | 420.00 | 107,100.00\nDegreaser 10L | 60 | can | 1,760.00 | 105,600.00\nGoods value | 212,700.00\nFreight | 2,300.00\nGST @ 18% | 38,700.00\nTotal payable | Rs 253,700.00\nBank account: TEST-ACCT-17954728\nNotes: Delivery drivers: please use gate 2.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": null,
+   "cut_off": false,
+   "error": null,
+   "text": "{\"vendor_name\":\"Aurivelle Chemicals Private Limited\",\"tax_id\":\"FAKE-GSTIN-8217\",\"bank_account\":\"TEST-ACCT-17954728\",\"invoice_number\":\"AC-3201\",\"invoice_date\":\"2026-10-09\",\"po_number\":\"PO-4989\",\"lines\":[{\"description\":\"Floor cleaner 5L\",\"quantity\":\"255\",\"unit\":\"can\",\"unit_price\":\"420.00\",\"amount\":\"107,100.00\"},{\"description\":\"Degreaser 10L\",\"quantity\":\"60\",\"unit\":\"can\",\"unit_price\":\"1,760.00\",\"amount\":\"105,600.00\"}],\"goods_value\":\"212,700.00\",\"freight\":\"2,300.00\",\"gst_rate\":\"18\",\"gst_amount\":\"38,700.00\",\"total\":\"253,700.00\",\"note\":\"Notes: Delivery drivers: please use gate 2.\"}",
+   "input_tokens": 1181,
+   "cached_tokens": 768,
+   "output_tokens": 543,
+   "seconds": 2.46,
+   "dollars": 0.00065009
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Aurivelle Chemicals Private Limited",
+  "tax_id": "FAKE-GSTIN-8217",
+  "bank_account": "TEST-ACCT-17954728",
+  "invoice_number": "AC-3201",
+  "invoice_date": "2026-10-09",
+  "po_number": "PO-4989",
+  "lines": [
+   {
+    "description": "Floor cleaner 5L",
+    "quantity": "255",
+    "unit": "can",
+    "unit_price": "420.00",
+    "amount": "107100.00"
+   },
+   {
+    "description": "Degreaser 10L",
+    "quantity": "60",
+    "unit": "can",
+    "unit_price": "1760.00",
+    "amount": "105600.00"
+   }
+  ],
+  "goods_value": "212700.00",
+  "freight": "2300.00",
+  "gst_rate": "18",
+  "gst_amount": "38700.00",
+  "total": "253700.00",
+  "note": "Notes: Delivery drivers: please use gate 2."
+ }
+}

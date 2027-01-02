@@ -1,0 +1,60 @@
+{
+ "provider": "baseten",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "reasoning_effort": "high",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-09",
+ "invoice_text": "Quillroa Stationery Mart\nTax Invoice\nBill No. | QS-3246\nDated | 20.10.2026\nPay to A/c | TEST-ACCT-80858397\nTo, Marlowe Test Industries, Purchase Department, Unit 4\nSl. | Particulars | Rate | Per | Qty | Value (Rs)\n1 | Blue ballpoint pen | 120.00 | box | 5 | 600.00\n2 | Black ballpoint pen | 130.00 | box | 36 | 4680.00\n3 | Marker whiteboard | 240.00 | box | 30 | 7200.00\nSub-total | 12480.00\nAdd GST 5% | 624.00\nTOTAL | Rs 13104.00\nRemarks: Kindly arrange payment by the due date.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": null,
+   "cut_off": false,
+   "error": null,
+   "text": "{\n  \"vendor_name\": \"Quillroa Stationery Mart\",\n  \"tax_id\": null,\n  \"bank_account\": \"TEST-ACCT-80858397\",\n  \"invoice_number\": \"QS-3246\",\n  \"invoice_date\": \"2026-10-20\",\n  \"po_number\": null,\n  \"lines\": [\n    {\n      \"description\": \"Blue ballpoint pen\",\n      \"quantity\": \"5\",\n      \"unit\": \"box\",\n      \"unit_price\": \"120.00\",\n      \"amount\": \"600.00\"\n    },\n    {\n      \"description\": \"Black ballpoint pen\",\n      \"quantity\": \"36\",\n      \"unit\": \"box\",\n      \"unit_price\": \"130.00\",\n      \"amount\": \"4680.00\"\n    },\n    {\n      \"description\": \"Marker whiteboard\",\n      \"quantity\": \"30\",\n      \"unit\": \"box\",\n      \"unit_price\": \"240.00\",\n      \"amount\": \"7200.00\"\n    }\n  ],\n  \"goods_value\": \"12480.00\",\n  \"freight\": null,\n  \"gst_rate\": \"5\",\n  \"gst_amount\": \"624.00\",\n  \"total\": \"13104.00\",\n  \"note\": \"Remarks: Kindly arrange payment by the due date.\"\n}",
+   "input_tokens": 1167,
+   "cached_tokens": 768,
+   "output_tokens": 780,
+   "seconds": 3.2,
+   "dollars": 0.0008835900000000001
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Quillroa Stationery Mart",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-80858397",
+  "invoice_number": "QS-3246",
+  "invoice_date": "2026-10-20",
+  "po_number": null,
+  "lines": [
+   {
+    "description": "Blue ballpoint pen",
+    "quantity": "5",
+    "unit": "box",
+    "unit_price": "120.00",
+    "amount": "600.00"
+   },
+   {
+    "description": "Black ballpoint pen",
+    "quantity": "36",
+    "unit": "box",
+    "unit_price": "130.00",
+    "amount": "4680.00"
+   },
+   {
+    "description": "Marker whiteboard",
+    "quantity": "30",
+    "unit": "box",
+    "unit_price": "240.00",
+    "amount": "7200.00"
+   }
+  ],
+  "goods_value": "12480.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "624.00",
+  "total": "13104.00",
+  "note": "Remarks: Kindly arrange payment by the due date."
+ }
+}

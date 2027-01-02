@@ -1,11 +1,13 @@
 """Run system A, the fixed pipeline, on the dev set and score it.
 
 python -m evaluation.run_pipeline
+python -m evaluation.run_pipeline --run run-3 --model openai/gpt-oss-120b   an older extraction
 
 It runs twice: on what the model extracted, and on the true facts of each invoice. The difference
 shows which mistakes come from the extraction. It makes no LLM requests.
 """
 
+import argparse
 import json
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -18,7 +20,7 @@ from invoice_agent.models import Invoice
 from invoice_agent.pipeline import run_pipeline
 from invoice_agent.tools import InvoiceTools
 
-EXTRACTION_RUN = "run-3"
+EXTRACTION_RUN = "deepseek-1"  # the extraction that everything uses
 FOLDER = ROOT / "results" / "dev" / "pipeline"
 
 
@@ -90,9 +92,12 @@ def run(answers: list[dict], facts: list[dict | None]) -> list[dict]:
 
 
 def main() -> None:
-    model = load_llm_settings().extraction_model
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", default=EXTRACTION_RUN, help="the extraction run to use")
+    parser.add_argument("--model", default=load_llm_settings().extraction_model)
+    args = parser.parse_args()
     answers = load_answers("dev")
-    extracted = [load_result(EXTRACTION_RUN, model, row["case_id"])["invoice"] for row in answers]
+    extracted = [load_result(args.run, args.model, row["case_id"])["invoice"] for row in answers]
     true_facts = [row["invoice"] for row in answers]
     with ThreadPoolExecutor() as pool:  # each run has its own database connection
         jobs = {
@@ -103,9 +108,9 @@ def main() -> None:
 
     for source, cases in sources.items():
         summary = score(cases)
-        used = {"extraction_model": model, "extraction_run": EXTRACTION_RUN}
+        used = {"extraction_model": args.model, "extraction_run": args.run}
         write_json(
-            FOLDER / f"{source}.json",
+            FOLDER / (f"extracted-{args.run}.json" if source == "extracted" else f"{source}.json"),
             {"input": used if source == "extracted" else "true facts", "summary": summary}
             | {"cases": cases},
         )

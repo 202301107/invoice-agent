@@ -5,11 +5,9 @@
 provider = "baseten"
 base_url = "https://inference.baseten.co/v1"
 api_key_env = "BASETEN_API_KEY"
-# Chosen on the dev set with the earlier provider. The saved extraction results come from there.
-extraction_model = "openai/gpt-oss-120b"
-# The main model comes first.
-extraction_candidates = ["deepseek-ai/DeepSeek-V4.1-Flash-1214", "openai/gpt-oss-120b"]
-agent_candidates = ["deepseek-ai/DeepSeek-V4.1-Flash-1214", "openai/gpt-oss-120b"]
+# The exact names, because providers retire old versions.
+extraction_model = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+agent_model = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
 
 # Limits of an unverified account. They apply to each model. Cached tokens count too.
 [llm.limits]
@@ -25,9 +23,3 @@ reasoning_effort = "high"  # its default. "medium" is not in its list and would 
 input = 0.25
 cached = 0.005
 output = 1.00
-
-[llm.models."openai/gpt-oss-120b"]
-reasoning_effort = "medium"  # its default
-input = 0.10
-cached = 0.10  # no cached price is listed, so cached tokens are counted at the full price
-output = 0.50

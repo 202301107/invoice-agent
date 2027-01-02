@@ -1,8 +1,18 @@
 """Scoring of agent runs: the cited policies, and the runs that need a look."""
 
+import json
+
 import pytest
 
-from evaluation.run_agent import differences, estimate, policy_score, reports, review, usage
+from evaluation.run_agent import (
+    cost_and_time,
+    differences,
+    estimate,
+    policy_score,
+    reports,
+    review,
+    usage,
+)
 from invoice_agent.config import load_llm_settings
 
 ANSWER = {"vendor_id": "V-03"}
@@ -125,3 +135,11 @@ def test_cost_and_time_of_a_run_and_of_all_dev_invoices():
         "minutes_like_these_runs": 15.2,
         "dollars": 0.6,
     }
+
+
+def test_scoring_a_run_of_an_earlier_provider_keeps_its_saved_cost_and_time(tmp_path):
+    file = tmp_path / "summary.json"
+    saved = {"usage": {"dev-07": {"requests": 8}}, "estimate_for_all_dev_invoices": {"days": 3}}
+    file.write_text(json.dumps(saved | {"score": "old"}), encoding="utf-8")
+    runs = {"dev-07": {"settings": {"provider": "old"}}}
+    assert cost_and_time(runs, load_llm_settings(), file) == saved

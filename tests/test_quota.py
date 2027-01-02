@@ -12,7 +12,7 @@ from invoice_agent.llm import LLM, MAX_REPLY_TOKENS, TIMEOUT, assistant_message
 from invoice_agent.quota import Quota, StopRun
 
 LIMITS = Limits(requests_per_minute=3, tokens_per_minute=6000, dollars=1.0)
-MODEL = load_llm_settings().agent_candidates[0]
+MODEL = load_llm_settings().agent_model
 
 
 class Clock:

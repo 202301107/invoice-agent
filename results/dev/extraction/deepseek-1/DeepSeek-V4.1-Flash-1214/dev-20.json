@@ -1,0 +1,60 @@
+{
+ "provider": "baseten",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "reasoning_effort": "high",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-20",
+ "invoice_text": "Drenmrak Electricals Private Limited\nInvoice # | DEL/3155\nInvoice date | 2026-10-21\nP.O. ref | PO-7640\nGSTIN | FAKE-GSTIN-5732\nCustomer:\nMarlowe Test Industries\nPurchase Department, Unit 4\nQty | Unit | Item | Price each | Line total\n285 | nos | 36W LED panel light | 980.00 | 279,300.00\n105 | nos | 18W LED panel light | 540.00 | 56,700.00\n300 | roll | 4 sqmm copper cable | 3,680.00 | 1,104,000.00\nItems | 1,440,000.00\nGST at 18% | 259,200.00\nAmount due | Rs 1,699,200.00\nPlease pay into account TEST-ACCT-55907886\nPayment is due within 30 days of the invoice date.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": null,
+   "cut_off": false,
+   "error": null,
+   "text": "{\n  \"vendor_name\": \"Drenmrak Electricals Private Limited\",\n  \"tax_id\": \"FAKE-GSTIN-5732\",\n  \"bank_account\": \"TEST-ACCT-55907886\",\n  \"invoice_number\": \"DEL/3155\",\n  \"invoice_date\": \"2026-10-21\",\n  \"po_number\": \"PO-7640\",\n  \"lines\": [\n    {\n      \"description\": \"36W LED panel light\",\n      \"quantity\": \"285\",\n      \"unit\": \"nos\",\n      \"unit_price\": \"980.00\",\n      \"amount\": \"279,300.00\"\n    },\n    {\n      \"description\": \"18W LED panel light\",\n      \"quantity\": \"105\",\n      \"unit\": \"nos\",\n      \"unit_price\": \"540.00\",\n      \"amount\": \"56,700.00\"\n    },\n    {\n      \"description\": \"4 sqmm copper cable\",\n      \"quantity\": \"300\",\n      \"unit\": \"roll\",\n      \"unit_price\": \"3,680.00\",\n      \"amount\": \"1,104,000.00\"\n    }\n  ],\n  \"goods_value\": \"1,440,000.00\",\n  \"freight\": null,\n  \"gst_rate\": \"18\",\n  \"gst_amount\": \"259,200.00\",\n  \"total\": \"1,699,200.00\",\n  \"note\": \"Payment is due within 30 days of the invoice date.\"\n}",
+   "input_tokens": 1195,
+   "cached_tokens": 768,
+   "output_tokens": 907,
+   "seconds": 3.36,
+   "dollars": 0.00101759
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Drenmrak Electricals Private Limited",
+  "tax_id": "FAKE-GSTIN-5732",
+  "bank_account": "TEST-ACCT-55907886",
+  "invoice_number": "DEL/3155",
+  "invoice_date": "2026-10-21",
+  "po_number": "PO-7640",
+  "lines": [
+   {
+    "description": "36W LED panel light",
+    "quantity": "285",
+    "unit": "nos",
+    "unit_price": "980.00",
+    "amount": "279300.00"
+   },
+   {
+    "description": "18W LED panel light",
+    "quantity": "105",
+    "unit": "nos",
+    "unit_price": "540.00",
+    "amount": "56700.00"
+   },
+   {
+    "description": "4 sqmm copper cable",
+    "quantity": "300",
+    "unit": "roll",
+    "unit_price": "3680.00",
+    "amount": "1104000.00"
+   }
+  ],
+  "goods_value": "1440000.00",
+  "freight": null,
+  "gst_rate": "18",
+  "gst_amount": "259200.00",
+  "total": "1699200.00",
+  "note": "Payment is due within 30 days of the invoice date."
+ }
+}

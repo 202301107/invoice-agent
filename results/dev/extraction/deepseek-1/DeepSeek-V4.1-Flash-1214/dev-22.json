@@ -1,0 +1,53 @@
+{
+ "provider": "baseten",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "reasoning_effort": "high",
+ "prompt_id": "c3f75cf83daf",
+ "case_id": "dev-22",
+ "invoice_text": "TAX INVOICE\nQuillora Stationery Mart\nInvoice No: | QS-3348\nDate: | Nov 3, 2026\nPO No: | PO-0569\nBill to: Marlowe Test Industries, Purchase Department, Unit 4\nDescription | Qty | Unit | Rate | Amount\nA4 paper ream | 16 | ream | 280.00 | 4,480.00\nWhiteboard marker | 44 | box | 240.00 | 10,560.00\nGoods value | 15,040.00\nGST @ 5% | 752.00\nTotal payable | Rs 15,792.00\nBank account: TEST-ACCT-80858397\nNotes: Our office is closed on the second Saturday of each month.",
+ "finished": true,
+ "attempts": [
+  {
+   "start": 1,
+   "replayed_from": null,
+   "cut_off": false,
+   "error": null,
+   "text": "{\n  \"vendor_name\": \"Quillora Stationery Mart\",\n  \"tax_id\": null,\n  \"bank_account\": \"TEST-ACCT-80858397\",\n  \"invoice_number\": \"QS-3348\",\n  \"invoice_date\": \"2026-11-03\",\n  \"po_number\": \"PO-0569\",\n  \"lines\": [\n    {\n      \"description\": \"A4 paper ream\",\n      \"quantity\": \"16\",\n      \"unit\": \"ream\",\n      \"unit_price\": \"280.00\",\n      \"amount\": \"4,480.00\"\n    },\n    {\n      \"description\": \"Whiteboard marker\",\n      \"quantity\": \"44\",\n      \"unit\": \"box\",\n      \"unit_price\": \"240.00\",\n      \"amount\": \"10,560.00\"\n    }\n  ],\n  \"goods_value\": \"15,040.00\",\n  \"freight\": null,\n  \"gst_rate\": \"5\",\n  \"gst_amount\": \"752.00\",\n  \"total\": \"15,792.00\",\n  \"note\": \"Notes: Our office is closed on the second Saturday of each month.\"\n}",
+   "input_tokens": 1154,
+   "cached_tokens": 768,
+   "output_tokens": 849,
+   "seconds": 3.01,
+   "dollars": 0.00094934
+  }
+ ],
+ "invoice": {
+  "vendor_name": "Quillora Stationery Mart",
+  "tax_id": null,
+  "bank_account": "TEST-ACCT-80858397",
+  "invoice_number": "QS-3348",
+  "invoice_date": "2026-11-03",
+  "po_number": "PO-0569",
+  "lines": [
+   {
+    "description": "A4 paper ream",
+    "quantity": "16",
+    "unit": "ream",
+    "unit_price": "280.00",
+    "amount": "4480.00"
+   },
+   {
+    "description": "Whiteboard marker",
+    "quantity": "44",
+    "unit": "box",
+    "unit_price": "240.00",
+    "amount": "10560.00"
+   }
+  ],
+  "goods_value": "15040.00",
+  "freight": null,
+  "gst_rate": "5",
+  "gst_amount": "752.00",
+  "total": "15792.00",
+  "note": "Notes: Our office is closed on the second Saturday of each month."
+ }
+}

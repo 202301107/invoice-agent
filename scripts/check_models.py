@@ -1,4 +1,4 @@
-"""Check what each candidate model can do: strict extraction, a tool call, and two calls at once.
+"""Check what each model in config.toml can do: strict extraction, a tool call and two at once.
 
 Makes 4 small API requests per model.
 """
@@ -126,7 +126,7 @@ def check_model(llm: LLM, model: str) -> str:
 def main() -> None:
     llm = LLM()
     settings = llm.settings
-    models = list(dict.fromkeys(settings.extraction_candidates + settings.agent_candidates))
+    models = list(dict.fromkeys([settings.extraction_model, settings.agent_model]))
     print(f"Provider: {settings.provider}")
     # Each model has its own rate limit, so the models can be checked at the same time.
     with ThreadPoolExecutor() as pool:

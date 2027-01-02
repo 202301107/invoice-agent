@@ -169,12 +169,28 @@ def reports(cases: list[dict]) -> dict:
     }
 
 
+def cost_and_time(runs: dict[str, dict], settings: LLMSettings, file: Path) -> dict:
+    """What these runs used, and an estimate for all dev invoices.
+
+    Runs from an earlier provider keep what their summary says, because that provider's limits
+    and prices are no longer in config.toml.
+    """
+    if any(run["settings"]["provider"] != settings.provider for run in runs.values()):
+        saved = json.loads(file.read_text(encoding="utf-8"))
+        return {key: saved[key] for key in ("usage", "estimate_for_all_dev_invoices")}
+    used = {case_id: usage(run) for case_id, run in runs.items()}
+    return {
+        "usage": used,
+        "estimate_for_all_dev_invoices": estimate(list(used.values()), settings),
+    }
+
+
 def main() -> None:
     settings = load_llm_settings()
     parser = argparse.ArgumentParser()
     parser.add_argument("--run", required=True, help="name of the run, such as pilot-1")
     parser.add_argument("--cases", nargs="+", help="only these dev cases, such as dev-07")
-    parser.add_argument("--model", default=settings.agent_candidates[0])
+    parser.add_argument("--model", default=settings.agent_model)
     parser.add_argument("--score-only", action="store_true", help="make no requests")
     args = parser.parse_args()
 
@@ -182,21 +198,20 @@ def main() -> None:
     case_ids = args.cases or list(answers)
     if set(case_ids) - set(answers):
         raise SystemExit(f"Not dev cases: {', '.join(sorted(set(case_ids) - set(answers)))}")
-    # Old runs keep their saved summary, because their limits and prices are no longer here.
-    check_provider(FOLDER / args.run, settings.provider)
     if not args.score_only:
         llm = LLM()
+        check_provider(FOLDER / args.run, settings.provider)
         for case_id in case_ids:
             try:
                 run_case(llm, args.run, args.model, case_id)
             except StopRun as error:
                 raise SystemExit(str(error)) from error
 
-    cases, used = [], {}
+    cases, runs = [], {}
     for case_id in case_ids:
         path = result_path(args.run, args.model, case_id)
         run, answer = json.loads(path.read_text(encoding="utf-8")), answers[case_id]
-        used[case_id] = usage(run)
+        runs[case_id] = run
         cases.append(
             {
                 "case_id": case_id,
@@ -212,21 +227,20 @@ def main() -> None:
             }
             | review(run, answer)
         )
+    file = result_path(args.run, args.model, "summary")
     summary = {
         "score": score(cases),
         "policies": policy_score(cases),
         "reports": reports(cases),
-        "usage": used,
-        "estimate_for_all_dev_invoices": estimate(list(used.values()), settings),
+        **cost_and_time(runs, settings, file),
         "cases": cases,
     }
-    folder = result_path(args.run, args.model, "x").parent
-    write_json(folder / "summary.json", summary)
+    write_json(file, summary)
     for case in cases:
         print(json.dumps(case))
     print("policies:", summary["policies"])
     print("reports:", summary["reports"])
-    for case_id, row in used.items():
+    for case_id, row in summary["usage"].items():
         print(case_id, row)
     print("estimate:", summary["estimate_for_all_dev_invoices"])
 
