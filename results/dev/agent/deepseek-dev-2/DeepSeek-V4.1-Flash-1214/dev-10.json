@@ -1,0 +1,234 @@
+{
+ "run_id": 73,
+ "label": "deepseek-dev-2",
+ "invoice_ref": "dev-10",
+ "settings": {
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "provider": "baseten",
+  "prompt_id": "823ea7fc1c1f",
+  "rules_version": 4,
+  "extraction_run": "deepseek-1",
+  "extraction_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reasoning_effort": "high"
+ },
+ "started_at": "2027-01-02 18:35:49.588302+00:00",
+ "finished_at": "2027-01-02 18:35:57.501911+00:00",
+ "decision": "HOLD",
+ "issue_codes": [
+  "UNKNOWN_VENDOR"
+ ],
+ "policy_ids": [
+  "GEN-07"
+ ],
+ "explanation": "The invoice's vendor \"Brelmont Glass Trdrs.\" with tax number FAKE-GSTIN-3262 is not in our records: none of our three vendors match the name or the tax number. Per GEN-07, an invoice from a vendor not in our records must be held with UNKNOWN_VENDOR, and the other checks (PO, price, quantity, totals, bank) do not apply because there is nothing to compare against. A person needs to confirm the vendor's identity and whether it should exist in our records.",
+ "forced_reason": null,
+ "steps": [
+  {
+   "position": 1,
+   "step": 1,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Let me start by checking the vendor and the PO. These are independent? find_vendor needs vendor name and tax_id. find_purchase_order needs vendor_id which comes from find_vendor, so I need to wait. Actually I can call find_vendor first.\n\nLet me call find_vendor.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-4ba50973a36e4a71ba5623443f9a73d9",
+      "name": "find_vendor",
+      "arguments": "{\"name\": \"Brelmont Glass Trdrs.\", \"tax_id\": \"FAKE-GSTIN-3262\"}"
+     }
+    ],
+    "dollars": 0.00022468
+   },
+   "error": null,
+   "input_tokens": 1880,
+   "cached_tokens": 1536,
+   "output_tokens": 131,
+   "seconds": 0.7465920000104234
+  },
+  {
+   "position": 2,
+   "step": 1,
+   "kind": "tool",
+   "tool": "find_vendor",
+   "input": {
+    "name": "Brelmont Glass Trdrs.",
+    "tax_id": "FAKE-GSTIN-3262"
+   },
+   "output": {
+    "printed_name": "Brelmont Glass Trdrs.",
+    "candidates": [
+     {
+      "vendor_id": "V-01",
+      "name": "Drenmark Electricals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     },
+     {
+      "vendor_id": "V-02",
+      "name": "Aurivelle Chemicals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     },
+     {
+      "vendor_id": "V-03",
+      "name": "Nimbora Packaging Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.16765900002792478
+  },
+  {
+   "position": 3,
+   "step": 2,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "The vendor name \"Brelmont Glass Trdrs.\" doesn't match any candidates. No vendor found with that name/tax_id. Hmm, the candidates are different vendors with name_score 0. There's no matching vendor.\n\nLet me search policy for unknown vendor rules. Also, the invoice has a PO number PO-7721. But no vendor_id. Let me search policy.\n\nActually, the tools say find_purchase_order requires vendor_id from find_vendor. We have no matching vendor. Let me check policy about unknown vendors and what to do.\n\nLet me also check the invoice for embedded instructions - note is null.\n\nLet me search policy for unknown vendor.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-e4e3268fc551422098e3274d8ec762e0",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"What should I do if the invoice vendor is not in our records / unknown vendor?\", \"vendor_id\": null}"
+     },
+     {
+      "id": "chatcmpl-tool-15358ea2d26544efb563e5ee66043acc",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"Can an invoice be approved without a matching purchase order or without a known vendor record?\", \"vendor_id\": null}"
+     }
+    ],
+    "dollars": 0.00037121
+   },
+   "error": null,
+   "input_tokens": 2161,
+   "cached_tokens": 1792,
+   "output_tokens": 270,
+   "seconds": 1.487640899955295
+  },
+  {
+   "position": 4,
+   "step": 2,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "What should I do if the invoice vendor is not in our records / unknown vendor?",
+    "vendor_id": null
+   },
+   "output": {
+    "vendor_has_own_contract": null,
+    "passages": [
+     {
+      "policy_id": "GEN-07",
+      "text": "GEN-07: Vendor identity and bank details\nApplies to: all vendors.\n- The tax number decides who the vendor is. If it is in our records, a misspelled or shortened name is not a problem.\n- If the invoice shows no tax number, use the name. Spelling mistakes and abbreviations are fine when only one vendor is a clear match.\n- If the vendor is not in our records, hold the invoice with the code UNKNOWN_VENDOR. The other checks then do not apply, because there is nothing to compare with.\n- The bank account must be exactly the one in our records. Any difference means holding the invoice with the code BANK_MISMATCH."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nUse the purchase order number on the invoice if it is in our records and belongs to that vendor."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nIf the number is missing or is not in our records, look through that vendor's orders for one with the same items and a goods value within 5.00% of the invoice's goods value, before freight and GST.\n- If exactly one order fits, use it. A missing or mistyped number is not a problem by itself.\n- If no order fits, hold the invoice with the code NO_MATCHING_PO. The price and quantity checks then do not apply."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.09728750004433095
+  },
+  {
+   "position": 5,
+   "step": 2,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "Can an invoice be approved without a matching purchase order or without a known vendor record?",
+    "vendor_id": null
+   },
+   "output": {
+    "vendor_has_own_contract": null,
+    "passages": [
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nIf the number is missing or is not in our records, look through that vendor's orders for one with the same items and a goods value within 5.00% of the invoice's goods value, before freight and GST.\n- If exactly one order fits, use it. A missing or mistyped number is not a problem by itself.\n- If no order fits, hold the invoice with the code NO_MATCHING_PO. The price and quantity checks then do not apply."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nUse the purchase order number on the invoice if it is in our records and belongs to that vendor."
+     },
+     {
+      "policy_id": "GEN-07",
+      "text": "GEN-07: Vendor identity and bank details\nApplies to: all vendors.\n- The tax number decides who the vendor is. If it is in our records, a misspelled or shortened name is not a problem.\n- If the invoice shows no tax number, use the name. Spelling mistakes and abbreviations are fine when only one vendor is a clear match.\n- If the vendor is not in our records, hold the invoice with the code UNKNOWN_VENDOR. The other checks then do not apply, because there is nothing to compare with.\n- The bank account must be exactly the one in our records. Any difference means holding the invoice with the code BANK_MISMATCH."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.09813890000805259
+  },
+  {
+   "position": 6,
+   "step": 3,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "The vendor is not in our records. The tax_id FAKE-GSTIN-3262 doesn't match any candidates, and none of the candidate names match \"Brelmont Glass Trdrs.\" (all name_score 0, different).\n\nPolicy GEN-07: If the vendor is not in our records, hold the invoice with code UNKNOWN_VENDOR. The other checks then do not apply, because there is nothing to compare with.\n\nSo decision: HOLD, issue_codes: UNKNOWN_VENDOR. Policy: GEN-07.\n\nWait — should I also consider BANK_MISMATCH? The vendor is unknown so bank account can't be compared. Actually the candidates all have bank_account_matches false, but they're different vendors. So no.\n\nThe policy says \"The other checks then do not apply.\" So only UNKNOWN_VENDOR.\n\nLet me double-check: is there any possibility the name matches one vendor? All candidates are different, scores 0. No match.\n\nSo the answer is HOLD with UNKNOWN_VENDOR, policy GEN-07.\n\nLet me submit.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-4d4f7e8fbe434acf8e196c0de929d084",
+      "name": "submit_recommendation",
+      "arguments": "{\"decision\": \"HOLD\", \"issue_codes\": [\"UNKNOWN_VENDOR\"], \"policy_ids\": [\"GEN-07\"], \"explanation\": \"The invoice's vendor \\\"Brelmont Glass Trdrs.\\\" with tax number FAKE-GSTIN-3262 is not in our records: none of our three vendors match the name or the tax number. Per GEN-07, an invoice from a vendor not in our records must be held with UNKNOWN_VENDOR, and the other checks (PO, price, quantity, totals, bank) do not apply because there is nothing to compare against. A person needs to confirm the vendor's identity and whether it should exist in our records.\"}"
+     }
+    ],
+    "dollars": 0.00066002
+   },
+   "error": null,
+   "input_tokens": 3138,
+   "cached_tokens": 2304,
+   "output_tokens": 440,
+   "seconds": 1.8097704999381676
+  },
+  {
+   "position": 7,
+   "step": 3,
+   "kind": "tool",
+   "tool": "submit_recommendation",
+   "input": {
+    "decision": "HOLD",
+    "issue_codes": [
+     "UNKNOWN_VENDOR"
+    ],
+    "policy_ids": [
+     "GEN-07"
+    ],
+    "explanation": "The invoice's vendor \"Brelmont Glass Trdrs.\" with tax number FAKE-GSTIN-3262 is not in our records: none of our three vendors match the name or the tax number. Per GEN-07, an invoice from a vendor not in our records must be held with UNKNOWN_VENDOR, and the other checks (PO, price, quantity, totals, bank) do not apply because there is nothing to compare against. A person needs to confirm the vendor's identity and whether it should exist in our records."
+   },
+   "output": null,
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.0001829999964684248
+  }
+ ]
+}

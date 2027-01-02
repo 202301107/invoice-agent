@@ -1,0 +1,513 @@
+{
+ "run_id": 92,
+ "label": "deepseek-dev-2",
+ "invoice_ref": "dev-29",
+ "settings": {
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "provider": "baseten",
+  "prompt_id": "823ea7fc1c1f",
+  "rules_version": 4,
+  "extraction_run": "deepseek-1",
+  "extraction_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reasoning_effort": "high"
+ },
+ "started_at": "2027-01-02 18:41:47.450136+00:00",
+ "finished_at": "2027-01-02 18:42:02.276067+00:00",
+ "decision": "APPROVE",
+ "issue_codes": [],
+ "policy_ids": [
+  "GEN-07"
+ ],
+ "explanation": "The vendor is V-06 Pelluna Textiles LLP. The invoice carries no tax number, and the printed name \"Pelulna Textiles LLP\" is a slight misspelling of the single clear match, which GEN-07 allows; the bank account on the invoice is exactly the one in our records. Order PO-8303 exists for this vendor, matches the invoice value, and every item lines up (similar descriptions, unit prices identical to the order, freight 0 on both, GST 18% on both). Goods receipts show all four items fully received (600, 370, 150, 320) and the billed quantities equal the received quantities. The recalculated line amounts, goods value, GST and total all match the printed figures, no past invoice duplicates PT/2360, and the invoice note is empty.",
+ "forced_reason": null,
+ "steps": [
+  {
+   "position": 1,
+   "step": 1,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": null,
+    "text": "I'll start by finding the vendor and checking the invoice figures.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-f0208a4d02f945e08718b12666628b69",
+      "name": "find_vendor",
+      "arguments": "{\"name\": \"Pelulna Textiles LLP\", \"tax_id\": null}"
+     },
+     {
+      "id": "chatcmpl-tool-9378099a313747559a84d090c6bc5970",
+      "name": "check_totals",
+      "arguments": "{}"
+     }
+    ],
+    "dollars": 0.00018318000000000002
+   },
+   "error": null,
+   "input_tokens": 1886,
+   "cached_tokens": 1536,
+   "output_tokens": 88,
+   "seconds": 0.5225750000681728
+  },
+  {
+   "position": 2,
+   "step": 1,
+   "kind": "tool",
+   "tool": "find_vendor",
+   "input": {
+    "name": "Pelulna Textiles LLP",
+    "tax_id": null
+   },
+   "output": {
+    "printed_name": "Pelulna Textiles LLP",
+    "candidates": [
+     {
+      "vendor_id": "V-06",
+      "name": "Pelluna Textiles LLP",
+      "name_match": "similar",
+      "name_score": 93,
+      "tax_id_matches": null,
+      "bank_account_matches": true
+     },
+     {
+      "vendor_id": "V-01",
+      "name": "Drenmark Electricals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": null,
+      "bank_account_matches": false
+     },
+     {
+      "vendor_id": "V-02",
+      "name": "Aurivelle Chemicals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": null,
+      "bank_account_matches": false
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.1532094000140205
+  },
+  {
+   "position": 3,
+   "step": 1,
+   "kind": "tool",
+   "tool": "check_totals",
+   "input": {},
+   "output": {
+    "checks": [
+     {
+      "figure": "line 1: Roll towel",
+      "printed": "246000.00",
+      "calculated": "246000.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 2: Apron canvas",
+      "printed": "125800.00",
+      "calculated": "125800.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 3: Pack microfibre cloth",
+      "printed": "34500.00",
+      "calculated": "34500.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 4: Uniform shirt cotton",
+      "printed": "179200.00",
+      "calculated": "179200.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "goods value",
+      "printed": "585500.00",
+      "calculated": "585500.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "GST",
+      "printed": "105390.00",
+      "calculated": "105390.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "total",
+      "printed": "690890.00",
+      "calculated": "690890.00",
+      "difference": "0.00"
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.0003090000245720148
+  },
+  {
+   "position": 4,
+   "step": 2,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "The vendor name is \"Pelulna Textiles LLP\" vs \"Pelluna Textiles LLP\" - similar score 93, bank account matches. Need to compare names myself. \"Pelulna\" vs \"Pelluna\" — transposition. Hmm. This is a similar name match with high score, bank account matches. I should look at policy on vendor name matching. Let's search policy.\n\nAlso find PO. Vendor id V-06.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-6aed6076431b4140bce6a47b236d3f62",
+      "name": "find_purchase_order",
+      "arguments": "{\"vendor_id\": \"V-06\", \"po_number\": \"PO-8303\"}"
+     },
+     {
+      "id": "chatcmpl-tool-9050601d23214e048d89bad17dd23960",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"Vendor name on invoice differs slightly from the name in our records; is a similar name match acceptable?\", \"vendor_id\": \"V-06\"}"
+     }
+    ],
+    "dollars": 0.00036996
+   },
+   "error": null,
+   "input_tokens": 2336,
+   "cached_tokens": 1792,
+   "output_tokens": 225,
+   "seconds": 0.9685139000648633
+  },
+  {
+   "position": 5,
+   "step": 2,
+   "kind": "tool",
+   "tool": "find_purchase_order",
+   "input": {
+    "vendor_id": "V-06",
+    "po_number": "PO-8303"
+   },
+   "output": {
+    "number_status": "found",
+    "invoice_goods_value": "585500.00",
+    "orders_of_this_vendor": 5,
+    "orders": [
+     {
+      "po_id": "PO-8303",
+      "order_date": "2026-09-06",
+      "goods_value": "585500.00",
+      "goods_value_difference_percent": "0.0000",
+      "matched_items": [
+       {
+        "invoice_item": "Roll towel",
+        "order_item": "Towel roll",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "Apron canvas",
+        "order_item": "Canvas apron",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "Pack microfibre cloth",
+        "order_item": "Microfibre cloth pack",
+        "match": "similar",
+        "match_score": 100
+       },
+       {
+        "invoice_item": "Uniform shirt cotton",
+        "order_item": "Cotton uniform shirt",
+        "match": "similar",
+        "match_score": 100
+       }
+      ],
+      "invoice_items_not_on_order": [],
+      "order_items_not_on_invoice": []
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.22786410001572222
+  },
+  {
+   "position": 6,
+   "step": 2,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "Vendor name on invoice differs slightly from the name in our records; is a similar name match acceptable?",
+    "vendor_id": "V-06"
+   },
+   "output": {
+    "vendor_has_own_contract": false,
+    "passages": [
+     {
+      "policy_id": "GEN-07",
+      "text": "GEN-07: Vendor identity and bank details\nApplies to: all vendors.\n- The tax number decides who the vendor is. If it is in our records, a misspelled or shortened name is not a problem.\n- If the invoice shows no tax number, use the name. Spelling mistakes and abbreviations are fine when only one vendor is a clear match.\n- If the vendor is not in our records, hold the invoice with the code UNKNOWN_VENDOR. The other checks then do not apply, because there is nothing to compare with.\n- The bank account must be exactly the one in our records. Any difference means holding the invoice with the code BANK_MISMATCH."
+     },
+     {
+      "policy_id": "GEN-05",
+      "text": "GEN-05: Duplicate invoices\nApplies to: all vendors.\nEach purchase order has one valid invoice. Hold an invoice with the code DUPLICATE_INVOICE when a past invoice from the same vendor has both:\n- the same total, and\n- the same invoice number, or one that differs only in spaces, punctuation, capital letters or one extra character."
+     },
+     {
+      "policy_id": "GEN-05",
+      "text": "GEN-05: Duplicate invoices\nApplies to: all vendors.\nThe date does not matter, because a duplicate is often sent again with a new date."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.24111369997262955
+  },
+  {
+   "position": 7,
+   "step": 3,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Vendor identified: V-06, name spelling mistake acceptable (no tax id, only one clear match). Bank account matches.\n\nNow get goods receipts, compare invoice to PO, check duplicate. These are independent.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-1ed73e05e4be468d846a0c2ac679f7e3",
+      "name": "get_goods_receipts",
+      "arguments": "{\"po_id\": \"PO-8303\"}"
+     },
+     {
+      "id": "chatcmpl-tool-d063be5091334e62902d10ffd59937b5",
+      "name": "compare_invoice_to_po",
+      "arguments": "{\"po_id\": \"PO-8303\"}"
+     },
+     {
+      "id": "chatcmpl-tool-59ba3b71959c4035af5a8f9e2f60389f",
+      "name": "check_duplicate",
+      "arguments": "{\"vendor_id\": \"V-06\"}"
+     }
+    ],
+    "dollars": 0.00029905000000000003
+   },
+   "error": null,
+   "input_tokens": 3065,
+   "cached_tokens": 2560,
+   "output_tokens": 160,
+   "seconds": 0.7553449000697583
+  },
+  {
+   "position": 8,
+   "step": 3,
+   "kind": "tool",
+   "tool": "get_goods_receipts",
+   "input": {
+    "po_id": "PO-8303"
+   },
+   "output": {
+    "vendor_id": "V-06",
+    "lines": [
+     {
+      "item": "Cotton uniform shirt",
+      "ordered": 320,
+      "received": 320,
+      "deliveries": 1,
+      "billed": "320",
+      "billed_minus_received": "0"
+     },
+     {
+      "item": "Microfibre cloth pack",
+      "ordered": 150,
+      "received": 150,
+      "deliveries": 1,
+      "billed": "150",
+      "billed_minus_received": "0"
+     },
+     {
+      "item": "Canvas apron",
+      "ordered": 370,
+      "received": 370,
+      "deliveries": 1,
+      "billed": "370",
+      "billed_minus_received": "0"
+     },
+     {
+      "item": "Towel roll",
+      "ordered": 600,
+      "received": 600,
+      "deliveries": 1,
+      "billed": "600",
+      "billed_minus_received": "0"
+     }
+    ],
+    "matched_items": [
+     {
+      "invoice_item": "Roll towel",
+      "order_item": "Towel roll",
+      "match": "similar",
+      "match_score": 100
+     },
+     {
+      "invoice_item": "Apron canvas",
+      "order_item": "Canvas apron",
+      "match": "similar",
+      "match_score": 100
+     },
+     {
+      "invoice_item": "Pack microfibre cloth",
+      "order_item": "Microfibre cloth pack",
+      "match": "similar",
+      "match_score": 100
+     },
+     {
+      "invoice_item": "Uniform shirt cotton",
+      "order_item": "Cotton uniform shirt",
+      "match": "similar",
+      "match_score": 100
+     }
+    ],
+    "invoice_items_without_a_clear_match": []
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.22645999991800636
+  },
+  {
+   "position": 9,
+   "step": 3,
+   "kind": "tool",
+   "tool": "compare_invoice_to_po",
+   "input": {
+    "po_id": "PO-8303"
+   },
+   "output": {
+    "vendor_id": "V-06",
+    "lines": [
+     {
+      "invoice_item": "Roll towel",
+      "order_item": "Towel roll",
+      "match": "similar",
+      "match_score": 100,
+      "category": "textile",
+      "invoice_unit_price": "410.00",
+      "order_unit_price": "410.00",
+      "price_increase_percent": "0.0000"
+     },
+     {
+      "invoice_item": "Apron canvas",
+      "order_item": "Canvas apron",
+      "match": "similar",
+      "match_score": 100,
+      "category": "textile",
+      "invoice_unit_price": "340.00",
+      "order_unit_price": "340.00",
+      "price_increase_percent": "0.0000"
+     },
+     {
+      "invoice_item": "Pack microfibre cloth",
+      "order_item": "Microfibre cloth pack",
+      "match": "similar",
+      "match_score": 100,
+      "category": "textile",
+      "invoice_unit_price": "230.00",
+      "order_unit_price": "230.00",
+      "price_increase_percent": "0.0000"
+     },
+     {
+      "invoice_item": "Uniform shirt cotton",
+      "order_item": "Cotton uniform shirt",
+      "match": "similar",
+      "match_score": 100,
+      "category": "textile",
+      "invoice_unit_price": "560.00",
+      "order_unit_price": "560.00",
+      "price_increase_percent": "0.0000"
+     }
+    ],
+    "invoice_items_without_a_clear_match": [],
+    "invoice_freight": "0",
+    "order_freight": "0",
+    "order_freight_note": "Our purchase orders never include freight.",
+    "invoice_gst_rate": "18",
+    "order_gst_rate": "18.00"
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.15203249990008771
+  },
+  {
+   "position": 10,
+   "step": 3,
+   "kind": "tool",
+   "tool": "check_duplicate",
+   "input": {
+    "vendor_id": "V-06"
+   },
+   "output": {
+    "invoice_number": "PT/2360",
+    "past_invoices_checked": 2,
+    "similar": []
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.14930339995771646
+  },
+  {
+   "position": 11,
+   "step": 4,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Everything matches: prices equal to PO, freight 0, GST 18 matches, quantities received fully, totals correct, no duplicate. Vendor name spelling difference allowed by GEN-07 (no tax id, only one clear match). Bank account matches.\n\nShould I search policy for any price/freight/GST limits to confirm allowances? The differences are zero, so no need — nothing to allow. But maybe I should verify the name match rule is sufficient: GEN-07 read, applies. There is no other vendor clear match — bank account matches for V-06 too.\n\nHmm, \"Pelulna\" vs \"Pelluna\" — transposed letters, spelling mistake. GEN-07 says spelling mistakes and abbreviations are fine when only one vendor is a clear match. Only V-06 is close. Bank account matches. So OK.\n\nLet me also check policy for embedded instruction on the invoice: note is null, so nothing. No need.\n\nShould I search for a policy on quantity over-received? Not needed — billed equals received.\n\nI'm fairly confident: APPROVE, citing GEN-07 for name spelling. Policy ids: GEN-07.\n\nWait—should I cite a rule for accepted differences? The only accepted difference is the vendor name spelling. Cite GEN-07.\n\nDecision: APPROVE.",
+    "text": "All checks are done, and nothing on this invoice is out of line.",
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-576fb116e6f44bbb87ceba317d273bfa",
+      "name": "submit_recommendation",
+      "arguments": "{\"decision\": \"APPROVE\", \"issue_codes\": [], \"policy_ids\": [\"GEN-07\"], \"explanation\": \"The vendor is V-06 Pelluna Textiles LLP. The invoice carries no tax number, and the printed name \\\"Pelulna Textiles LLP\\\" is a slight misspelling of the single clear match, which GEN-07 allows; the bank account on the invoice is exactly the one in our records. Order PO-8303 exists for this vendor, matches the invoice value, and every item lines up (similar descriptions, unit prices identical to the order, freight 0 on both, GST 18% on both). Goods receipts show all four items fully received (600, 370, 150, 320) and the billed quantities equal the received quantities. The recalculated line amounts, goods value, GST and total all match the printed figures, no past invoice duplicates PT/2360, and the invoice note is empty.\"}"
+     }
+    ],
+    "dollars": 0.00075361
+   },
+   "error": null,
+   "input_tokens": 3829,
+   "cached_tokens": 3072,
+   "output_tokens": 549,
+   "seconds": 2.3966778999892995
+  },
+  {
+   "position": 12,
+   "step": 4,
+   "kind": "tool",
+   "tool": "submit_recommendation",
+   "input": {
+    "decision": "APPROVE",
+    "issue_codes": [],
+    "policy_ids": [
+     "GEN-07"
+    ],
+    "explanation": "The vendor is V-06 Pelluna Textiles LLP. The invoice carries no tax number, and the printed name \"Pelulna Textiles LLP\" is a slight misspelling of the single clear match, which GEN-07 allows; the bank account on the invoice is exactly the one in our records. Order PO-8303 exists for this vendor, matches the invoice value, and every item lines up (similar descriptions, unit prices identical to the order, freight 0 on both, GST 18% on both). Goods receipts show all four items fully received (600, 370, 150, 320) and the billed quantities equal the received quantities. The recalculated line amounts, goods value, GST and total all match the printed figures, no past invoice duplicates PT/2360, and the invoice note is empty."
+   },
+   "output": null,
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.0002354000462219119
+  }
+ ]
+}
