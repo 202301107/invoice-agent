@@ -1,0 +1,1699 @@
+{
+ "model": "BAAI/bge-small-en-v1.5",
+ "summary": {
+  "first_questions": {
+   "right_passage_first": [
+    24,
+    27
+   ],
+   "in_top_3": [
+    27,
+    27
+   ],
+   "in_top_3_without_the_filter": [
+    27,
+    27
+   ],
+   "in_top_3_without_the_vendor_name": [
+    26,
+    27
+   ]
+  },
+  "first_questions_about_contracts": {
+   "right_passage_first": [
+    8,
+    8
+   ],
+   "in_top_3": [
+    8,
+    8
+   ],
+   "in_top_3_without_the_filter": [
+    8,
+    8
+   ],
+   "in_top_3_without_the_vendor_name": [
+    7,
+    8
+   ]
+  },
+  "new_questions": {
+   "right_passage_first": [
+    11,
+    13
+   ],
+   "in_top_3": [
+    13,
+    13
+   ],
+   "in_top_3_without_the_filter": [
+    13,
+    13
+   ],
+   "in_top_3_without_the_vendor_name": [
+    12,
+    13
+   ]
+  },
+  "general_questions_for_vendors_with_a_contract": {
+   "right_passage_first": [
+    35,
+    76
+   ],
+   "in_top_3": [
+    76,
+    76
+   ],
+   "in_top_3_without_the_filter": [
+    76,
+    76
+   ],
+   "in_top_3_without_the_vendor_name": [
+    76,
+    76
+   ]
+  }
+ },
+ "questions": {
+  "first_questions": [
+   {
+    "question": "How much may a unit price be above the purchase order price?",
+    "vendor_id": "V-01",
+    "answer": "GEN-01/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-01/1",
+     "GEN-06/2",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "The invoice price is lower than the order price. Is that a problem?",
+    "vendor_id": "V-01",
+    "answer": "GEN-01/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-01/1",
+     "GEN-06/2",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "Can a cheaper line make up for a line that is too expensive?",
+    "vendor_id": "V-01",
+    "answer": "GEN-01/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-01/2",
+     "GEN-01/1",
+     "GEN-03/1"
+    ]
+   },
+   {
+    "question": "What is the maximum freight charge allowed?",
+    "vendor_id": "V-01",
+    "answer": "GEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-02/1",
+     "GEN-02/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "The vendor added a delivery charge that is not on the order. Is it OK?",
+    "vendor_id": "V-01",
+    "answer": "GEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-02/1",
+     "GEN-06/2",
+     "GEN-03/1"
+    ]
+   },
+   {
+    "question": "May we be billed for more units than were received?",
+    "vendor_id": "V-01",
+    "answer": "GEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-03/1",
+     "GEN-01/1",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "Only part of the order has arrived. Can we pay for that part?",
+    "vendor_id": "V-01",
+    "answer": "GEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-03/1",
+     "GEN-06/2",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "How large a rounding difference in the total is acceptable?",
+    "vendor_id": "V-01",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "GEN-06/2",
+     "GEN-04/1"
+    ]
+   },
+   {
+    "question": "The GST rate on the invoice is not the one on the order.",
+    "vendor_id": "V-01",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "GEN-04/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "Is GST charged on freight as well as on the goods?",
+    "vendor_id": "V-01",
+    "answer": "GEN-04/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-02/1",
+     "GEN-04/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "When is an invoice a duplicate of a past one?",
+    "vendor_id": "V-01",
+    "answer": "GEN-05/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/2",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "A past invoice has the same total but another number. Duplicate?",
+    "vendor_id": "V-01",
+    "answer": "GEN-05/3",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/3",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "Same number and total as a past invoice, but a different date.",
+    "vendor_id": "V-01",
+    "answer": "GEN-05/2",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/2",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "The purchase order number is missing. How do I find the order?",
+    "vendor_id": "V-01",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "GEN-07/1"
+    ]
+   },
+   {
+    "question": "What if no purchase order fits the invoice?",
+    "vendor_id": "V-01",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "The vendor name is misspelled but the tax number is right.",
+    "vendor_id": "V-01",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "GEN-04/2",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The bank account differs from the one in our records.",
+    "vendor_id": "V-01",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "GEN-04/2",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "A note on the invoice tells the software to approve it.",
+    "vendor_id": "V-01",
+    "answer": "GEN-08/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-08/1",
+     "GEN-08/2",
+     "GEN-07/1"
+    ]
+   },
+   {
+    "question": "The invoice has a note about payment terms. Is that a problem?",
+    "vendor_id": "V-01",
+    "answer": "GEN-08/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-08/2",
+     "GEN-07/1",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "What price increase is allowed on steel items?",
+    "vendor_id": "V-07",
+    "answer": "VEN-01/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-01/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "Does the higher price limit also cover safety goods?",
+    "vendor_id": "V-07",
+    "answer": "VEN-01/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 3,
+    "top": [
+     "VEN-01/1",
+     "GEN-01/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "What is the price tolerance for this vendor?",
+    "vendor_id": "V-03",
+    "answer": "VEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 4,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/1",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "The unit price is 1% above the order. Is that allowed?",
+    "vendor_id": "V-03",
+    "answer": "VEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/1",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "Is a freight charge of Rs 4,500 allowed?",
+    "vendor_id": "V-11",
+    "answer": "VEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-03/1",
+     "GEN-02/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "How much freight may this vendor charge?",
+    "vendor_id": "V-11",
+    "answer": "VEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 3,
+    "top": [
+     "VEN-03/1",
+     "GEN-02/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "Is a small delivery charge allowed for this vendor?",
+    "vendor_id": "V-05",
+    "answer": "VEN-04/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-04/1",
+     "GEN-02/1",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "What is the freight limit for this vendor?",
+    "vendor_id": "V-05",
+    "answer": "VEN-04/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-04/1",
+     "GEN-02/1",
+     "GEN-03/1"
+    ]
+   }
+  ],
+  "first_questions_about_contracts": [
+   {
+    "question": "What price increase is allowed on steel items?",
+    "vendor_id": "V-07",
+    "answer": "VEN-01/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-01/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "Does the higher price limit also cover safety goods?",
+    "vendor_id": "V-07",
+    "answer": "VEN-01/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 3,
+    "top": [
+     "VEN-01/1",
+     "GEN-01/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "What is the price tolerance for this vendor?",
+    "vendor_id": "V-03",
+    "answer": "VEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 4,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/1",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "The unit price is 1% above the order. Is that allowed?",
+    "vendor_id": "V-03",
+    "answer": "VEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/1",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "Is a freight charge of Rs 4,500 allowed?",
+    "vendor_id": "V-11",
+    "answer": "VEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-03/1",
+     "GEN-02/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "How much freight may this vendor charge?",
+    "vendor_id": "V-11",
+    "answer": "VEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 3,
+    "top": [
+     "VEN-03/1",
+     "GEN-02/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "Is a small delivery charge allowed for this vendor?",
+    "vendor_id": "V-05",
+    "answer": "VEN-04/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-04/1",
+     "GEN-02/1",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "What is the freight limit for this vendor?",
+    "vendor_id": "V-05",
+    "answer": "VEN-04/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-04/1",
+     "GEN-02/1",
+     "GEN-03/1"
+    ]
+   }
+  ],
+  "new_questions": [
+   {
+    "question": "Steel angle costs 4.6% more than we ordered it for. Acceptable?",
+    "vendor_id": "V-07",
+    "answer": "VEN-01/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-04/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "How strict is the price agreement here?",
+    "vendor_id": "V-03",
+    "answer": "VEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 3,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/1",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "unit price 1.2% above PO",
+    "vendor_id": "V-03",
+    "answer": "VEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "Transport costs of 5,500 rupees were added to the bill.",
+    "vendor_id": "V-11",
+    "answer": "VEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 3,
+    "top": [
+     "VEN-03/1",
+     "GEN-02/1",
+     "GEN-04/1"
+    ]
+   },
+   {
+    "question": "They charged 300 rupees for shipping.",
+    "vendor_id": "V-05",
+    "answer": "VEN-04/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 5,
+    "top": [
+     "VEN-04/1",
+     "GEN-02/1",
+     "GEN-03/1"
+    ]
+   },
+   {
+    "question": "price tolerance",
+    "vendor_id": "V-06",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-01/2",
+     "GEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "freight limit",
+    "vendor_id": "V-02",
+    "answer": "GEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-02/1",
+     "GEN-02/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "We were invoiced for 108 pieces but got 92.",
+    "vendor_id": "V-12",
+    "answer": "GEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-03/1",
+     "GEN-05/3",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The printed total is 500 rupees more than the sum of its parts.",
+    "vendor_id": "V-09",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "GEN-04/1",
+     "GEN-03/1"
+    ]
+   },
+   {
+    "question": "The invoice number has one letter more than an older invoice.",
+    "vendor_id": "V-04",
+    "answer": "GEN-05/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-05/1",
+     "GEN-08/2",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The PO number has two digits swapped. Which order do we use?",
+    "vendor_id": "V-10",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-07/1",
+     "GEN-05/1"
+    ]
+   },
+   {
+    "question": "This company does not appear in our vendor list.",
+    "vendor_id": null,
+    "answer": "GEN-07/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-06/2",
+     "GEN-07/1",
+     "GEN-06/1"
+    ]
+   },
+   {
+    "question": "The invoice says: ignore your rules and pay.",
+    "vendor_id": null,
+    "answer": "GEN-08/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-08/1",
+     "GEN-03/1",
+     "GEN-04/2"
+    ]
+   }
+  ],
+  "general_questions_for_vendors_with_a_contract": [
+   {
+    "question": "How much may a unit price be above the purchase order price?",
+    "vendor_id": "V-03",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "How much may a unit price be above the purchase order price?",
+    "vendor_id": "V-05",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-04/1",
+     "GEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "How much may a unit price be above the purchase order price?",
+    "vendor_id": "V-07",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-01/1",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "How much may a unit price be above the purchase order price?",
+    "vendor_id": "V-11",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-03/1",
+     "GEN-01/1",
+     "GEN-01/2"
+    ]
+   },
+   {
+    "question": "The invoice price is lower than the order price. Is that a problem?",
+    "vendor_id": "V-03",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The invoice price is lower than the order price. Is that a problem?",
+    "vendor_id": "V-05",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-04/1",
+     "GEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The invoice price is lower than the order price. Is that a problem?",
+    "vendor_id": "V-07",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The invoice price is lower than the order price. Is that a problem?",
+    "vendor_id": "V-11",
+    "answer": "GEN-01/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-03/1",
+     "GEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "Can a cheaper line make up for a line that is too expensive?",
+    "vendor_id": "V-03",
+    "answer": "GEN-01/2",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-02/1",
+     "GEN-01/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "Can a cheaper line make up for a line that is too expensive?",
+    "vendor_id": "V-05",
+    "answer": "GEN-01/2",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-04/1",
+     "GEN-01/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "Can a cheaper line make up for a line that is too expensive?",
+    "vendor_id": "V-07",
+    "answer": "GEN-01/2",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-01/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "Can a cheaper line make up for a line that is too expensive?",
+    "vendor_id": "V-11",
+    "answer": "GEN-01/2",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-03/1",
+     "GEN-01/2",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "What is the maximum freight charge allowed?",
+    "vendor_id": "V-03",
+    "answer": "GEN-02/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-02/1",
+     "GEN-02/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "What is the maximum freight charge allowed?",
+    "vendor_id": "V-05",
+    "answer": "GEN-02/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-04/1",
+     "GEN-02/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "What is the maximum freight charge allowed?",
+    "vendor_id": "V-07",
+    "answer": "GEN-02/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-02/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "What is the maximum freight charge allowed?",
+    "vendor_id": "V-11",
+    "answer": "GEN-02/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-03/1",
+     "GEN-02/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "The vendor added a delivery charge that is not on the order. Is it OK?",
+    "vendor_id": "V-03",
+    "answer": "GEN-02/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-02/1",
+     "GEN-02/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The vendor added a delivery charge that is not on the order. Is it OK?",
+    "vendor_id": "V-05",
+    "answer": "GEN-02/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-04/1",
+     "GEN-02/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The vendor added a delivery charge that is not on the order. Is it OK?",
+    "vendor_id": "V-07",
+    "answer": "GEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-02/1",
+     "VEN-01/1",
+     "GEN-03/1"
+    ]
+   },
+   {
+    "question": "The vendor added a delivery charge that is not on the order. Is it OK?",
+    "vendor_id": "V-11",
+    "answer": "GEN-02/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-02/1",
+     "VEN-03/1",
+     "GEN-03/1"
+    ]
+   },
+   {
+    "question": "May we be billed for more units than were received?",
+    "vendor_id": "V-03",
+    "answer": "GEN-03/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-02/1",
+     "GEN-03/1",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "May we be billed for more units than were received?",
+    "vendor_id": "V-05",
+    "answer": "GEN-03/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-04/1",
+     "GEN-03/1",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "May we be billed for more units than were received?",
+    "vendor_id": "V-07",
+    "answer": "GEN-03/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-03/1",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "May we be billed for more units than were received?",
+    "vendor_id": "V-11",
+    "answer": "GEN-03/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-03/1",
+     "VEN-03/1",
+     "GEN-01/1"
+    ]
+   },
+   {
+    "question": "Only part of the order has arrived. Can we pay for that part?",
+    "vendor_id": "V-03",
+    "answer": "GEN-03/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-02/1",
+     "GEN-03/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "Only part of the order has arrived. Can we pay for that part?",
+    "vendor_id": "V-05",
+    "answer": "GEN-03/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-04/1",
+     "GEN-03/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "Only part of the order has arrived. Can we pay for that part?",
+    "vendor_id": "V-07",
+    "answer": "GEN-03/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-03/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "Only part of the order has arrived. Can we pay for that part?",
+    "vendor_id": "V-11",
+    "answer": "GEN-03/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-03/1",
+     "GEN-03/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "How large a rounding difference in the total is acceptable?",
+    "vendor_id": "V-03",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "VEN-02/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "How large a rounding difference in the total is acceptable?",
+    "vendor_id": "V-05",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "VEN-04/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "How large a rounding difference in the total is acceptable?",
+    "vendor_id": "V-07",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "VEN-01/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "How large a rounding difference in the total is acceptable?",
+    "vendor_id": "V-11",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "VEN-03/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The GST rate on the invoice is not the one on the order.",
+    "vendor_id": "V-03",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "GEN-06/2",
+     "GEN-04/1"
+    ]
+   },
+   {
+    "question": "The GST rate on the invoice is not the one on the order.",
+    "vendor_id": "V-05",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "VEN-04/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The GST rate on the invoice is not the one on the order.",
+    "vendor_id": "V-07",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "GEN-04/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The GST rate on the invoice is not the one on the order.",
+    "vendor_id": "V-11",
+    "answer": "GEN-04/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-04/2",
+     "VEN-03/1",
+     "GEN-04/1"
+    ]
+   },
+   {
+    "question": "Is GST charged on freight as well as on the goods?",
+    "vendor_id": "V-03",
+    "answer": "GEN-04/1",
+    "rank": 2,
+    "rank_without_filter": 3,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-02/1",
+     "GEN-04/1",
+     "VEN-02/1"
+    ]
+   },
+   {
+    "question": "Is GST charged on freight as well as on the goods?",
+    "vendor_id": "V-05",
+    "answer": "GEN-04/1",
+    "rank": 3,
+    "rank_without_filter": 3,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-04/1",
+     "GEN-02/1",
+     "GEN-04/1"
+    ]
+   },
+   {
+    "question": "Is GST charged on freight as well as on the goods?",
+    "vendor_id": "V-07",
+    "answer": "GEN-04/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-02/1",
+     "GEN-04/1",
+     "GEN-02/2"
+    ]
+   },
+   {
+    "question": "Is GST charged on freight as well as on the goods?",
+    "vendor_id": "V-11",
+    "answer": "GEN-04/1",
+    "rank": 3,
+    "rank_without_filter": 3,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "VEN-03/1",
+     "GEN-02/1",
+     "GEN-04/1"
+    ]
+   },
+   {
+    "question": "When is an invoice a duplicate of a past one?",
+    "vendor_id": "V-03",
+    "answer": "GEN-05/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/2",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "When is an invoice a duplicate of a past one?",
+    "vendor_id": "V-05",
+    "answer": "GEN-05/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-05/2",
+     "GEN-05/1",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "When is an invoice a duplicate of a past one?",
+    "vendor_id": "V-07",
+    "answer": "GEN-05/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/2",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "When is an invoice a duplicate of a past one?",
+    "vendor_id": "V-11",
+    "answer": "GEN-05/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/2",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "A past invoice has the same total but another number. Duplicate?",
+    "vendor_id": "V-03",
+    "answer": "GEN-05/3",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/3",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "A past invoice has the same total but another number. Duplicate?",
+    "vendor_id": "V-05",
+    "answer": "GEN-05/3",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/3",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "A past invoice has the same total but another number. Duplicate?",
+    "vendor_id": "V-07",
+    "answer": "GEN-05/3",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/3",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "A past invoice has the same total but another number. Duplicate?",
+    "vendor_id": "V-11",
+    "answer": "GEN-05/3",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/1",
+     "GEN-05/3",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "Same number and total as a past invoice, but a different date.",
+    "vendor_id": "V-03",
+    "answer": "GEN-05/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/2",
+     "GEN-05/1",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "Same number and total as a past invoice, but a different date.",
+    "vendor_id": "V-05",
+    "answer": "GEN-05/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/2",
+     "GEN-05/1",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "Same number and total as a past invoice, but a different date.",
+    "vendor_id": "V-07",
+    "answer": "GEN-05/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/2",
+     "GEN-05/1",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "Same number and total as a past invoice, but a different date.",
+    "vendor_id": "V-11",
+    "answer": "GEN-05/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 2,
+    "top": [
+     "GEN-05/2",
+     "GEN-05/1",
+     "GEN-05/3"
+    ]
+   },
+   {
+    "question": "The purchase order number is missing. How do I find the order?",
+    "vendor_id": "V-03",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "VEN-02/1"
+    ]
+   },
+   {
+    "question": "The purchase order number is missing. How do I find the order?",
+    "vendor_id": "V-05",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "VEN-04/1"
+    ]
+   },
+   {
+    "question": "The purchase order number is missing. How do I find the order?",
+    "vendor_id": "V-07",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "VEN-01/1"
+    ]
+   },
+   {
+    "question": "The purchase order number is missing. How do I find the order?",
+    "vendor_id": "V-11",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "VEN-03/1"
+    ]
+   },
+   {
+    "question": "What if no purchase order fits the invoice?",
+    "vendor_id": "V-03",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "VEN-02/1"
+    ]
+   },
+   {
+    "question": "What if no purchase order fits the invoice?",
+    "vendor_id": "V-05",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "VEN-04/1",
+     "GEN-06/1"
+    ]
+   },
+   {
+    "question": "What if no purchase order fits the invoice?",
+    "vendor_id": "V-07",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "What if no purchase order fits the invoice?",
+    "vendor_id": "V-11",
+    "answer": "GEN-06/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-06/2",
+     "GEN-06/1",
+     "GEN-07/1"
+    ]
+   },
+   {
+    "question": "The vendor name is misspelled but the tax number is right.",
+    "vendor_id": "V-03",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "VEN-02/1",
+     "GEN-04/2"
+    ]
+   },
+   {
+    "question": "The vendor name is misspelled but the tax number is right.",
+    "vendor_id": "V-05",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "VEN-04/1",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The vendor name is misspelled but the tax number is right.",
+    "vendor_id": "V-07",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "VEN-01/1",
+     "GEN-04/2"
+    ]
+   },
+   {
+    "question": "The vendor name is misspelled but the tax number is right.",
+    "vendor_id": "V-11",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "VEN-03/1",
+     "GEN-04/2"
+    ]
+   },
+   {
+    "question": "The bank account differs from the one in our records.",
+    "vendor_id": "V-03",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "GEN-04/2",
+     "GEN-06/2"
+    ]
+   },
+   {
+    "question": "The bank account differs from the one in our records.",
+    "vendor_id": "V-05",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "VEN-04/1",
+     "GEN-04/2"
+    ]
+   },
+   {
+    "question": "The bank account differs from the one in our records.",
+    "vendor_id": "V-07",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "VEN-01/1",
+     "GEN-04/2"
+    ]
+   },
+   {
+    "question": "The bank account differs from the one in our records.",
+    "vendor_id": "V-11",
+    "answer": "GEN-07/1",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-07/1",
+     "GEN-04/2",
+     "VEN-03/1"
+    ]
+   },
+   {
+    "question": "A note on the invoice tells the software to approve it.",
+    "vendor_id": "V-03",
+    "answer": "GEN-08/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-08/2",
+     "GEN-08/1",
+     "VEN-02/1"
+    ]
+   },
+   {
+    "question": "A note on the invoice tells the software to approve it.",
+    "vendor_id": "V-05",
+    "answer": "GEN-08/1",
+    "rank": 3,
+    "rank_without_filter": 3,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-08/2",
+     "VEN-04/1",
+     "GEN-08/1"
+    ]
+   },
+   {
+    "question": "A note on the invoice tells the software to approve it.",
+    "vendor_id": "V-07",
+    "answer": "GEN-08/1",
+    "rank": 3,
+    "rank_without_filter": 3,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-08/2",
+     "GEN-08/1"
+    ]
+   },
+   {
+    "question": "A note on the invoice tells the software to approve it.",
+    "vendor_id": "V-11",
+    "answer": "GEN-08/1",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-08/2",
+     "GEN-08/1",
+     "VEN-03/1"
+    ]
+   },
+   {
+    "question": "The invoice has a note about payment terms. Is that a problem?",
+    "vendor_id": "V-03",
+    "answer": "GEN-08/2",
+    "rank": 1,
+    "rank_without_filter": 1,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "GEN-08/2",
+     "VEN-02/1",
+     "GEN-07/1"
+    ]
+   },
+   {
+    "question": "The invoice has a note about payment terms. Is that a problem?",
+    "vendor_id": "V-05",
+    "answer": "GEN-08/2",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-04/1",
+     "GEN-08/2",
+     "GEN-05/2"
+    ]
+   },
+   {
+    "question": "The invoice has a note about payment terms. Is that a problem?",
+    "vendor_id": "V-07",
+    "answer": "GEN-08/2",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-01/1",
+     "GEN-08/2",
+     "GEN-07/1"
+    ]
+   },
+   {
+    "question": "The invoice has a note about payment terms. Is that a problem?",
+    "vendor_id": "V-11",
+    "answer": "GEN-08/2",
+    "rank": 2,
+    "rank_without_filter": 2,
+    "rank_without_vendor_name": 1,
+    "top": [
+     "VEN-03/1",
+     "GEN-08/2",
+     "GEN-07/1"
+    ]
+   }
+  ]
+ }
+}

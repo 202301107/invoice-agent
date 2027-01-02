@@ -27,3 +27,6 @@ dist/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# The embedding model, downloaded on first use
+.models/

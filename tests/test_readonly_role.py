@@ -5,12 +5,26 @@ import pytest
 
 from scripts.create_readonly_role import add_to_env
 
-TABLES = ["vendors", "purchase_orders", "po_lines", "goods_receipts", "past_invoices"]
+TABLES = [
+    "vendors",
+    "purchase_orders",
+    "po_lines",
+    "goods_receipts",
+    "past_invoices",
+    "policy_chunks",
+]
 
 
-def test_can_read_every_company_table(conn):
+def test_can_read_every_table_the_tools_need(conn):
     for table in TABLES:
         assert conn.execute(f"SELECT count(*) FROM {table}").fetchone()[0] > 0
+
+
+def test_cannot_read_the_run_log(conn):
+    for table in ("agent_runs", "agent_steps"):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            conn.execute(f"SELECT count(*) FROM {table}")
+        conn.rollback()
 
 
 def test_every_session_starts_read_only(conn):

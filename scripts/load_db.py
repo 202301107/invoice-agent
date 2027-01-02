@@ -1,5 +1,6 @@
-"""Create the five tables and fill them from data/seed. Replaces those five tables only.
+"""Create all the tables, and fill the five company tables from data/seed.
 
+It replaces those five only. The policy passages and the run log are kept if they exist.
 Replacing a table removes the permissions on it, so the read-only login gets them again.
 """
 
@@ -15,7 +16,8 @@ TABLES = ["vendors", "purchase_orders", "po_lines", "goods_receipts", "past_invo
 def main() -> None:
     records = load_records()
     with connect() as conn:  # one transaction: all of it is saved, or none of it
-        conn.execute((ROOT / "db" / "schema.sql").read_text(encoding="utf-8"))
+        for file in ("schema.sql", "policy_chunks.sql", "run_log.sql"):
+            conn.execute((ROOT / "db" / file).read_text(encoding="utf-8"))
         for table in TABLES:
             rows = records[table]
             columns = list(rows[0])
