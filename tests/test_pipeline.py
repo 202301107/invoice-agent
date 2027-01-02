@@ -70,7 +70,7 @@ class FakeTools:
             "lines": [
                 {"invoice_item": "x", "price_increase_percent": Decimal(self.facts["increase"])}
             ],
-            "freight": Decimal(self.facts["freight"]),
+            "invoice_freight": Decimal(self.facts["freight"]),
             "invoice_gst_rate": INVOICE.gst_rate,
             "order_gst_rate": self.facts["order_gst_rate"],
             "invoice_items_without_a_clear_match": self.facts["unclear"],

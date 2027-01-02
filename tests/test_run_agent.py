@@ -30,7 +30,8 @@ def step(tool: str, output: dict | None, error: str | None = None) -> dict:
 def compare(price: str = "0.0000", freight: str = "0", vendor_id: str = "V-03") -> dict:
     lines = [{"price_increase_percent": "0.0000"}, {"price_increase_percent": price}]
     return step(
-        "compare_invoice_to_po", {"vendor_id": vendor_id, "lines": lines, "freight": freight}
+        "compare_invoice_to_po",
+        {"vendor_id": vendor_id, "lines": lines, "invoice_freight": freight},
     )
 
 
@@ -56,6 +57,12 @@ def run(*steps: dict, decision: str = "APPROVE", policies=()) -> dict:
 )
 def test_finds_what_differed(steps, expected):
     assert differences(run(*steps)) == expected
+
+
+def test_reads_the_freight_of_runs_before_rules_version_4():
+    for freight, expected in (("450.00", ["freight"]), ("0", [])):
+        old = step("compare_invoice_to_po", {"lines": [], "freight": freight})
+        assert differences(run(old, totals())) == expected
 
 
 def test_lists_an_approved_difference_only_when_no_policy_was_cited():

@@ -14,6 +14,8 @@ from invoice_agent.matching import clear_winner, compare_numbers, item_score, ma
 from invoice_agent.models import Invoice
 
 FOUR_DECIMALS = Decimal("0.0001")
+# The order table has no freight column, so this is true of every order.
+NO_ORDER_FREIGHT = "Our purchase orders never include freight."
 
 
 class ToolError(Exception):
@@ -258,7 +260,9 @@ class InvoiceTools:
             "vendor_id": order["vendor_id"],
             "lines": lines,
             "invoice_items_without_a_clear_match": self._unmatched(matches, order_lines),
-            "freight": self.invoice.freight or Decimal(0),
+            "invoice_freight": self.invoice.freight or Decimal(0),
+            "order_freight": Decimal(0),
+            "order_freight_note": NO_ORDER_FREIGHT,
             "invoice_gst_rate": self.invoice.gst_rate,
             "order_gst_rate": order["gst_rate"],
         }

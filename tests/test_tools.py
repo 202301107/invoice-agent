@@ -102,6 +102,25 @@ def test_every_item_match_says_exact_or_similar_with_its_score(conn):
         ] == wanted
 
 
+def test_freight_is_named_for_the_invoice_and_for_the_order(conn):
+    """One bare "freight" left the agent guessing whether the order had included it."""
+    for case_id, po_id, freight in (("dev-23", "PO-4989", "2300.00"), ("dev-01", "PO-5367", "0")):
+        result = tools_for(conn, case_id).compare_invoice_to_po(po_id)
+        assert result["invoice_freight"] == Decimal(freight)
+        assert result["order_freight"] == 0
+        assert result["order_freight_note"] == "Our purchase orders never include freight."
+        assert "freight" not in result
+
+
+def test_our_orders_have_no_freight_column(conn):
+    """The note above is only true while this holds."""
+    columns = conn.execute(
+        "SELECT column_name FROM information_schema.columns "
+        "WHERE table_name IN ('purchase_orders', 'po_lines')"
+    ).fetchall()
+    assert columns and not [name for (name,) in columns if "freight" in name]
+
+
 def test_an_order_of_another_vendor_is_visible(conn):
     """The invoice is from V-10, but these tools accept any order, so they say whose it is."""
     tools = tools_for(conn, "dev-01")

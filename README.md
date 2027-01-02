@@ -159,6 +159,10 @@ The [full timeline](results/dev/agent/deepseek-dev-1/DeepSeek-V4.1-Flash-1214/de
 
 I kept the limit at 12. Several changes were made together, so I cannot say how much each one helped.
 
+**A perfect score hid a fault.** The score was already 30 of 30, and reading the timelines still found a fault that the score had hidden. On dev-23, the order comparison returned only `"freight": "2300.00"`, without saying whether the order had included any. The agent noticed the gap, searched the policies again, and then guessed that the order had none. The guess was right, so the decision was right too. On dev-04, it called the same field "ambiguous".
+
+Now the tool returns the freight of the invoice and of the order separately, and says that our orders never include any. I ran all 30 invoices again and the score stayed the same, but on dev-23 the agent now uses that fact instead of guessing. You can read both timelines: [before](results/dev/agent/deepseek-dev-1/DeepSeek-V4.1-Flash-1214/dev-23.txt) and [after](results/dev/agent/deepseek-dev-2/DeepSeek-V4.1-Flash-1214/dev-23.txt).
+
 **The PDF reader threw away the columns.** The model received `Bubble wrp 50 m 25 roll 850.00`, where nothing shows that 50 m is a size and 25 is the quantity. The smaller model failed on two invoices. The larger one did something worse: on its retry it dropped "25 roll" and returned a quantity of 50, which looked fine.
 
 I first tried to fix this in the prompt, but the cause was in my own code. Now the reader keeps the columns apart.

@@ -31,8 +31,9 @@ MAX_STEPS = 12  # model requests for one invoice, including the one that submits
 # because PROMPT_ID does not notice that.
 # 1: the first agent. 2: an APPROVE needs the basic checks. 3: an ID must come from an earlier
 # reply, the vendor's checks must be for the owner of the order, and search_policy says whether
-# the vendor has a contract. Runs before version 3 did not save a number.
-RULES_VERSION = 3
+# the vendor has a contract. 4: compare_invoice_to_po names the freight of the invoice and of the
+# order, and says that our orders never have any. Runs before version 3 did not save a number.
+RULES_VERSION = 4
 
 PROMPT = f"""You check one supplier invoice for a finance team and recommend APPROVE or HOLD. \
 A person makes the final decision.

@@ -110,8 +110,8 @@ def check_order(po_id: str, tools: InvoiceTools, result: Recommendation) -> None
                 "PRICE_OVER_LIMIT",
                 f"{line['invoice_item']}: {line['price_increase_percent']}% above the order.",
             )
-    if order["freight"] > FREIGHT_LIMIT:
-        result.hold("FREIGHT_OVER_LIMIT", f"Freight is Rs {order['freight']}.")
+    if order["invoice_freight"] > FREIGHT_LIMIT:
+        result.hold("FREIGHT_OVER_LIMIT", f"Freight is Rs {order['invoice_freight']}.")
     if order["invoice_gst_rate"] != order["order_gst_rate"]:
         result.hold("TOTALS_MISMATCH", "The GST rate differs from the order.")
 

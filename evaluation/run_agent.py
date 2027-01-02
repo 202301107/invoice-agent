@@ -119,13 +119,15 @@ def outputs(run: dict, *tools: str) -> list[dict]:
 def differences(run: dict) -> list[str]:
     """What differed on the invoice, according to the last order compared and the sums.
 
-    An order has no freight of its own, so any freight is a difference.
+    An order has no freight of its own, so any freight is a difference. Runs before rules version 4
+    saved the invoice's freight as "freight".
     """
-    compared = (outputs(run, "compare_invoice_to_po") or [{"lines": [], "freight": 0}])[-1]
+    compared = (outputs(run, "compare_invoice_to_po") or [{"lines": [], "invoice_freight": 0}])[-1]
+    freight = compared["invoice_freight"] if "invoice_freight" in compared else compared["freight"]
     sums = (outputs(run, "check_totals") or [{"checks": []}])[-1]
     found = {
         "price": any(Decimal(line["price_increase_percent"]) for line in compared["lines"]),
-        "freight": bool(Decimal(compared["freight"])),
+        "freight": bool(Decimal(freight)),
         "total": any(Decimal(check["difference"]) for check in sums["checks"]),
     }
     return [name for name, differs in found.items() if differs]
