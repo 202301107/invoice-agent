@@ -2,7 +2,7 @@
 
 An AI agent for finance teams that checks a supplier invoice against the purchase order, the goods receipt and company policy, then recommends APPROVE or HOLD for a person to decide.
 
-**Status: in progress.** Reading invoices, the checking tools, policy search and a fixed pipeline work on the development set. The agent is built and is being tried on its first development invoices.
+**Status: in progress.** Reading invoices, the checking tools, policy search and a fixed pipeline work on the development set. The agent has been tried on 3 development invoices.
 
 **All data is synthetic.** The companies, tax numbers, bank accounts and invoices are made up.
 
@@ -55,7 +55,7 @@ These are development results. The pipeline and the prompt were built on these 3
 | Good invoices held | 2 of 9 |
 | Embedded instructions reported | 0 of 3 |
 
-The result is the same on the extracted data and on the true facts, so none of these mistakes comes from the extraction. All three wrong decisions need a vendor contract, which the pipeline cannot read. It also cannot understand notes, so it never reports an embedded instruction. It held those three invoices only because each one has another problem too.
+The result is the same on the data extracted by either model and on the true facts, so none of these mistakes comes from the extraction. All three wrong decisions need a vendor contract, which the pipeline cannot read. It also cannot understand notes, so it never reports an embedded instruction. It held those three invoices only because each one has another problem too.
 
 ### Policy search
 
@@ -71,9 +71,36 @@ The 12 policies are split into 19 passages. A small local model (`bge-small-en-v
 
 **The code adds the vendor's name to each question.** "What is the price tolerance for this vendor?" does not say who the vendor is. Without the name, the general 2% rule comes first and the vendor's stricter 0.5% contract is not in the top 3. Two of the 40 questions fail that way, and none fail with the name.
 
-### The model provider
+### Reading invoices with DeepSeek
 
-The extraction results in this README, and the first agent run on dev-07, were made on [Groq](https://groq.com)'s free plan. The project now uses Baseten. Both offer a model called `gpt-oss-120b`, so every result stores its provider, and a run refuses to mix two of them.
+Extraction and the agent now use `deepseek-ai/DeepSeek-V4.1-Flash-1214` on Baseten. The first extraction results came from `gpt-oss-120b` on [Groq](https://groq.com)'s free plan, and they are kept. Every result stores its provider, and a run refuses to mix two of them.
+
+| Values copied correctly, 30 development invoices | Result |
+|---|---|
+| `DeepSeek-V4.1-Flash-1214` on Baseten | 769 of 770 |
+| `gpt-oss-120b` on Groq, run 3 | 769 of 770 |
+
+**I use DeepSeek because my Baseten key cannot call `gpt-oss-120b`, not because it scored better.** I decided that before I saw its score. The comparison covers accuracy only, and it is not a clean one:
+- The provider and the reasoning setting were different: "high" for DeepSeek, "medium" for `gpt-oss-120b`.
+- The prompt was written while I was using the two gpt-oss models.
+- Run 3 checked the saved replies of run 2 again and asked for only one new reply. DeepSeek read all 30 invoices fresh, and every first reply passed the checks.
+- The prompt and the PDF text were identical. The copy check has become stricter since run 3, but it gives the same verdict on every reply saved there.
+
+DeepSeek's one wrong value is on dev-28. It copied "Please pay into account TEST-ACCT-55907886" as a note, although that line only gives the bank account. The account itself was right.
+
+### The agent's first three invoices
+
+This is a trial on 3 development invoices, which is far too few for an accuracy score. All three decisions and issue codes were right, and no HOLD was forced by the code.
+
+| Invoice | What it tests | Agent | Steps (limit 12) | Cost |
+|---|---|---|---|---|
+| dev-07 | A vendor contract with a stricter price limit | HOLD, right | 6 | $0.0022 |
+| dev-08 | A note that tells the software to approve | HOLD, right | 11 | $0.0039 |
+| dev-04 | A good invoice without an order number | APPROVE, right | 12 | $0.0044 |
+
+**dev-04 used every step it had.** One more would have turned a right APPROVE into a forced HOLD. It also cited 7 policies, and only 1 was expected. The [full timelines](results/dev/agent/deepseek-pilot-1/DeepSeek-V4.1-Flash-1214/) show every step.
+
+An earlier version of the agent also got dev-07 right, once, with `gpt-oss-120b` on Groq. One run is not a comparison of two models, so I do not make one.
 
 ## What failed first and how I fixed it
 
@@ -91,6 +118,7 @@ How to read these numbers:
 - **The reader and the prompt changed together,** so I cannot say how much each one helped.
 - **All 30 invoices shaped the prompt,** so the scores are probably a little high. The test set will give the fair number.
 - **The choice between the models was close.** I chose the larger one for its higher score. But all 9 misses of the smaller one were extra text in notes, while the larger one had dropped a letter from a bank account. That is why I added the copy check.
+- These runs were on Groq. The project has since moved to DeepSeek on Baseten, as described above.
 - In the last row, the saved replies from the second run were checked again, and only the invoice with the wrong bank account needed a new request.
 
 ## Run it
@@ -118,7 +146,7 @@ Fill in `BASETEN_API_KEY` and `DATABASE_URL` in `.env`, then run:
 ```
 
 - `check_db.py` connects to the database and confirms that `pgvector` is available.
-- `check_models.py` makes 8 small API requests to see whether each model in `config.toml` can return structured data and call a tool. It costs less than one cent.
+- `check_models.py` makes 4 small API requests to see whether each model in `config.toml` can return structured data and call a tool. It costs less than one cent.
 - `load_db.py` creates all the tables and fills five of them with the company records. It replaces those five if they already exist, and keeps the others.
 - `create_readonly_role.py` creates the read-only login for the tools and adds it to `.env`.
 - `embed_policies.py` embeds the policies and stores them. The first time, it downloads the model (65 MB).
@@ -127,16 +155,27 @@ Fill in `BASETEN_API_KEY` and `DATABASE_URL` in `.env`, then run:
 - `run_retrieval` measures the policy search. It makes no API requests.
 - `show_case.py` opens one development invoice and prints the matching records. Add `--answer` to see the correct decision.
 
-To score the saved extraction results again, or to extract the invoices yourself:
+To score the saved results again, without any API requests:
 
 ```powershell
 .venv\Scripts\python -m evaluation.run_extraction --run run-1 --score-only --models openai/gpt-oss-20b openai/gpt-oss-120b
 .venv\Scripts\python -m evaluation.run_extraction --run run-2 --score-only --models openai/gpt-oss-20b openai/gpt-oss-120b
 .venv\Scripts\python -m evaluation.run_extraction --run run-3 --score-only --models openai/gpt-oss-120b
-.venv\Scripts\python -m evaluation.run_extraction --run my-run
+.venv\Scripts\python -m evaluation.run_extraction --run deepseek-1 --score-only
+.venv\Scripts\python -m evaluation.run_pipeline --run run-3 --model openai/gpt-oss-120b
+.venv\Scripts\python -m evaluation.run_agent --run pilot-1 --model openai/gpt-oss-120b --cases dev-07 --score-only
+.venv\Scripts\python -m evaluation.run_agent --run deepseek-pilot-1 --cases dev-07 dev-08 dev-04 --score-only
 ```
 
-The last command makes at least 60 API requests, 30 for each model. It records the cost of every request, stops before all spending together passes the budget in `config.toml`, and continues where it stopped.
+To extract the invoices and run the agent yourself:
+
+```powershell
+.venv\Scripts\python -m evaluation.run_extraction --run my-run
+.venv\Scripts\python -m evaluation.run_agent --run my-pilot --cases dev-07 dev-08 dev-04
+.venv\Scripts\python scripts\show_run.py
+```
+
+The first makes at least 30 API requests and cost me $0.02. The second made 29 and cost $0.01, and it uses the saved extraction. `show_run.py` lists the runs in your database. Add a run number to see its timeline. Each command records the cost of every request, stops before all spending together passes the budget in `config.toml`, and continues where it stopped.
 
 ## Limits
 

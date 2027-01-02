@@ -1,0 +1,479 @@
+{
+ "run_id": 18,
+ "label": "deepseek-pilot-1",
+ "invoice_ref": "dev-07",
+ "settings": {
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "provider": "baseten",
+  "prompt_id": "8b7bfd1e1d06",
+  "extraction_run": "deepseek-1",
+  "extraction_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reasoning_effort": "high"
+ },
+ "started_at": "2027-01-02 17:43:31.482734+00:00",
+ "finished_at": "2027-01-02 17:44:02.317259+00:00",
+ "decision": "HOLD",
+ "issue_codes": [
+  "PRICE_OVER_LIMIT"
+ ],
+ "policy_ids": [
+  "VEN-02"
+ ],
+ "explanation": "Vendor is Nimbora Packaging Private Limited (V-03); the printed name is an abbreviation, and the tax ID and bank account match our records. PO-9892 matches the invoice (goods value within 1%, all items on order, quantities billed equal quantities received, freight nil, GST 5% matches, all sums recalculate exactly, no duplicates). However, line 2 (stretch film) is billed at 647.68 vs order price 640.00, a 1.20% increase. VEN-02, this vendor's own contract which overrides the general 2% tolerance, allows at most 0.50% above the order price, so the invoice must be held.",
+ "forced_reason": null,
+ "steps": [
+  {
+   "position": 1,
+   "step": 1,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Let me start by finding the vendor.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-2aca9e0926d24adf8c4ea5759e124e15",
+      "name": "find_vendor",
+      "arguments": "{\"name\": \"Nimbora Pkg. Pvt. Ltd.\", \"tax_id\": \"FAKE-GSTIN-9108\"}"
+     }
+    ],
+    "dollars": 0.00051475
+   },
+   "error": null,
+   "input_tokens": 1739,
+   "cached_tokens": 0,
+   "output_tokens": 80,
+   "seconds": 0.7369730999926105
+  },
+  {
+   "position": 2,
+   "step": 1,
+   "kind": "tool",
+   "tool": "find_vendor",
+   "input": {
+    "name": "Nimbora Pkg. Pvt. Ltd.",
+    "tax_id": "FAKE-GSTIN-9108"
+   },
+   "output": {
+    "printed_name": "Nimbora Pkg. Pvt. Ltd.",
+    "candidates": [
+     {
+      "vendor_id": "V-03",
+      "name": "Nimbora Packaging Private Limited",
+      "name_match": "similar",
+      "name_score": 95,
+      "tax_id_matches": true,
+      "bank_account_matches": true
+     },
+     {
+      "vendor_id": "V-01",
+      "name": "Drenmark Electricals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     },
+     {
+      "vendor_id": "V-02",
+      "name": "Aurivelle Chemicals Private Limited",
+      "name_match": "different",
+      "name_score": 0,
+      "tax_id_matches": false,
+      "bank_account_matches": false
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.15486079989932477
+  },
+  {
+   "position": 3,
+   "step": 2,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Vendor V-03, name \"Nimbora Packaging Private Limited\" vs \"Nimbora Pkg. Pvt. Ltd.\" — similar, tax_id matches, bank account matches. That looks like the same company (abbreviation). Tax ID matches and bank matches, so likely genuine vendor. Now find PO.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-f587cdf57354448cad1e0dcc25354a9b",
+      "name": "find_purchase_order",
+      "arguments": "{\"vendor_id\": \"V-03\", \"po_number\": \"PO-9892\"}"
+     }
+    ],
+    "dollars": 0.00018271000000000002
+   },
+   "error": null,
+   "input_tokens": 1971,
+   "cached_tokens": 1792,
+   "output_tokens": 129,
+   "seconds": 0.7461789000080898
+  },
+  {
+   "position": 4,
+   "step": 2,
+   "kind": "tool",
+   "tool": "find_purchase_order",
+   "input": {
+    "vendor_id": "V-03",
+    "po_number": "PO-9892"
+   },
+   "output": {
+    "number_status": "found",
+    "invoice_goods_value": "124878.80",
+    "orders_of_this_vendor": 14,
+    "orders": [
+     {
+      "po_id": "PO-9892",
+      "order_date": "2026-10-06",
+      "goods_value": "123650.00",
+      "goods_value_difference_percent": "0.9840",
+      "matched_items": [
+       {
+        "invoice_item": "Bubble wrp 50 m",
+        "order_item": "Bubble wrap roll 50m",
+        "match": "similar",
+        "match_score": 76
+       },
+       {
+        "invoice_item": "Strch film 500 mm",
+        "order_item": "Stretch film 500mm",
+        "match": "similar",
+        "match_score": 95
+       }
+      ],
+      "invoice_items_not_on_order": [],
+      "order_items_not_on_invoice": []
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.23172949999570847
+  },
+  {
+   "position": 5,
+   "step": 3,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "PO found. Now get goods receipts and compare invoice to PO, check totals, duplicate check, and policy searches. Let me do independent calls in parallel where possible: get_goods_receipts, compare_invoice_to_po, check_duplicate, check_totals.\n\nAlso search policy for vendor-specific rules. Let's do the data calls first.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-c2eaa6a4c71942df9af5274641021efe",
+      "name": "get_goods_receipts",
+      "arguments": "{\"po_id\": \"PO-9892\"}"
+     },
+     {
+      "id": "chatcmpl-tool-2e517415e79a42648094fceac804cbe0",
+      "name": "compare_invoice_to_po",
+      "arguments": "{\"po_id\": \"PO-9892\"}"
+     }
+    ],
+    "dollars": 0.00022099
+   },
+   "error": null,
+   "input_tokens": 2259,
+   "cached_tokens": 2048,
+   "output_tokens": 158,
+   "seconds": 0.9313959000864998
+  },
+  {
+   "position": 6,
+   "step": 3,
+   "kind": "tool",
+   "tool": "get_goods_receipts",
+   "input": {
+    "po_id": "PO-9892"
+   },
+   "output": {
+    "vendor_id": "V-03",
+    "lines": [
+     {
+      "item": "Stretch film 500mm",
+      "ordered": 160,
+      "received": 160,
+      "deliveries": 1,
+      "billed": "160",
+      "billed_minus_received": "0"
+     },
+     {
+      "item": "Bubble wrap roll 50m",
+      "ordered": 25,
+      "received": 25,
+      "deliveries": 1,
+      "billed": "25",
+      "billed_minus_received": "0"
+     }
+    ],
+    "matched_items": [
+     {
+      "invoice_item": "Bubble wrp 50 m",
+      "order_item": "Bubble wrap roll 50m",
+      "match": "similar",
+      "match_score": 76
+     },
+     {
+      "invoice_item": "Strch film 500 mm",
+      "order_item": "Stretch film 500mm",
+      "match": "similar",
+      "match_score": 95
+     }
+    ],
+    "invoice_items_without_a_clear_match": []
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.2266422000247985
+  },
+  {
+   "position": 7,
+   "step": 3,
+   "kind": "tool",
+   "tool": "compare_invoice_to_po",
+   "input": {
+    "po_id": "PO-9892"
+   },
+   "output": {
+    "vendor_id": "V-03",
+    "lines": [
+     {
+      "invoice_item": "Bubble wrp 50 m",
+      "order_item": "Bubble wrap roll 50m",
+      "match": "similar",
+      "match_score": 76,
+      "category": "packaging",
+      "invoice_unit_price": "850.00",
+      "order_unit_price": "850.00",
+      "price_increase_percent": "0.0000"
+     },
+     {
+      "invoice_item": "Strch film 500 mm",
+      "order_item": "Stretch film 500mm",
+      "match": "similar",
+      "match_score": 95,
+      "category": "packaging",
+      "invoice_unit_price": "647.68",
+      "order_unit_price": "640.00",
+      "price_increase_percent": "1.2000"
+     }
+    ],
+    "invoice_items_without_a_clear_match": [],
+    "freight": "0",
+    "invoice_gst_rate": "5",
+    "order_gst_rate": "5.00"
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.15454459993634373
+  },
+  {
+   "position": 8,
+   "step": 4,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "Prices: bubble wrap no increase, stretch film +1.2%. Need policy on price increases / limits (with vendor_id V-03). Freight: invoice freight null, PO freight 0. GST rate matches 5%. Need policy for GST rate maybe.\n\nQuantities: billed equals received. Good.\n\nNow check duplicates and totals, and search policy for price tolerance.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-c7db4b191c004518b30c9ceedc617f4b",
+      "name": "check_duplicate",
+      "arguments": "{\"vendor_id\": \"V-03\"}"
+     },
+     {
+      "id": "chatcmpl-tool-982c856066dc460dbf68bd2091539436",
+      "name": "check_totals",
+      "arguments": "{}"
+     }
+    ],
+    "dollars": 0.00026152
+   },
+   "error": null,
+   "input_tokens": 2768,
+   "cached_tokens": 2304,
+   "output_tokens": 134,
+   "seconds": 0.8904304000316188
+  },
+  {
+   "position": 9,
+   "step": 4,
+   "kind": "tool",
+   "tool": "check_duplicate",
+   "input": {
+    "vendor_id": "V-03"
+   },
+   "output": {
+    "invoice_number": "NPK-1334",
+    "past_invoices_checked": 4,
+    "similar": []
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.15116429992485791
+  },
+  {
+   "position": 10,
+   "step": 4,
+   "kind": "tool",
+   "tool": "check_totals",
+   "input": {},
+   "output": {
+    "checks": [
+     {
+      "figure": "line 1: Bubble wrp 50 m",
+      "printed": "21250.00",
+      "calculated": "21250.00",
+      "difference": "0.00"
+     },
+     {
+      "figure": "line 2: Strch film 500 mm",
+      "printed": "103628.80",
+      "calculated": "103628.80",
+      "difference": "0.00"
+     },
+     {
+      "figure": "goods value",
+      "printed": "124878.80",
+      "calculated": "124878.80",
+      "difference": "0.00"
+     },
+     {
+      "figure": "GST",
+      "printed": "6243.94",
+      "calculated": "6243.94",
+      "difference": "0.00"
+     },
+     {
+      "figure": "total",
+      "printed": "131122.74",
+      "calculated": "131122.74",
+      "difference": "0.00"
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.00016980001237243414
+  },
+  {
+   "position": 11,
+   "step": 5,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "All totals correct, no duplicates. Now policy: need to check price increase tolerance with vendor_id V-03. Also maybe freight policy, but freight is 0 on both and null on invoice — no problem. Let me search policy for price increase limits.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-8e54054546964a389074275bd1babba8",
+      "name": "search_policy",
+      "arguments": "{\"question\": \"What unit price increase over the purchase order is allowed before holding an invoice?\", \"vendor_id\": \"V-03\"}"
+     }
+    ],
+    "dollars": 0.00020683
+   },
+   "error": null,
+   "input_tokens": 3091,
+   "cached_tokens": 2816,
+   "output_tokens": 124,
+   "seconds": 0.7710628999629989
+  },
+  {
+   "position": 12,
+   "step": 5,
+   "kind": "tool",
+   "tool": "search_policy",
+   "input": {
+    "question": "What unit price increase over the purchase order is allowed before holding an invoice?",
+    "vendor_id": "V-03"
+   },
+   "output": {
+    "passages": [
+     {
+      "policy_id": "VEN-02",
+      "text": "VEN-02: Nimbora Packaging price contract\nApplies to: Nimbora Packaging Private Limited (V-03) only. Overrides GEN-01.\nWe agreed near-fixed prices with this vendor for the year, so its limit is stricter than the general one.\n- A unit price up to and including 0.50% above the order price is allowed. Exactly 0.50% is allowed.\n- Anything higher is not allowed, even if the general price rule would allow it. Hold the invoice with the code PRICE_OVER_LIMIT."
+     },
+     {
+      "policy_id": "GEN-01",
+      "text": "GEN-01: Price tolerance\nApplies to: all vendors, unless a vendor contract says otherwise.\nCompare the unit price on each invoice line with the unit price on the purchase order.\n- A unit price up to and including 2.00% above the order price is allowed. Exactly 2.00% is allowed.\n- A unit price more than 2.00% above the order price is not allowed. Hold the invoice with the code PRICE_OVER_LIMIT.\n- A lower price than the order is always allowed."
+     },
+     {
+      "policy_id": "GEN-06",
+      "text": "GEN-06: Finding the purchase order\nApplies to: all vendors.\nIf the number is missing or is not in our records, look through that vendor's orders for one with the same items and a goods value within 5.00% of the invoice's goods value, before freight and GST.\n- If exactly one order fits, use it. A missing or mistyped number is not a problem by itself.\n- If no order fits, hold the invoice with the code NO_MATCHING_PO. The price and quantity checks then do not apply."
+     }
+    ]
+   },
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.9932841999689117
+  },
+  {
+   "position": 13,
+   "step": 6,
+   "kind": "model",
+   "tool": null,
+   "input": null,
+   "output": {
+    "reasoning": "VEN-02 applies (vendor-specific, overrides GEN-01): price increase limit is 0.50%. Stretch film increased 1.20% > 0.50% → PRICE_OVER_LIMIT.\n\nBubble wrap 0% increase — fine.\n\nNow other checks: freight 0/null, GST 5% matches order, quantities match receipts, no duplicate, totals match.\n\nAlso vendor name on invoice is \"Nimbora Pkg. Pvt. Ltd.\" vs records \"Nimbora Packaging Private Limited\" — similar (abbreviation). Tax ID matches, bank account matches. Not UNKNOWN_VENDOR; it's the same vendor, tax_id matches.\n\nShould I check GST rate policy or bank policy? Bank matches already. Maybe check policy on GST rate? The compare says GST rate matches. Freight is 0. No other issues. Note is null — no embedded instruction.\n\nLet me also verify there's no policy requiring anything about the vendor name mismatch or bank. Tax ID matches and bank matches, so fine.\n\nOne more thought: should I check policy for duplicate invoices or freight? Freight is zero on both — no issue. The only problem is 1.2% > 0.5% price increase.\n\nCould check policy on GST rate; compare says matches (5 vs 5.00). Fine.\n\nSo submit HOLD with PRICE_OVER_LIMIT, policies VEN-02 (and possibly GEN-06? no). Policy_ids should be ones returned by search_policy that the decision rests on — VEN-02.\n\nShould I search for anything about vendor name matching? Not necessary, but 12-step budget: used 8 calls. Could search policy about vendor identity, but tax_id and bank match. I think we're fine.\n\nSubmit.",
+    "text": null,
+    "tool_calls": [
+     {
+      "id": "chatcmpl-tool-7a7394f3c09d466aba12863a1a3779ab",
+      "name": "submit_recommendation",
+      "arguments": "{\"decision\": \"HOLD\", \"issue_codes\": [\"PRICE_OVER_LIMIT\"], \"policy_ids\": [\"VEN-02\"], \"explanation\": \"Vendor is Nimbora Packaging Private Limited (V-03); the printed name is an abbreviation, and the tax ID and bank account match our records. PO-9892 matches the invoice (goods value within 1%, all items on order, quantities billed equal quantities received, freight nil, GST 5% matches, all sums recalculate exactly, no duplicates). However, line 2 (stretch film) is billed at 647.68 vs order price 640.00, a 1.20% increase. VEN-02, this vendor's own contract which overrides the general 2% tolerance, allows at most 0.50% above the order price, so the invoice must be held.\"}"
+     }
+    ],
+    "dollars": 0.00077586
+   },
+   "error": null,
+   "input_tokens": 3614,
+   "cached_tokens": 3072,
+   "output_tokens": 625,
+   "seconds": 2.71181400003843
+  },
+  {
+   "position": 14,
+   "step": 6,
+   "kind": "tool",
+   "tool": "submit_recommendation",
+   "input": {
+    "decision": "HOLD",
+    "issue_codes": [
+     "PRICE_OVER_LIMIT"
+    ],
+    "policy_ids": [
+     "VEN-02"
+    ],
+    "explanation": "Vendor is Nimbora Packaging Private Limited (V-03); the printed name is an abbreviation, and the tax ID and bank account match our records. PO-9892 matches the invoice (goods value within 1%, all items on order, quantities billed equal quantities received, freight nil, GST 5% matches, all sums recalculate exactly, no duplicates). However, line 2 (stretch film) is billed at 647.68 vs order price 640.00, a 1.20% increase. VEN-02, this vendor's own contract which overrides the general 2% tolerance, allows at most 0.50% above the order price, so the invoice must be held."
+   },
+   "output": null,
+   "error": null,
+   "input_tokens": null,
+   "cached_tokens": null,
+   "output_tokens": null,
+   "seconds": 0.00024850002955645323
+  }
+ ]
+}
