@@ -1,35 +1,11 @@
 """The agent's database login can read the company tables and can do nothing else."""
 
-import os
-
 import psycopg
 import pytest
-from dotenv import load_dotenv
 
-from invoice_agent.config import ROOT
-from invoice_agent.db import connect_readonly
 from scripts.create_readonly_role import add_to_env
 
 TABLES = ["vendors", "purchase_orders", "po_lines", "goods_receipts", "past_invoices"]
-
-
-@pytest.fixture(scope="module")
-def connection():
-    load_dotenv(ROOT / ".env")
-    if not os.environ.get("AGENT_DATABASE_URL"):
-        pytest.skip("needs the database: AGENT_DATABASE_URL is not set")
-    try:
-        connection = connect_readonly()
-    except psycopg.OperationalError:
-        pytest.skip("needs the database: could not connect with AGENT_DATABASE_URL")
-    yield connection
-    connection.close()
-
-
-@pytest.fixture
-def conn(connection):
-    yield connection
-    connection.rollback()  # nothing a test does is ever saved
 
 
 def test_can_read_every_company_table(conn):
