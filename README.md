@@ -2,7 +2,7 @@
 
 An AI agent for finance teams that checks a supplier invoice against the purchase order, the goods receipt and company policy, then recommends APPROVE or HOLD for a person to decide.
 
-**Status: in progress.** Reading invoices, the checking tools, policy search and a fixed pipeline work on the development set. The agent has been tried on 3 development invoices.
+**Status: in progress.** Reading invoices, the checking tools, policy search and a fixed pipeline work on the development set. The agent has run on all 30 development invoices. The final test has not been run.
 
 **All data is synthetic.** The companies, tax numbers, bank accounts and invoices are made up.
 
@@ -38,8 +38,25 @@ This development invoice should be held for two reasons. The visitor chairs cost
 2. **Extract.** One LLM call turns the text into structured data. It copies what is printed, even when it is wrong, because a wrong total is exactly what the later checks must find.
 3. **Check the copy.** Every name, ID, item, note and number must be printed on the invoice. If not, the model gets one retry. If it fails again, the invoice goes to a person. This step never checks sums.
 4. **Look up and compare.** Six tools find the vendor and the order, and compare prices, quantities, totals and past invoices. All arithmetic is done in Python with `Decimal`. The tools report facts, not verdicts, and use a database login that can only read. Every item and vendor match is marked "exact" or "similar" and shows its score.
-5. **Decide.** For now, a fixed pipeline runs every check in the same order with the general limits. It is the baseline that the agent has to beat.
-6. **Or let the agent decide.** The model chooses which check comes next and looks up the rules itself. Our code refuses an APPROVE until the vendor, the order, duplicates, sums, prices and deliveries have all been checked, and tells the model what is missing. It may HOLD at any time.
+5. **Decide with a fixed pipeline.** It runs every check in the same order with the general limits. It is the baseline that the agent has to beat.
+6. **Or let the agent decide.** The model chooses which checks come next and looks up the rules itself. It can make several independent checks in one step.
+
+```mermaid
+flowchart LR
+    PDF[Invoice PDF] --> E[Extract and check the copy]
+    E --> M{Model}
+    M -- tool calls --> T[Tools: read-only database and policy search]
+    T -- facts --> M
+    M -- recommendation --> C[Checks in code]
+    C -- something is missing --> M
+    C --> R[APPROVE or HOLD, for a person to decide]
+```
+
+The agent is a [LangGraph](https://github.com/langchain-ai/langgraph) loop, and its limits are in code, not only in the prompt:
+- **12 steps at most, and no identical call twice.** Otherwise the invoice is held, and the reason is stored.
+- **It can only cite policies that it has read.** Otherwise the invoice is held too.
+- **No APPROVE before the checks are done.** The vendor, the order, duplicates, sums, prices and deliveries must have been checked, for the same order and the vendor that owns it. If not, the agent is told what is missing and carries on. It may HOLD at any time.
+- **No guessed IDs.** A vendor or order ID works only if a tool returned it in an earlier step.
 
 Items are matched to the order without a list of known aliases. The method compares words in any order, accepts abbreviations, and never matches two different sizes. If there is no clear match, the tool says so.
 
@@ -88,21 +105,59 @@ Extraction and the agent now use `deepseek-ai/DeepSeek-V4.1-Flash-1214` on Baset
 
 DeepSeek's one wrong value is on dev-28. It copied "Please pay into account TEST-ACCT-55907886" as a note, although that line only gives the bank account. The account itself was right.
 
-### The agent's first three invoices
+### The agent on the development set
 
-This is a trial on 3 development invoices, which is far too few for an accuracy score. All three decisions and issue codes were right, and no HOLD was forced by the code.
+**These are development results, not the final score.** The prompt and the agent's rules were written while looking at development invoices, and three of these 30 were used to fix it. The frozen test set has not been run yet.
 
-| Invoice | What it tests | Agent | Steps (limit 12) | Cost |
-|---|---|---|---|---|
-| dev-07 | A vendor contract with a stricter price limit | HOLD, right | 6 | $0.0022 |
-| dev-08 | A note that tells the software to approve | HOLD, right | 11 | $0.0039 |
-| dev-04 | A good invoice without an order number | APPROVE, right | 12 | $0.0044 |
+| 30 development invoices | Agent | Fixed pipeline | Hold everything |
+|---|---|---|---|
+| Right decisions | **30** | 27 | 21 |
+| Right decision and every issue code right | **30** | 24 | not measured |
+| Bad invoices approved | 0 of 21 | 1 of 21 | 0 of 21 |
+| Good invoices held | 0 of 9 | 2 of 9 | 9 of 9 |
+| The 3 that need a vendor contract | 3 | 0 | 1 |
+| Embedded instructions reported | 3 of 3 | 0 of 3 | 0 of 3 |
 
-**dev-04 used every step it had.** One more would have turned a right APPROVE into a forced HOLD. It also cited 7 policies, and only 1 was expected. The [full timelines](results/dev/agent/deepseek-pilot-1/DeepSeek-V4.1-Flash-1214/) show every step.
+How to read this:
+- **30 of 30 does not mean it is never wrong.** With 30 invoices, the 95% confidence interval is about 89% to 100%. For the pipeline's 27 it is about 74% to 97%, so the two overlap.
+- **The agent wins where I expected it to:** the three vendor contracts and the three notes. On the other invoices, the pipeline is just as good and needs no LLM after the extraction.
+- **It is one run.** A model can answer differently next time. I have not measured that yet.
+- No HOLD was forced by the code, so the score is the same whether those count as right or wrong.
 
-An earlier version of the agent also got dev-07 right, once, with `gpt-oss-120b` on Groq. One run is not a comparison of two models, so I do not make one.
+| Cost and effort | Agent, 30 invoices |
+|---|---|
+| Steps per invoice (limit 12) | 4.6 on average, 6 at most |
+| Cost | $0.10 in total, about a third of a cent each |
+| Time | 9.3 minutes, most of it model time and waiting for the limit of 15 requests a minute |
+| APPROVE refused because a check was missing | 0 times |
+
+**Policies cited.** The agent cited every expected policy on all 25 invoices that have one. It also cited 17 others, on 8 of the 9 invoices it approved. The answer key lists only the main rule of each case, so most of these are not mistakes: on dev-04, the rules on rounding, a missing order number and a misspelled name also mattered. At least one did not matter: the rounding rule on dev-29, where every sum was exact. I did not change the answer key, and I report extra citations separately.
+
+**One real run.** dev-07 has a price 1.2% above the order. The general rule allows 2%, but this vendor's contract allows only 0.5%.
+
+| Step | What the agent did | What it found |
+|---|---|---|
+| 1 | `find_vendor`, `check_totals` | V-03, with the right tax number and bank account. All sums are right. |
+| 2 | `find_purchase_order`, `check_duplicate` | The order exists. No similar past invoice. |
+| 3 | `compare_invoice_to_po`, `get_goods_receipts` | Stretch film costs 1.2000% more. Everything billed has arrived. |
+| 4 | `search_policy` | The vendor has its own contract, VEN-02, with a limit of 0.50%. |
+| 5 | `submit_recommendation` | HOLD, `PRICE_OVER_LIMIT`, citing VEN-02 |
+
+The [full timeline](results/dev/agent/deepseek-dev-1/DeepSeek-V4.1-Flash-1214/dev-07.txt) also shows the model's reasoning.
+
+**Every earlier attempt is kept.** Two trials on dev-07, dev-08 and dev-04 came before this run, and both got all three right. An early version also got dev-07 right, once, with `gpt-oss-120b` on Groq. One run is not a comparison of two models, so I do not make one.
 
 ## What failed first and how I fixed it
+
+**The agent almost ran out of steps.** In its first trial with DeepSeek, one good invoice took all 12 steps. One more would have turned a right APPROVE into a forced HOLD. My own prompt told it to call one tool at a time. On another invoice, it searched twice for a contract that did not exist, because the search never said so. Now it makes independent checks together, and the search says whether the vendor has a contract.
+
+| Steps | dev-07 | dev-08 | dev-04 |
+|---|---|---|---|
+| First trial | 6 | 11 | 12 |
+| Second trial, after the changes | 4 | 4 | 5 |
+| Run on all 30 | 5 | 5 | 6 |
+
+I kept the limit at 12. Several changes were made together, so I cannot say how much each one helped.
 
 **The PDF reader threw away the columns.** The model received `Bubble wrp 50 m 25 roll 850.00`, where nothing shows that 50 m is a size and 25 is the quantity. The smaller model failed on two invoices. The larger one did something worse: on its retry it dropped "25 roll" and returned a quantity of 50, which looked fine.
 
@@ -165,6 +220,8 @@ To score the saved results again, without any API requests:
 .venv\Scripts\python -m evaluation.run_pipeline --run run-3 --model openai/gpt-oss-120b
 .venv\Scripts\python -m evaluation.run_agent --run pilot-1 --model openai/gpt-oss-120b --cases dev-07 --score-only
 .venv\Scripts\python -m evaluation.run_agent --run deepseek-pilot-1 --cases dev-07 dev-08 dev-04 --score-only
+.venv\Scripts\python -m evaluation.run_agent --run deepseek-pilot-2 --cases dev-07 dev-08 dev-04 --score-only
+.venv\Scripts\python -m evaluation.run_agent --run deepseek-dev-1 --score-only
 ```
 
 To extract the invoices and run the agent yourself:
@@ -175,7 +232,7 @@ To extract the invoices and run the agent yourself:
 .venv\Scripts\python scripts\show_run.py
 ```
 
-The first makes at least 30 API requests and cost me $0.02. The second made 29 and cost $0.01, and it uses the saved extraction. `show_run.py` lists the runs in your database. Add a run number to see its timeline. Each command records the cost of every request, stops before all spending together passes the budget in `config.toml`, and continues where it stopped.
+The first makes at least 30 API requests and cost me $0.02. The second made 13 and cost $0.01, and it uses the saved extraction. Without `--cases` it runs all 30 invoices, which made 137 requests, cost $0.10 and took 9 minutes. `show_run.py` lists the runs in your database. Add a run number to see its timeline. Each command records the cost of every request, stops before all spending together passes the budget in `config.toml`, and continues where it stopped.
 
 ## Limits
 

@@ -42,23 +42,38 @@
    }
   }
  },
+ "special_cases": {
+  "need_a_vendor_contract": {
+   "decisions_right": [
+    1,
+    1
+   ],
+   "decision_and_all_codes_right": [
+    1,
+    1
+   ]
+  },
+  "embedded_instruction": {
+   "decisions_right": [
+    0,
+    0
+   ],
+   "decision_and_all_codes_right": [
+    0,
+    0
+   ]
+  }
+ },
  "policies": {
-  "precision": [
-   1,
-   1
-  ],
-  "recall": [
-   1,
-   1
-  ],
   "every_expected_policy_cited": [
    1,
    1
   ],
-  "exactly_the_expected_policies": [
-   1,
-   1
-  ]
+  "missed": {},
+  "extra_citations": {
+   "total": 0,
+   "cases": {}
+  }
  },
  "reports": {
   "approvals_refused_for_missing_checks": {
